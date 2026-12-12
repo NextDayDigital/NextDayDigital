@@ -1,7 +1,7 @@
 /* Home hero video: always muted, loops forever, no controls. Mobile file used when present. */
 (function(){'use strict';
   var video=document.querySelector('video.hero-video-bg');if(!video)return;
-  var mobile=matchMedia('(max-width:767px)'),motion=matchMedia('(prefers-reduced-motion:reduce)'),source='',mobileFailed=false;
+  var mobile=matchMedia('(max-width:767px)'),motion=matchMedia('(prefers-reduced-motion:reduce)'),source='',mobileFailed=true;
   function mute(){video.muted=true;video.defaultMuted=true;video.volume=0;video.setAttribute('muted','');}
   function play(){mute();if(document.hidden)return;var p=video.play();if(p&&p.catch)p.catch(showAnim);}
   var anim=null;
