@@ -253,25 +253,25 @@
    A few featured samples show first. "See more" or tapping the
    search bar opens the full list, A to Z. Typing filters it.
    To add one, copy a line and change the name, location and url.
-   Add  featured: true,  to a line to put it in the first few.
+   Add   to a line to put it in the first few.
    ========================================== */
 var DEMOS = [
-  { name: "Johnson's Discount Tire",   location: "Conway, SC",             url: "https://johnsondiscounttire.com/",                 featured: true, keywords: "tires tire shop auto" },
+  { name: "Johnson's Discount Tire",   location: "Conway, SC",             url: "https://johnsondiscounttire.com/",                 keywords: "tires tire shop auto" },
   { name: "OD Taco Co.",               location: "North Myrtle Beach, SC", url: "https://odtacoco.github.io/",                      keywords: "tacos mexican restaurant nmb" },
-  { name: "Taco Libre Cantina",        location: "North Myrtle Beach, SC", url: "https://tacolibrecantina.github.io/",              keywords: "tacos mexican restaurant nmb" },
+  { name: "Taco Libre Cantina",        location: "North Myrtle Beach, SC", url: "https://tacolibrecantina.github.io/",              featured: 1, keywords: "tacos mexican restaurant nmb" },
   { name: "A Cup Full Cafe",           location: "Conway, SC",             url: "https://a-cup-full-cafe.github.io/",               keywords: "cafe coffee restaurant cupfull" },
   { name: "Bully's Pub",               location: "North Myrtle Beach, SC", url: "https://bullyspub.github.io/",                     keywords: "pub bar restaurant nmb bullys" },
   { name: "Certified Automotive",      location: "Longs, SC",              url: "https://certified-auto843.github.io/",             keywords: "auto repair mechanic car" },
-  { name: "Dirty South Soda Co.",      location: "Myrtle Beach, SC",       url: "https://dirty-south-soda-co.github.io/",           keywords: "soda drinks" },
+  { name: "Dirty South Soda Co.",      location: "Myrtle Beach, SC",       url: "https://dirty-south-soda-co.github.io/",           featured: 4, keywords: "soda drinks" },
   { name: "Dragon Pan",                location: "Myrtle Beach, SC",       url: "https://dragonpanmb.github.io/",                   keywords: "asian chinese restaurant" },
   { name: "Jersey Bagels",             location: "Myrtle Beach, SC",       url: "https://jersey-bagels.github.io/",                 keywords: "bagels breakfast bakery" },
   { name: "KT and Sons Transmissions", location: "Longs, SC",              url: "https://kt-and-sons-transmissions.github.io/",     keywords: "transmission auto repair kt & sons" },
-  { name: "Player's Choice",           location: "North Myrtle Beach, SC", url: "https://playerschoicenmb.github.io/",              keywords: "players choice nmb" },
+  { name: "Player's Choice",           location: "North Myrtle Beach, SC", url: "https://playerschoicenmb.github.io/",              featured: 2, keywords: "players choice nmb" },
   { name: "Poppie's Downtown",         location: "Loris, SC",              url: "https://poppiesdowntown.github.io/",               keywords: "restaurant poppies" },
-  { name: "River Town Tavern",         location: "Conway, SC",             url: "https://rivertowntavern.github.io/",               featured: true, keywords: "tavern bar pub restaurant rivertown" },
+  { name: "River Town Tavern",         location: "Conway, SC",             url: "https://rivertowntavern.github.io/",               keywords: "tavern bar pub restaurant rivertown" },
   { name: "TK Performance",            location: "Myrtle Beach, SC",       url: "https://tk-performance.github.io/",                keywords: "auto performance car" },
-  { name: "Sharkey's Pool Cleaning",   location: "Greater Grand Strand, SC", url: "https://sharkeys.nextdaydigital.org/",           featured: true, keywords: "pool cleaning pools maintenance sharkeys llc" },
-  { name: "Brightz & Detail Buddy",    location: "Greater Grand Strand, SC", url: "https://brightz.nextdaydigital.org/",            featured: true, keywords: "brightz detail buddy detailing" }
+  { name: "Sharkey's Pool Cleaning",   location: "Greater Grand Strand, SC", url: "https://sharkeys.nextdaydigital.org/",           keywords: "pool cleaning pools maintenance sharkeys llc" },
+  { name: "Brightz & Detail Buddy",    location: "Greater Grand Strand, SC", url: "https://brightz.nextdaydigital.org/",            featured: 3, keywords: "brightz detail buddy detailing" }
 ];
 
 var searchInput = document.getElementById("businessSearch");
@@ -352,7 +352,7 @@ function searchDemos() {
     addButton("Show fewer", function () { expanded = false; searchDemos(); });
   } else {   /* featured samples */
     addLabel("Recent work");
-    DEMOS.filter(function (d) { return d.featured; }).forEach(addDemo);
+    DEMOS.filter(function (d) { return d.featured; }).sort(function (a, b) { return a.featured - b.featured; }).forEach(addDemo);
     addButton("See more", function () { expanded = true; searchDemos(); });
   }
 }
