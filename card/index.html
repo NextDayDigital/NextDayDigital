@@ -131,6 +131,9 @@
   }
   .result small{display:block;margin-top:2px;color:var(--gray);font-size:13px;font-weight:500}
   .result-arrow{font-size:20px}
+  .results-label{margin:4px 2px 0;color:var(--gray);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .more-btn{width:100%;padding:13px 14px;color:var(--teal-dark);font:inherit;font-weight:750;background:var(--white);border:2px solid var(--line);border-radius:12px;cursor:pointer}
+  .more-btn:hover{border-color:var(--teal-bright)}
   .no-result{padding:14px;color:var(--gray);font-size:14.5px;line-height:1.5;background:var(--bg);border:1px dashed #c3d8d8;border-radius:12px}
   .no-result strong{color:var(--ink)}
   .no-result a{color:var(--teal);font-weight:700}
@@ -247,11 +250,13 @@
 <script>
 /* ==========================================
    BUSINESS DEMOS
-   These stay hidden until someone types in the search box.
+   A few featured samples show first. "See more" or tapping the
+   search bar opens the full list, A to Z. Typing filters it.
    To add one, copy a line and change the name, location and url.
+   Add  featured: true,  to a line to put it in the first few.
    ========================================== */
 var DEMOS = [
-  { name: "Johnson's Discount Tire",   location: "Conway, SC",             url: "https://johnsondiscounttire.com/",                 keywords: "tires tire shop auto" },
+  { name: "Johnson's Discount Tire",   location: "Conway, SC",             url: "https://johnsondiscounttire.com/",                 featured: true, keywords: "tires tire shop auto" },
   { name: "OD Taco Co.",               location: "North Myrtle Beach, SC", url: "https://odtacoco.github.io/",                      keywords: "tacos mexican restaurant nmb" },
   { name: "Taco Libre Cantina",        location: "North Myrtle Beach, SC", url: "https://tacolibrecantina.github.io/",              keywords: "tacos mexican restaurant nmb" },
   { name: "A Cup Full Cafe",           location: "Conway, SC",             url: "https://a-cup-full-cafe.github.io/",               keywords: "cafe coffee restaurant cupfull" },
@@ -263,10 +268,10 @@ var DEMOS = [
   { name: "KT and Sons Transmissions", location: "Longs, SC",              url: "https://kt-and-sons-transmissions.github.io/",     keywords: "transmission auto repair kt & sons" },
   { name: "Player's Choice",           location: "North Myrtle Beach, SC", url: "https://playerschoicenmb.github.io/",              keywords: "players choice nmb" },
   { name: "Poppie's Downtown",         location: "Loris, SC",              url: "https://poppiesdowntown.github.io/",               keywords: "restaurant poppies" },
-  { name: "River Town Tavern",         location: "Conway, SC",             url: "https://rivertowntavern.github.io/",               keywords: "tavern bar pub restaurant rivertown" },
+  { name: "River Town Tavern",         location: "Conway, SC",             url: "https://rivertowntavern.github.io/",               featured: true, keywords: "tavern bar pub restaurant rivertown" },
   { name: "TK Performance",            location: "Myrtle Beach, SC",       url: "https://tk-performance.github.io/",                keywords: "auto performance car" },
-  { name: "Sharkey's Pool Cleaning",   location: "Greater Grand Strand, SC", url: "https://sharkeys.nextdaydigital.org/",           keywords: "pool cleaning pools maintenance sharkeys llc" },
-  { name: "Brightz & Detail Buddy",    location: "Greater Grand Strand, SC", url: "https://brightz.nextdaydigital.org/",            keywords: "brightz detail buddy detailing" }
+  { name: "Sharkey's Pool Cleaning",   location: "Greater Grand Strand, SC", url: "https://sharkeys.nextdaydigital.org/",           featured: true, keywords: "pool cleaning pools maintenance sharkeys llc" },
+  { name: "Brightz & Detail Buddy",    location: "Greater Grand Strand, SC", url: "https://brightz.nextdaydigital.org/",            featured: true, keywords: "brightz detail buddy detailing" }
 ];
 
 var searchInput = document.getElementById("businessSearch");
@@ -279,47 +284,84 @@ function normalizeText(text) {
     .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 }
 
+var expanded = false;
+
+function byName(x, y) {
+  return normalizeText(x.name).localeCompare(normalizeText(y.name));
+}
+
+function addLabel(text) {
+  var label = document.createElement("div");
+  label.className = "results-label";
+  label.textContent = text;
+  searchResults.appendChild(label);
+}
+
+function addButton(text, onClick) {
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "more-btn";
+  btn.textContent = text;
+  btn.addEventListener("click", onClick);
+  searchResults.appendChild(btn);
+}
+
+function addDemo(demo) {
+  var link = document.createElement("a");
+  link.className = "result";
+  link.href = demo.url;
+
+  var text = document.createElement("span");
+  text.textContent = demo.name;
+  var small = document.createElement("small");
+  small.textContent = demo.location + " \u00B7 View website demo";
+  text.appendChild(small);
+
+  var arrow = document.createElement("span");
+  arrow.className = "result-arrow";
+  arrow.textContent = "\u2192";
+
+  link.appendChild(text);
+  link.appendChild(arrow);
+  searchResults.appendChild(link);
+}
+
 function searchDemos() {
   var query = normalizeText(searchInput.value);
   searchResults.innerHTML = "";
-  if (!query) return;   /* nothing shows until they type */
 
-  var words = query.split(" ");
-  var matches = DEMOS.filter(function (demo) {
-    var searchable = normalizeText(demo.name + " " + demo.location + " " + (demo.keywords || ""));
-    var compact = searchable.replace(/ /g, "");
-    return words.every(function (w) { return searchable.indexOf(w) !== -1 || compact.indexOf(w) !== -1; });
-  });
+  if (query) {   /* searching: matches, A to Z */
+    var words = query.split(" ");
+    var matches = DEMOS.filter(function (demo) {
+      var searchable = normalizeText(demo.name + " " + demo.location + " " + (demo.keywords || ""));
+      var compact = searchable.replace(/ /g, "");
+      return words.every(function (w) { return searchable.indexOf(w) !== -1 || compact.indexOf(w) !== -1; });
+    }).sort(byName);
 
-  if (matches.length) {
-    matches.forEach(function (demo) {
-      var link = document.createElement("a");
-      link.className = "result";
-      link.href = demo.url;
-
-      var text = document.createElement("span");
-      text.textContent = demo.name;
-      var small = document.createElement("small");
-      small.textContent = demo.location + " \u00B7 View website demo";
-      text.appendChild(small);
-
-      var arrow = document.createElement("span");
-      arrow.className = "result-arrow";
-      arrow.textContent = "\u2192";
-
-      link.appendChild(text);
-      link.appendChild(arrow);
-      searchResults.appendChild(link);
-    });
-  } else {
-    var msg = document.createElement("div");
-    msg.className = "no-result";
-    msg.innerHTML = "<strong>No demo found yet.</strong> Browse the website themes below, or call or text me at <a href=\"tel:+17328561662\">(732) 856-1662</a> and I'll build one for you.";
-    searchResults.appendChild(msg);
+    if (matches.length) {
+      matches.forEach(addDemo);
+    } else {
+      var msg = document.createElement("div");
+      msg.className = "no-result";
+      msg.innerHTML = "<strong>No demo found yet.</strong> Browse the website themes below, or call or text me at <a href=\"tel:+17328561662\">(732) 856-1662</a> and I'll build one for you.";
+      searchResults.appendChild(msg);
+    }
+  } else if (expanded) {   /* full list, A to Z */
+    addLabel("All websites \u00B7 A to Z");
+    DEMOS.slice().sort(byName).forEach(addDemo);
+    addButton("Show fewer", function () { expanded = false; searchDemos(); });
+  } else {   /* featured samples */
+    addLabel("Recent work");
+    DEMOS.filter(function (d) { return d.featured; }).forEach(addDemo);
+    addButton("See more", function () { expanded = true; searchDemos(); });
   }
 }
 
 searchInput.addEventListener("input", searchDemos);
+searchInput.addEventListener("focus", function () {   /* tapping the search bar opens the full list */
+  if (!expanded) { expanded = true; if (!searchInput.value) searchDemos(); }
+});
+searchDemos();
 
 /* Supports links like /card/?q=River%20Town%20Tavern */
 var urlQuery = new URLSearchParams(window.location.search).get("q");
