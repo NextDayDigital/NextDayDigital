@@ -7,7 +7,7 @@
 
   var plans = Array.isArray(cfg.plans) ? cfg.plans : [];
   var site = cfg.website || null;
-  // "Get started" = the $499 one-time website link (monthly plans are optional).
+  // "Get started" = the one-time website link (monthly plans are optional).
   var primaryUrl = site ? safeUrl(site.checkoutUrl) : '';
   if (!primaryUrl) {
     plans.forEach(function (plan) {
@@ -48,7 +48,7 @@
 
   if (included) {
     included.textContent = '';
-    if (site && (site.amount || (site.features && site.features.length))) {
+    if (site && site.features && site.features.length) {
       included.appendChild(websiteCard(site));
     }
   }
@@ -88,7 +88,7 @@
     article.appendChild(eyebrow);
 
     var title = document.createElement('h3');
-    title.textContent = (item.amount || '') + (item.label ? ' ' + item.label : '');
+    title.textContent = item.headline || item.title || 'Website';
     article.appendChild(title);
 
     article.appendChild(featureList(item.features));
@@ -101,7 +101,7 @@
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = item.cta || 'Get started';
-      link.setAttribute('aria-label', link.textContent + ' — ' + (item.amount || '') + ' one-time (opens Stripe checkout in a new tab)');
+      link.setAttribute('aria-label', link.textContent + ' (opens Stripe checkout in a new tab)');
       article.appendChild(link);
     }
 
@@ -147,18 +147,12 @@
     title.textContent = plan.name || 'Plan';
     article.appendChild(title);
 
-    var figures = document.createElement('div');
-    figures.className = 'price-figures';
-    if (plan.monthly) figures.appendChild(priceLine(plan.monthly, 'per month, optional'));
-    article.appendChild(figures);
-
     article.appendChild(featureList(plan.features));
 
-    var feeAmt = site && site.amount ? site.amount : '';
     var checkout = safeUrl(plan.checkoutUrl);
     if (checkout) {
       article.appendChild(buttonLink(checkout, 'btn btn-ghost',
-        (feeAmt ? 'Website ' + feeAmt + ' + ' : '') + (plan.name || 'plan') + ' ' + (plan.monthly || '') + '/mo'));
+        'Website + ' + (plan.name || 'plan')));
     }
     var addOn = safeUrl(plan.addOnUrl);
     if (addOn) {
@@ -183,19 +177,6 @@
     link.textContent = text;
     link.setAttribute('aria-label', text + ' (opens Stripe checkout in a new tab)');
     return link;
-  }
-
-  function priceLine(amount, detail) {
-    var p = document.createElement('p');
-    p.className = 'price-figure';
-    var strong = document.createElement('b');
-    strong.textContent = amount;
-    var span = document.createElement('span');
-    span.textContent = detail;
-    p.appendChild(strong);
-    p.appendChild(document.createTextNode(' '));
-    p.appendChild(span);
-    return p;
   }
 
   function featureList(features) {

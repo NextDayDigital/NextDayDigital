@@ -4,25 +4,24 @@
    checkout links, and the billing portal. The site renders
    whatever is here. No API keys live in this project.
 
-   website is the $499 one-time purchase (its own Stripe Payment
+   website is the one-time purchase (its own Stripe Payment
    Link, no subscription). Every "Get started" button goes to
    website.checkoutUrl. Monthly plans are OPTIONAL add-ons.
 
    plans[]: {
-     name, monthly, features, badge,
-     checkoutUrl  (bundle: $499 website + this plan),
-     addOnUrl     (monthly only, no $499: for existing clients)
+     name, features, badge,
+     checkoutUrl  (bundle: website + this plan),
+     addOnUrl     (monthly only, no website: for existing clients)
    }
    =========================================================== */
 window.NDD_PRICING = {
-  kicker: "Pricing",
+  kicker: "Plans",
   heading: "Buy a finished\nwebsite online.",
-  lede: "$499 one-time for your website. No monthly plan required.",
+  lede: "One payment for your website. No monthly plan required.",
   note: "14-day money-back guarantee if you haven't received your website. Monthly plans are optional: add, switch or cancel anytime. Payment is secured by Stripe.",
   manageBillingUrl: "https://billing.stripe.com/p/login/00waEWaDTbUzc9vbD37ok00",
   website: {
-    amount: "$499",
-    label: "one-time",
+    headline: "One-time payment",
     title: "Website",
     subtitle: "No monthly plan required",
     checkoutUrl: "https://buy.stripe.com/6oUeVcfYd7Ejc9v8qR7ok05",
@@ -53,7 +52,6 @@ window.NDD_PRICING = {
   plans: [
     {
       name: "Care",
-      monthly: "$29",
       features: [
         "Uptime & backup monitoring",
         "Security and SSL",
@@ -64,7 +62,6 @@ window.NDD_PRICING = {
     },
     {
       name: "Growth",
-      monthly: "$79",
       badge: "Most popular",
       features: [
         "Everything in Care",
@@ -77,7 +74,6 @@ window.NDD_PRICING = {
     },
     {
       name: "Pro",
-      monthly: "$149",
       features: [
         "Everything in Growth",
         "4 Instagram and Google posts a month",
