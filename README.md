@@ -27,3 +27,5 @@ REMAINING PRODUCTION WORK:
 - Only the restaurant is a seven-page demo; the other seven retain their original single-page architecture.
 
 Older handoff notes are in _notes/.
+
+UPDATING STYLES OR SCRIPTS: Pages load CSS and JS with ?v=20261224 on the end. After changing one of those files, change that number on every page so returning visitors get the new version right away.
