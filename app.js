@@ -171,7 +171,7 @@
       location.href = 'mailto:anthonyalfano157@gmail.com'
         + '?subject=' + encodeURIComponent('Website inquiry — ' + fd.get('business'))
         + '&body='    + encodeURIComponent(body);
-      if (status) status.textContent = 'Your email app may open a draft addressed to Anthony and Luciano. Review and send it there. If nothing opens, use Copy message. Your draft remains in this tab.';
+      if (status) status.textContent = 'Your email app should open with the message ready. Attach any photos and press send. If nothing opens, use Copy message.';
       saveDraft();
     });
   }
@@ -184,6 +184,10 @@
       var t = document.getElementById(decodeURIComponent(id.slice(1)));
       if (!t) return;
       e.preventDefault();
+      if (drawer) { // the open menu pushes the page down, so close it fully before measuring
+        drawer.style.transition = 'none'; drawer.classList.remove('open'); drawer.offsetHeight;
+        requestAnimationFrame(function () { drawer.style.transition = ''; });
+      }
       scrollTo({ top: t.getBoundingClientRect().top + scrollY - 84, behavior: reduce ? 'auto' : 'smooth' });
       if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1'); t.focus({preventScroll:true});
       try { history.replaceState(null, '', id); } catch (err) {}

@@ -3,7 +3,8 @@
    Manrope display / DM Sans body. Paper, ink, orchard green.
    Deliberately quieter than the demos so the demos stand out.
    =========================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap');
+@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;src:url('/fonts/manrope-latin-wght-normal.woff2') format('woff2')}
+@font-face{font-family:'DM Sans';font-style:normal;font-weight:100 1000;font-display:swap;src:url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2')}
 
 :root{
   --font-display:'Manrope',system-ui,sans-serif;
@@ -144,3 +145,28 @@ h3{letter-spacing:-.03em;font-weight:700}
     letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
   .compare .mine{background:none}
 }
+
+/* Theme cards show a real screenshot of each demo */
+.tcard .pic-site{border-bottom:1px solid var(--line)}
+.tcard .pic-site::after{display:none}
+.tcard .pic-site img{object-position:50% 0}
+.tcard .tag{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.tcard .body h3{font-size:22px;margin-bottom:8px}
+
+/* Footer */
+.site-foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:32px 40px;padding:56px 0 44px;font-size:14px}
+.site-foot h2{margin:0 0 8px;font-family:var(--font-body);font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg)}
+.site-foot nav,.foot-contact{display:flex;flex-direction:column;align-items:flex-start}
+.site-foot nav a,.foot-contact>a{display:inline-flex;align-items:center;min-height:36px;color:var(--muted)}
+.site-foot nav a:hover,.foot-contact>a:hover{color:var(--accent)}
+.site-foot nav a[aria-current]{color:var(--fg);font-weight:600}
+.foot-brand p{margin:16px 0 0;max-width:34ch;font-size:14px}
+.foot-contact address{margin-top:8px}
+@media(max-width:860px){.site-foot{grid-template-columns:1fr 1fr}.foot-brand,.foot-contact{grid-column:1/-1}.site-foot nav a,.foot-contact>a{min-height:44px}}
+.price-included>.btn{margin-top:22px}
+html[data-site="agency"] .bar-cell b{font-size:30px;line-height:1.1}
+html[data-site="agency"] .hero .hero-inner{margin-left:max(5%,calc((100% - 1200px)/2))}
+@media(max-width:560px){.bar .wrap{grid-template-columns:1fr 1fr}.bar-cell{padding:20px 14px}.bar-cell:nth-child(odd){border-right:1px solid var(--bar-line)}.bar-cell:nth-child(n+3){border-bottom:0}}
+/* Links inside text should look like links */
+main p a:not(.btn):not(.social-link),main details a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+main p a:not(.btn):hover{color:var(--accent)}

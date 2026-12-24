@@ -1,10 +1,5 @@
 User-agent: *
 Allow: /
-# Internal handoff notes. Not part of the public site.
-Disallow: /README.md
-Disallow: /AUDIT-AND-VALIDATION.txt
-Disallow: /ROOT-IMAGE-AUDIT.txt
-Disallow: /VIDEO-SETUP.txt
-# Demo pages keep their own noindex,follow meta tags and are omitted from the sitemap.
+# Demo pages carry their own noindex tag and are left out of the sitemap.
 
 Sitemap: https://nextdaydigital.org/sitemap.xml

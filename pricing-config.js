@@ -62,7 +62,7 @@ window.NDD_PRICING = {
     },
     {
       name: "Growth",
-      badge: "Most popular",
+      badge: "Recommended",
       features: [
         "Everything in Care",
         "Google Business Profile setup and upkeep",

@@ -13,18 +13,21 @@
 <meta content="Website themes — eight live demos | NextDay Digital" property="og:title"/>
 <meta content="Eight complete industry website concepts you can open and scroll: restaurant, landscaping, auto, bakery, gym, salon, contractor, and professional services." property="og:description"/>
 <meta content="https://nextdaydigital.org/themes.html" property="og:url"/>
-<meta content="https://nextdaydigital.org/landscape.jpg" property="og:image"/>
+<meta content="https://nextdaydigital.org/img/og/nextday.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="NextDay Digital. Your website, live in 24 hours." property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="https://nextdaydigital.org/landscape.jpg" name="twitter:image"/>
+<meta content="https://nextdaydigital.org/img/og/nextday.jpg" name="twitter:image"/>
 <link href="/assets/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
 <link href="/favicon.ico" rel="icon"/>
 <link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="base.css" rel="stylesheet"/>
-<link href="theme-nextday.css" rel="stylesheet"/>
-<link href="theme-fx.css" rel="stylesheet"/>
+<link as="font" crossorigin="" href="/fonts/manrope-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="/fonts/dm-sans-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="/base.css" rel="stylesheet"/>
+<link href="/theme-nextday.css" rel="stylesheet"/>
+<link href="/theme-fx.css" rel="stylesheet"/>
 <script>
 (function(){var h=document.documentElement,u=new URLSearchParams(location.search).get('mode'),s=null;
 try{s=localStorage.getItem('ndd-mode')}catch(e){}
@@ -35,7 +38,7 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 {"@type":"ListItem","position":1,"name":"Home","item":"https://nextdaydigital.org/"},
 {"@type":"ListItem","position":2,"name":"Website themes","item":"https://nextdaydigital.org/themes.html"}]}
 </script>
-<link href="site-upgrades.css" id="ndd-upgrade-css" rel="stylesheet"/>
+<link href="/site-upgrades.css" id="ndd-upgrade-css" rel="stylesheet"/>
 <style id="ndd-mobile-mode-btn">.mode-btn--mobile{display:none}@media(max-width:1100px){.mode-btn--mobile{display:grid;margin-left:auto;margin-right:-12px}}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,26 +46,26 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 <header class="site-head" id="head">
 <div class="wrap">
 <nav aria-label="Primary">
-<a class="logo" href="index.html"><img alt="NextDay Digital logo" class="brand-mark" height="36" src="/assets/logo-512.png" width="36"/><span class="logo-name">NextDay.<span>DIGITAL</span></span></a>
+<a class="logo" href="/"><img alt="NextDay Digital logo" class="brand-mark" height="36" src="/assets/logo-512.png" width="36"/><span class="logo-name">NextDay.<span>DIGITAL</span></span></a>
 <div class="menu">
-<a aria-current="page" href="themes.html">Website themes</a>
-<a href="index.html#what">What you get</a>
-<a href="index.html#how">How it works</a>
-<a href="index.html#pricing">Plans</a>
-<a href="index.html#faq">FAQ</a>
-<button aria-label="Switch colour mode" class="mode-btn" data-toggle-mode="" type="button">☽</button>
-<a class="btn btn-sm" data-pricing-cta="primary" href="index.html#pricing">Get started</a>
+<a aria-current="page" href="/themes.html">Website themes</a>
+<a href="/#what">What you get</a>
+<a href="/#how">How it works</a>
+<a href="/#pricing">Plans</a>
+<a href="/#faq">FAQ</a>
+<button aria-label="Switch color mode" class="mode-btn" data-toggle-mode="" type="button">☽</button>
+<a class="btn btn-sm" data-pricing-cta="primary" href="/#pricing">Get started</a>
 </div>
-<button aria-label="Switch colour mode" class="mode-btn mode-btn--mobile" type="button">☽</button>
+<button aria-label="Switch color mode" class="mode-btn mode-btn--mobile" type="button">☽</button>
 <button aria-controls="drawer" aria-expanded="false" aria-label="Menu" class="burger" id="burger"><i></i><i></i><i></i></button>
 </nav>
 <div class="drawer" id="drawer">
-<a href="themes.html">Website themes</a>
-<a href="index.html#what">What you get</a>
-<a href="index.html#how">How it works</a>
-<a href="index.html#pricing">Plans</a>
-<a href="index.html#faq">FAQ</a>
-<a data-pricing-cta="primary" href="index.html#pricing">Get started</a>
+<a href="/themes.html">Website themes</a>
+<a href="/#what">What you get</a>
+<a href="/#how">How it works</a>
+<a href="/#pricing">Plans</a>
+<a href="/#faq">FAQ</a>
+<a data-pricing-cta="primary" href="/#pricing">Get started</a>
 </div>
 </div>
 </header>
@@ -72,25 +75,25 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 <div class="reveal">
 <span class="kicker">Eight complete demos</span>
 <h1 style="font-size:clamp(40px,5.4vw,74px);line-height:1.02;letter-spacing:-.05em;margin-bottom:20px">Pick a look.<br/>Open the whole site.</h1>
-<p class="lede">These are not thumbnails. Each one is a full working page with its own typeface pairing, colour system, section structure and conversion path — because a bakery and an accounting firm should not look like the same template with different photos.</p>
+<p class="lede">Each one is a full working website with its own fonts, colors and layout, because a bakery and an accounting firm should not look the same. Open a few on your phone and see which one feels like you.</p>
 <div class="hero-cta">
 <a class="btn" href="#grid">Browse the themes</a>
-<a class="btn btn-ghost" href="index.html#start">Tell Anthony &amp; Luciano what you need</a>
+<a class="btn btn-ghost" href="/#start">Tell Anthony &amp; Luciano what you need</a>
 </div>
 <p class="muted-sm" style="margin-top:22px">Every business, price, address and review inside them is invented. They demonstrate design and structure, not client results.</p>
 </div>
 <div class="mosaic reveal" style="--d:120ms;grid-template-rows:200px 200px">
-<div class="shot"><img alt="Restaurant theme preview" height="1200" loading="lazy" src="/restaurant.jpg" width="1800"/></div>
-<div class="shot"><img alt="Gym theme preview" height="1200" loading="lazy" src="/fitness.jpg" width="1800"/></div>
-<div class="shot"><img alt="Salon theme preview" height="1200" loading="lazy" src="/salon.jpg" width="1800"/></div>
+<div class="shot"><img alt="Restaurant theme preview" height="1200" loading="lazy" src="/img/restaurant-1200.webp" srcset="/img/restaurant-640.webp 640w, /img/restaurant-1200.webp 1200w" sizes="(max-width:860px) 92vw, 620px" width="1800"/></div>
+<div class="shot"><img alt="Gym theme preview" height="1200" loading="lazy" src="/img/fitness-1200.webp" srcset="/img/fitness-640.webp 640w, /img/fitness-1200.webp 1200w" sizes="(max-width:860px) 92vw, 620px" width="1800"/></div>
+<div class="shot"><img alt="Salon theme preview" height="1200" loading="lazy" src="/img/salon-1200.webp" srcset="/img/salon-640.webp 640w, /img/salon-1200.webp 1200w" sizes="(max-width:860px) 92vw, 620px" width="1800"/></div>
 </div>
 </div>
 </div></section>
-<section aria-labelledby="founders-title" class="section founders-section"><div class="wrap founders-panel"><div><span class="kicker">Meet your website team</span><h2 id="founders-title">Two brothers.<br/>One shared standard.</h2></div><div><p class="founders-names">Anthony &amp; Luciano Alfano</p><p>We’re building NextDay Digital together. Tell us what your business needs, explore a direction you love, and work directly with us to make it yours.</p><a class="btn" href="index.html#start">Let’s build your next chapter</a></div></div></section><section class="bar"><div class="wrap">
-<div class="bar-cell"><b>8 distinct design directions</b><span>Typography chosen for each industry</span></div>
-<div class="bar-cell"><b>Light &amp; dark</b><span>Both hand-tuned, not auto-inverted</span></div>
+<section aria-labelledby="founders-title" class="section founders-section"><div class="wrap founders-panel"><div><span class="kicker">Meet your website team</span><h2 id="founders-title">Two brothers.<br/>One shared standard.</h2></div><div><p class="founders-names">Anthony &amp; Luciano Alfano</p><p>We’re building NextDay Digital together. Tell us what your business needs, explore a direction you love, and work directly with us to make it yours.</p><a class="btn" href="/#start">Let’s build your next chapter</a></div></div></section><section class="bar"><div class="wrap">
+<div class="bar-cell"><b>8 different designs</b><span>Each one made for its industry</span></div>
+<div class="bar-cell"><b>Light &amp; dark</b><span>Every theme comes in both</span></div>
 <div class="bar-cell"><b>Full pages</b><span>Pricing, FAQs, hours, process</span></div>
-<div class="bar-cell"><b>Press L or D</b><span>Keyboard shortcut inside any demo</span></div>
+<div class="bar-cell"><b>Made yours</b><span>Your words, photos and colors</span></div>
 </div></section>
 <section class="section" id="grid"><div class="wrap">
 <div class="sec-head reveal">
@@ -110,136 +113,136 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 </div>
 <div class="g3" id="grid-inner">
 <article class="tcard reveal" data-cat="food">
-<a aria-label="Open the Harbor &amp; Vine Restaurant demo" class="cover" href="restaurant.html"></a>
-<div class="pic">
-<img alt="Harbor &amp; Vine Restaurant website concept" height="1200" loading="lazy" src="/restaurant.jpg" width="1800"/>
-<span class="ribbon">RESTAURANT</span>
-<span class="face"><b>Harbor &amp; Vine ↗</b><span>Editorial · Cormorant Garamond</span></span>
+<a aria-label="Open the Harbor &amp; Vine Restaurant demo" class="cover" href="/restaurant.html"></a>
+<div class="pic pic-site">
+<img alt="Homepage of the Harbor &amp; Vine restaurant demo" height="800" loading="lazy" src="/img/site-restaurant-640.webp" srcset="/img/site-restaurant-640.webp 640w, /img/site-restaurant-1200.webp 1200w" sizes="(max-width:860px) 90vw, 390px" width="1280"/>
 </div>
 <div class="body">
-<p>Fine-dining editorial layout. A two-column menu with illustrative prices, a wine programme, private dining tiers and a reservation path that never buries the phone number.</p>
+<span class="tag">Restaurant</span>
+<h3>Harbor &amp; Vine <span aria-hidden="true">↗</span></h3>
+<p>For restaurants and bars. Your menu, wine list, hours and reservations are easy to find, and the phone number is never buried.</p>
 <div class="feats"><span>Seasonal menu</span><span>Reservations</span><span>Private dining</span><span>Wine list</span></div>
 <div class="open">
 <em>Open in</em>
-<a href="restaurant.html?mode=light">Light</a>
-<a href="restaurant.html?mode=dark">Dark</a>
+<a href="/restaurant.html?mode=light">Light</a>
+<a href="/restaurant.html?mode=dark">Dark</a>
 </div>
 </div>
 </article><article class="tcard reveal" data-cat="home">
-<a aria-label="Open the Field &amp; Form Landscaping demo" class="cover" href="landscape.html"></a>
-<div class="pic">
-<img alt="Field &amp; Form Landscaping website concept" height="1200" loading="lazy" src="/landscape.jpg" width="1800"/>
-<span class="ribbon">LANDSCAPING</span>
-<span class="face"><b>Field &amp; Form ↗</b><span>Organic · Libre Baskerville</span></span>
+<a aria-label="Open the Field &amp; Form Landscaping demo" class="cover" href="/landscape.html"></a>
+<div class="pic pic-site">
+<img alt="Homepage of the Field &amp; Form landscaping demo" height="800" loading="lazy" src="/img/site-landscape-640.webp" srcset="/img/site-landscape-640.webp 640w, /img/site-landscape-1200.webp 1200w" sizes="(max-width:860px) 90vw, 390px" width="1280"/>
 </div>
 <div class="body">
-<p>Soft, oversized radii and photography-led sections for trades where the finished work sells the job. Five-stage process timeline and three seasonal care tiers.</p>
+<span class="tag">Landscaping</span>
+<h3>Field &amp; Form <span aria-hidden="true">↗</span></h3>
+<p>For landscapers, lawn care and outdoor trades. Big photos of finished work, a clear five-step process and seasonal care plans.</p>
 <div class="feats"><span>Design process</span><span>Project archive</span><span>Care plans</span><span>Photo estimates</span></div>
 <div class="open">
 <em>Open in</em>
-<a href="landscape.html?mode=light">Light</a>
-<a href="landscape.html?mode=dark">Dark</a>
+<a href="/landscape.html?mode=light">Light</a>
+<a href="/landscape.html?mode=dark">Dark</a>
 </div>
 </div>
 </article><article class="tcard reveal" data-cat="auto">
-<a aria-label="Open the Gloss Garage Auto detailing demo" class="cover" href="auto.html"></a>
-<div class="pic">
-<img alt="Gloss Garage Auto detailing website concept" height="1200" loading="lazy" src="/auto.jpg" width="1800"/>
-<span class="ribbon">AUTO DETAILING</span>
-<span class="face"><b>Gloss Garage ↗</b><span>Technical · Bebas Neue</span></span>
+<a aria-label="Open the Gloss Garage Auto detailing demo" class="cover" href="/auto.html"></a>
+<div class="pic pic-site">
+<img alt="Homepage of the Gloss Garage auto detailing demo" height="800" loading="lazy" src="/img/site-auto-640.webp" srcset="/img/site-auto-640.webp 640w, /img/site-auto-1200.webp 1200w" sizes="(max-width:860px) 90vw, 390px" width="1280"/>
 </div>
 <div class="body">
-<p>Matte-black studio styling with a full coating specification table, three correction stages explained honestly, and a clear booking path.</p>
+<span class="tag">Auto detailing</span>
+<h3>Gloss Garage <span aria-hidden="true">↗</span></h3>
+<p>For detailers, body shops and garages. Packages with clear prices, what each step involves, and one easy way to book.</p>
 <div class="feats"><span>Package pricing</span><span>Spec table</span><span>Correction stages</span><span>Booking path</span></div>
 <div class="open">
 <em>Open in</em>
-<a href="auto.html?mode=light">Light</a>
-<a href="auto.html?mode=dark">Dark</a>
+<a href="/auto.html?mode=light">Light</a>
+<a href="/auto.html?mode=dark">Dark</a>
 </div>
 </div>
 </article><article class="tcard reveal" data-cat="food">
-<a aria-label="Open the Sunday Crumb Bakery &amp; café demo" class="cover" href="bakery.html"></a>
-<div class="pic">
-<img alt="Sunday Crumb Bakery &amp; café website concept" height="1200" loading="lazy" src="/bakery.jpg" width="1800"/>
-<span class="ribbon">BAKERY &amp; CAFÉ</span>
-<span class="face"><b>Sunday Crumb ↗</b><span>Warm · Fraunces + Caveat</span></span>
+<a aria-label="Open the Sunday Crumb Bakery &amp; café demo" class="cover" href="/bakery.html"></a>
+<div class="pic pic-site">
+<img alt="Homepage of the Sunday Crumb bakery &amp; café demo" height="800" loading="lazy" src="/img/site-bakery-640.webp" srcset="/img/site-bakery-640.webp 640w, /img/site-bakery-1200.webp 1200w" sizes="(max-width:860px) 90vw, 390px" width="1280"/>
 </div>
 <div class="body">
-<p>Paper-cream palette with hand-lettered notes and blob-shaped imagery. A daily counter board that shows sold-out items honestly, plus catering boxes.</p>
+<span class="tag">Bakery &amp; café</span>
+<h3>Sunday Crumb <span aria-hidden="true">↗</span></h3>
+<p>For bakeries, cafés and coffee shops. A daily board that shows what is fresh and what is sold out, plus catering orders.</p>
 <div class="feats"><span>Daily board</span><span>Bread schedule</span><span>Catering</span><span>Allergen notes</span></div>
 <div class="open">
 <em>Open in</em>
-<a href="bakery.html?mode=light">Light</a>
-<a href="bakery.html?mode=dark">Dark</a>
+<a href="/bakery.html?mode=light">Light</a>
+<a href="/bakery.html?mode=dark">Dark</a>
 </div>
 </div>
 </article><article class="tcard reveal" data-cat="wellness">
-<a aria-label="Open the Northpoint Strength Gym &amp; fitness demo" class="cover" href="fitness.html"></a>
-<div class="pic">
-<img alt="Northpoint Strength Gym &amp; fitness website concept" height="1200" loading="lazy" src="/fitness.jpg" width="1800"/>
-<span class="ribbon">GYM &amp; FITNESS</span>
-<span class="face"><b>Northpoint Strength ↗</b><span>Compressed · Bebas + Barlow Condensed</span></span>
+<a aria-label="Open the Northpoint Strength Gym &amp; fitness demo" class="cover" href="/fitness.html"></a>
+<div class="pic pic-site">
+<img alt="Homepage of the Northpoint Strength gym &amp; fitness demo" height="800" loading="lazy" src="/img/site-fitness-640.webp" srcset="/img/site-fitness-640.webp 640w, /img/site-fitness-1200.webp 1200w" sizes="(max-width:860px) 90vw, 390px" width="1280"/>
 </div>
 <div class="body">
-<p>Enormous condensed type on near-black, with a full weekly timetable, coach profiles and four membership tiers priced in the open.</p>
+<span class="tag">Gym &amp; fitness</span>
+<h3>Northpoint Strength <span aria-hidden="true">↗</span></h3>
+<p>For gyms and trainers. A weekly class schedule, coach profiles and membership options people can compare at a glance.</p>
 <div class="feats"><span>Timetable</span><span>Coach profiles</span><span>Pricing tiers</span><span>Free-trial intake</span></div>
 <div class="open">
 <em>Open in</em>
-<a href="fitness.html?mode=light">Light</a>
-<a href="fitness.html?mode=dark">Dark</a>
+<a href="/fitness.html?mode=light">Light</a>
+<a href="/fitness.html?mode=dark">Dark</a>
 </div>
 </div>
 </article><article class="tcard reveal" data-cat="wellness">
-<a aria-label="Open the Linden &amp; Co Salon &amp; spa demo" class="cover" href="salon.html"></a>
-<div class="pic">
-<img alt="Linden &amp; Co Salon &amp; spa website concept" height="1200" loading="lazy" src="/salon.jpg" width="1800"/>
-<span class="ribbon">SALON &amp; SPA</span>
-<span class="face"><b>Linden &amp; Co ↗</b><span>Couture · Cinzel + Cormorant</span></span>
+<a aria-label="Open the Linden &amp; Co Salon &amp; spa demo" class="cover" href="/salon.html"></a>
+<div class="pic pic-site">
+<img alt="Homepage of the Linden &amp; Co salon &amp; spa demo" height="800" loading="lazy" src="/img/site-salon-640.webp" srcset="/img/site-salon-640.webp 640w, /img/site-salon-1200.webp 1200w" sizes="(max-width:860px) 90vw, 390px" width="1280"/>
 </div>
 <div class="body">
-<p>Wide-tracked capitals, hairline rules and generous whitespace. A service menu with duration and price on every line, stylist profiles and treatment rituals.</p>
+<span class="tag">Salon &amp; spa</span>
+<h3>Linden &amp; Co <span aria-hidden="true">↗</span></h3>
+<p>For salons, spas and barbers. A service menu with times and prices on every line, plus your stylists and booking.</p>
 <div class="feats"><span>Service menu</span><span>Durations &amp; prices</span><span>Stylists</span><span>Patch tests</span></div>
 <div class="open">
 <em>Open in</em>
-<a href="salon.html?mode=light">Light</a>
-<a href="salon.html?mode=dark">Dark</a>
+<a href="/salon.html?mode=light">Light</a>
+<a href="/salon.html?mode=dark">Dark</a>
 </div>
 </div>
 </article><article class="tcard reveal" data-cat="home">
-<a aria-label="Open the Granite Ridge Contractor demo" class="cover" href="contractor.html"></a>
-<div class="pic">
-<img alt="Granite Ridge Contractor website concept" height="1200" loading="lazy" src="/contractor.jpg" width="1800"/>
-<span class="ribbon">CONTRACTOR</span>
-<span class="face"><b>Granite Ridge ↗</b><span>Structural · Montserrat 900</span></span>
+<a aria-label="Open the Granite Ridge Contractor demo" class="cover" href="/contractor.html"></a>
+<div class="pic pic-site">
+<img alt="Homepage of the Granite Ridge contractor demo" height="800" loading="lazy" src="/img/site-contractor-640.webp" srcset="/img/site-contractor-640.webp 640w, /img/site-contractor-1200.webp 1200w" sizes="(max-width:860px) 90vw, 390px" width="1280"/>
 </div>
 <div class="body">
-<p>Heavy uppercase blocks with a licensing badge strip above the fold, three financing routes, a reviews column and an estimate form built for photos.</p>
+<span class="tag">Contractor</span>
+<h3>Granite Ridge <span aria-hidden="true">↗</span></h3>
+<p>For contractors, roofers, plumbers and electricians. Licensing up front, financing options, reviews and an estimate form.</p>
 <div class="feats"><span>Trust badges</span><span>Financing</span><span>Reviews</span><span>Photo estimates</span></div>
 <div class="open">
 <em>Open in</em>
-<a href="contractor.html?mode=light">Light</a>
-<a href="contractor.html?mode=dark">Dark</a>
+<a href="/contractor.html?mode=light">Light</a>
+<a href="/contractor.html?mode=dark">Dark</a>
 </div>
 </div>
 </article><article class="tcard reveal" data-cat="pro">
-<a aria-label="Open the Calloway &amp; Reed Professional services demo" class="cover" href="professional.html"></a>
-<div class="pic">
-<img alt="Calloway &amp; Reed Professional services website concept" height="1200" loading="lazy" src="/professional.jpg" width="1800"/>
-<span class="ribbon">PROFESSIONAL SERVICES</span>
-<span class="face"><b>Calloway &amp; Reed ↗</b><span>Conservative · Merriweather</span></span>
+<a aria-label="Open the Calloway &amp; Reed Professional services demo" class="cover" href="/professional.html"></a>
+<div class="pic pic-site">
+<img alt="Homepage of the Calloway &amp; Reed professional services demo" height="800" loading="lazy" src="/img/site-professional-640.webp" srcset="/img/site-professional-640.webp 640w, /img/site-professional-1200.webp 1200w" sizes="(max-width:860px) 90vw, 390px" width="1280"/>
 </div>
 <div class="body">
-<p>Restrained navy-and-brass grid for accounting, legal and advisory. Practice areas on a three-column rule, partner credentials and a qualified consultation flow.</p>
+<span class="tag">Professional services</span>
+<h3>Calloway &amp; Reed <span aria-hidden="true">↗</span></h3>
+<p>For accountants, lawyers and advisors. Practice areas, credentials and a simple way to request a consultation.</p>
 <div class="feats"><span>Practice areas</span><span>Credentials</span><span>Case studies</span><span>Secure handoff</span></div>
 <div class="open">
 <em>Open in</em>
-<a href="professional.html?mode=light">Light</a>
-<a href="professional.html?mode=dark">Dark</a>
+<a href="/professional.html?mode=light">Light</a>
+<a href="/professional.html?mode=dark">Dark</a>
 </div>
 </div>
 </article>
 </div>
-<p class="muted-sm reveal" style="margin-top:30px">Do not see your trade? The structure matters more than the label — the contractor theme suits plumbers, electricians and HVAC just as well as roofers, and the bakery theme works for a florist or a coffee roaster. Tell Anthony &amp; Luciano what you do and we will point you at the closest starting point.</p>
+<p class="muted-sm reveal" style="margin-top:30px">Do not see your trade? The structure matters more than the label. The contractor theme suits plumbers, electricians and HVAC just as well as roofers, and the bakery theme works for a florist or a coffee roaster. Tell Anthony &amp; Luciano what you do and we will point you at the closest starting point.</p>
 </div></section>
 <section class="section tint"><div class="wrap">
 <div class="sec-head reveal">
@@ -250,10 +253,10 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 <div class="reveal">
 <h3 style="margin-bottom:18px">Built into every one</h3>
 <div class="rows">
-<div class="row"><div><h4>Phone, tablet and desktop</h4><p>Designed at 390px first, then opened up — not squeezed down afterwards.</p></div></div>
+<div class="row"><div><h4>Phone, tablet and desktop</h4><p>Designed for phones first, then opened up for bigger screens.</p></div></div>
 <div class="row"><div><h4>A hand-tuned dark mode</h4><p>Each palette has a second version designed for it, rather than an inverted filter.</p></div></div>
-<div class="row"><div><h4>Keyboard and screen-reader support</h4><p>Skip links, visible focus, labelled controls, and a working tab order.</p></div></div>
-<div class="row"><div><h4>Reduced-motion respect</h4><p>Reduced-motion preferences are respected, with controls for background video.</p></div></div>
+<div class="row"><div><h4>Keyboard and screen-reader support</h4><p>Skip links, visible focus, labeled controls, and a working tab order.</p></div></div>
+<div class="row"><div><h4>Easy on the eyes</h4><p>If a visitor has turned off animations on their phone, the site turns them off too.</p></div></div>
 <div class="row"><div><h4>Fast on cell data</h4><p>Lightweight code, lazy-loaded supporting imagery, and no tracking scripts.</p></div></div>
 </div>
 </div>
@@ -275,23 +278,35 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 <span class="kicker nomark" style="color:inherit;opacity:.72">Found one you like?</span>
 <h2>Name the theme in your message.</h2>
 <p>Open two or three on your phone, decide which one you would trust if it belonged to a competitor, then tell Anthony &amp; Luciano which it was and what your site needs to do better.</p>
-<div class="hero-cta"><a class="btn" href="index.html#pricing">See what's included</a><a class="btn btn-on-dark" href="index.html#start">Start a project</a></div>
+<div class="hero-cta"><a class="btn" href="/#pricing">See what's included</a><a class="btn btn-on-dark" href="/#start">Start a project</a></div>
 </div>
 </div></section>
 </main>
 <div class="wrap">
 <footer class="site-foot">
-<a class="logo" href="index.html">NextDay.<span>DIGITAL</span></a>
-<span><a href="themes.html">Website themes</a>  ·  <a href="index.html#what">What you get</a>  ·  <a href="index.html#pricing">Plans</a>  ·  <a href="index.html#faq">FAQ</a>  ·  <a data-pricing-cta="billing" href="https://billing.stripe.com/p/login/00waEWaDTbUzc9vbD37ok00" target="_blank" rel="noopener noreferrer" aria-label="Manage billing (opens Stripe in a new tab)">Manage billing</a></span>
-<span><a href="refund.html">Refunds</a> &nbsp;·&nbsp; <a href="terms.html">Terms</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></span>
+<div class="foot-brand"><a class="logo" href="/">NextDay.<span>DIGITAL</span></a>
+<p>Small-business websites, live within 24 hours of payment once we have your details. Based in Conway, SC. Serving Myrtle Beach, Charleston and the South Carolina coast.</p></div>
+<nav aria-label="Explore"><h2>Explore</h2>
+<a aria-current="page" href="/themes.html">Website themes</a>
+<a href="/pricing/">Plans</a>
+<a href="/website-in-24-hours/">Website in 24 hours</a>
+<a href="/small-business-website-design/">Small business websites</a>
+<a href="/web-design-conway-sc/">Web design in Conway, SC</a></nav>
+<nav aria-label="Help"><h2>Help</h2>
+<a href="/#faq">FAQ</a>
+<a data-pricing-cta="billing" href="https://billing.stripe.com/p/login/00waEWaDTbUzc9vbD37ok00" target="_blank" rel="noopener noreferrer" aria-label="Manage billing (opens Stripe in a new tab)">Manage billing</a>
+<a href="/refund.html">Refunds</a>
+<a href="/terms.html">Terms</a>
+<a href="/privacy.html">Privacy</a></nav>
+<div class="foot-contact"><h2>Contact</h2>
+<a href="mailto:anthonyalfano157@gmail.com">Email Anthony &amp; Luciano</a>
 <a class="social-link" href="https://www.instagram.com/nextday.digital" target="_blank" rel="noopener noreferrer" aria-label="NextDay Digital on Instagram, @nextday.digital (opens in a new tab)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="0.9" fill="currentColor" stroke="none"/></svg><span>@nextday.digital</span></a>
-<span><a href="web-design-conway-sc/">Conway, SC</a> · <a href="/website-in-24-hours/">Website in 24 hours</a> · <a href="/small-business-website-design/">Small business websites</a> · <a href="/pricing/">Plans</a> · serving the US · <a href="mailto:anthonyalfano157@gmail.com"><u>Email Anthony &amp; Luciano</u></a></span>
-<address>6650 Rivers Ave Ste 105 #570633<br/>North Charleston, SC 29406</address>
+<address>Mailing address<br/>6650 Rivers Ave Ste 105 #570633<br/>North Charleston, SC 29406</address></div>
 </footer>
 </div>
-<script src="pricing-config.js"></script>
-<script src="pricing.js"></script>
-<script src="app.js"></script>
-<script src="theme-fx.js"></script>
-<script src="site-upgrades.js"></script><script id="ndd-mobile-mode-script">(function(){var m=document.querySelector(".mode-btn--mobile"),d=document.querySelector(".menu [data-toggle-mode]");if(!m||!d)return;function sync(){m.textContent=d.textContent}sync();m.addEventListener("click",function(){d.click();setTimeout(sync,0)})})();</script></body>
+<script src="/pricing-config.js"></script>
+<script src="/pricing.js"></script>
+<script src="/app.js"></script>
+<script src="/theme-fx.js"></script>
+<script src="/site-upgrades.js"></script><script id="ndd-mobile-mode-script">(function(){var m=document.querySelector(".mode-btn--mobile"),d=document.querySelector(".menu [data-toggle-mode]");if(!m||!d)return;function sync(){m.textContent=d.textContent}sync();m.addEventListener("click",function(){d.click();setTimeout(sync,0)})})();</script></body>
 </html>

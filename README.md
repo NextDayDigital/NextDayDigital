@@ -12,7 +12,11 @@ AGENCY FORM: Prepares an email, not a backend submission. Preview, copy fallback
 
 RESERVATIONS: Explicitly a demonstration. Required fields and past dates are validated, then a request preview is shown. No fictional inbox is contacted and no table is held.
 
-VIDEO: Keep Restaurant-Home-Video.mp4 and Restaurant-Home-Video-Mobile.mp4 in the root. Muted playback, pause/play control, mobile fallback, reduced-motion handling, and hidden-tab pause are included. Browser autoplay restrictions still apply.
+VIDEO: Only the contractor and gym demos use a hero video (video/ folder). The other six use photo heroes. The older clips in the root showed other companies' names and are no longer loaded by any page.
+
+IMAGES: Pages load the small WebP files in img/. The full-size JPGs in the root are the originals. img/site-*.webp are screenshots of the demos used on the theme cards. img/og/ holds the pictures shown when a link is shared.
+
+FONTS: NextDay pages use the font files in fonts/. The demos still load theirs from Google Fonts.
 
 EFFECTS: theme-fx.css was absent from both uploads; a compatible stylesheet is reconstructed. It uses the supplied SVG tool cursors and a dark shadow only. Back up any newer deployed custom-fork-image integration before replacing effects files.
 
@@ -20,8 +24,6 @@ REMAINING PRODUCTION WORK:
 - Test desktop and phone portrait/landscape, keyboard navigation, and live sheet loading on the deployed site.
 - Connect a real form or booking provider for actual submissions and reservations.
 - Keep approved photography. Repeated interior images presented as staff portraits were removed; other gallery images remain placeholders.
-- Confirm canonical domain and sitemap before moving away from nextdaydigital.digital.
-- 404.html retains relative paths; deeply nested missing URLs need a deployment-aware base path. No GitHub project base is guessed.
 - Only the restaurant is a seven-page demo; the other seven retain their original single-page architecture.
 
-See AUDIT-AND-VALIDATION.txt for testing boundaries.
+Older handoff notes are in _notes/.

@@ -11,16 +11,17 @@
 <meta content="website" property="og:type"/>
 <meta content="Linden &amp; Co · salon and spa website concept by NextDay Digital" property="og:title"/>
 <meta content="Salon and spa website concept: a service menu with durations and prices, stylist profiles, treatment rituals and a booking path." property="og:description"/>
-<meta content="https://nextdaydigital.org/salon.jpg" property="og:image"/>
+<meta content="https://nextdaydigital.org/img/og/salon.jpg" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="https://nextdaydigital.org/salon.jpg" name="twitter:image"/>
+<meta content="https://nextdaydigital.org/img/og/salon.jpg" name="twitter:image"/>
 <link href="/assets/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="/assets/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
 <link href="/favicon.ico" rel="icon"/>
 <link href="/assets/apple-touch-icon.png" rel="apple-touch-icon"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link as="image" fetchpriority="high" href="/salon-b-roll.jpg" rel="preload"/>
+
+<link as="image" fetchpriority="high" href="/img/salon-1600.webp" imagesrcset="/img/salon-640.webp 640w, /img/salon-1200.webp 1200w, /img/salon-1600.webp 1408w" imagesizes="100vw" rel="preload"/>
 <link href="base.css" rel="stylesheet"/>
 <link href="theme-salon.css" rel="stylesheet"/>
 <link href="theme-fx.css" rel="stylesheet"/>
@@ -29,7 +30,7 @@
 try{s=localStorage.getItem('ndd-mode')}catch(e){}
 h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='light')?s:h.getAttribute('data-default'))||'light'))})();
 </script>
-<link href="site-upgrades.css" id="ndd-upgrade-css" rel="stylesheet"/><style id="ndd-video-style">/* Video zoom: raise above 1 ONLY if the MP4 has black bars baked into it. */:root{--ndd-video-zoom:1.34}.hero.ndd-video-hero{position:relative;isolation:isolate;overflow:hidden;background:#000}.hero.ndd-video-hero>.ndd-fallback,.hero.ndd-video-hero>.ndd-video{position:absolute;inset:0;margin:0;width:100%;height:100%;min-width:100%;min-height:100%;max-width:none;max-height:none;object-fit:cover;object-position:var(--ndd-video-pos,50% 50%);transform:scale(var(--ndd-video-zoom,1));transform-origin:50% 50%;pointer-events:none;z-index:0}.hero.ndd-video-hero>.ndd-fallback{display:block;opacity:1;visibility:visible}.hero.ndd-video-hero>.ndd-video{display:block;opacity:1;visibility:visible}.hero.ndd-video-hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#000a,#0004);pointer-events:none}.hero.ndd-video-hero>.hero-inner{position:relative;z-index:2}.hero.ndd-video-hero>.ndd-toggle{position:absolute;right:18px;bottom:18px;z-index:3;background:#000a;color:white;border:1px solid #fff9;padding:9px 14px;border-radius:6px;font:inherit;cursor:pointer}.ndd-toggle[hidden]{display:none!important}.ndd-toggle:focus-visible{outline:3px solid white;outline-offset:3px}@media(max-width:860px){.hero.ndd-video-hero>.ndd-fallback,.hero.ndd-video-hero>.ndd-video{object-position:var(--ndd-video-mobile-pos,var(--ndd-video-pos,50% 50%));transform:scale(var(--ndd-video-mobile-zoom,var(--ndd-video-zoom,1)))}}</style></head>
+<link href="site-upgrades.css" id="ndd-upgrade-css" rel="stylesheet"/><style id="ndd-video-style">/* Video zoom: raise above 1 ONLY if the MP4 has black bars baked into it. */:root{--ndd-video-zoom:1}.hero.ndd-video-hero{position:relative;isolation:isolate;overflow:hidden;background:#000}.hero.ndd-video-hero>.ndd-fallback,.hero.ndd-video-hero>.ndd-video{position:absolute;inset:0;margin:0;width:100%;height:100%;min-width:100%;min-height:100%;max-width:none;max-height:none;object-fit:cover;object-position:var(--ndd-video-pos,50% 50%);transform:scale(var(--ndd-video-zoom,1));transform-origin:50% 50%;pointer-events:none;z-index:0}.hero.ndd-video-hero>.ndd-fallback{display:block;opacity:1;visibility:visible}.hero.ndd-video-hero>.ndd-video{display:block;opacity:1;visibility:visible}.hero.ndd-video-hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#000a,#0004);pointer-events:none}.hero.ndd-video-hero>.hero-inner{position:relative;z-index:2}.hero.ndd-video-hero>.ndd-toggle{position:absolute;right:18px;bottom:18px;z-index:3;background:#000a;color:white;border:1px solid #fff9;padding:9px 14px;border-radius:6px;font:inherit;cursor:pointer}.ndd-toggle[hidden]{display:none!important}.ndd-toggle:focus-visible{outline:3px solid white;outline-offset:3px}@media(max-width:860px){.hero.ndd-video-hero>.ndd-fallback,.hero.ndd-video-hero>.ndd-video{object-position:var(--ndd-video-mobile-pos,var(--ndd-video-pos,50% 50%));transform:scale(var(--ndd-video-mobile-zoom,var(--ndd-video-zoom,1)))}}</style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div aria-hidden="true" class="bartop" id="prog"></div>
@@ -47,24 +48,23 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 <div class="wrap"><a href="#hair">Hair menu</a><a href="#skin">Skin rituals</a><a href="#team">Our artists</a><a href="#rituals">The experience</a><a href="#contact">Book</a></div>
 </nav>
 <main id="main">
-<section class="hero ndd-video-hero"><img alt="" aria-hidden="true" class="ndd-fallback" fetchpriority="high" src="/salon-b-roll.jpg"/><video aria-hidden="true" autoplay="" class="ndd-video" id="ndd-video" loop="" muted="" playsinline="" webkit-playsinline="" poster="/salon-b-roll.jpg" preload="auto" tabindex="-1"><source src="/salon-b-roll.mp4" type="video/mp4"/></video>
+<section class="hero ndd-video-hero hero-still"><img alt="" aria-hidden="true" class="ndd-fallback" fetchpriority="high" src="/img/salon-1600.webp" srcset="/img/salon-640.webp 640w, /img/salon-1200.webp 1200w, /img/salon-1600.webp 1408w" sizes="100vw"/>
 
 <div class="hero-inner">
 <span class="kicker">Hair · Skin · Quiet</span>
 <h1>An hour that<br/>feels like yours.</h1>
-<p>Colour, cutting and restorative treatment in a room designed to slow the day down. Unhurried appointments, and a consultation before anything begins.</p>
+<p>Color, cutting and restorative treatment in a room designed to slow the day down. Unhurried appointments, and a consultation before anything begins.</p>
 <div class="hero-cta">
 <a class="btn" href="#hair">View the service menu</a>
 <a class="btn btn-on-dark" href="#contact">Book an appointment</a>
 </div>
 <p class="hero-meta">Tuesday–Saturday  ·  Consultations always free</p>
-</div>
-<button aria-controls="ndd-video" class="ndd-toggle" hidden="" type="button">Play video</button></section>
+</div></section>
 <section class="bar"><div class="wrap"><div class="bar-cell"><b>Consultation</b><span>Free, and always first</span></div><div class="bar-cell"><b>Unhurried</b><span>One guest per chair, per slot</span></div><div class="bar-cell"><b>Nine</b><span>Stylists and therapists</span></div><div class="bar-cell"><b>Evening</b><span>Late until 8pm Thu &amp; Fri</span></div></div></section>
 <section class="section" id="hair"><div class="wrap">
 <div class="sec-head reveal">
 <div><span class="kicker">Hair</span><h2>The service menu</h2></div>
-<p class="lede">Every price is a starting point and every appointment includes the consultation. Colour work is quoted properly once we have seen your hair.</p>
+<p class="lede">Every price is a starting point and every appointment includes the consultation. Color work is quoted properly once we have seen your hair.</p>
 </div>
 <div class="g2" style="--gap:7%">
 <div class="reveal">
@@ -77,13 +77,13 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 </div>
 </div>
 <div class="reveal" style="--d:110ms">
-<h3 style="margin-bottom:22px">Colour</h3>
+<h3 style="margin-bottom:22px">Color</h3>
 <div class="rows">
-<div class="row"><div><h4>Gloss &amp; tone</h4><p>Refresh tone and shine between colour appointments.</p></div><span class="price">65<span class="meta">45 min</span></span></div>
-<div class="row"><div><h4>Root colour</h4><p>Regrowth only, with a finish.</p></div><span class="price">95<span class="meta">90 min</span></span></div>
+<div class="row"><div><h4>Gloss &amp; tone</h4><p>Refresh tone and shine between color appointments.</p></div><span class="price">65<span class="meta">45 min</span></span></div>
+<div class="row"><div><h4>Root color</h4><p>Regrowth only, with a finish.</p></div><span class="price">95<span class="meta">90 min</span></span></div>
 <div class="row"><div><h4>Half balayage</h4><p>Hand-painted through the top sections.</p></div><span class="price">160<span class="meta">150 min</span></span></div>
 <div class="row"><div><h4>Full balayage</h4><p>Full head, toned and finished.</p></div><span class="price">220<span class="meta">180 min</span></span></div>
-<div class="row"><div><h4>Corrective colour</h4><p>Quoted after a consultation. Always.</p></div><span class="price">from 240<span class="meta">by consult</span></span></div>
+<div class="row"><div><h4>Corrective color</h4><p>Quoted after a consultation. Always.</p></div><span class="price">from 240<span class="meta">by consult</span></span></div>
 </div>
 </div>
 </div>
@@ -104,7 +104,7 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 <div class="mosaic reveal" style="--d:110ms">
   <div class="shot">
     <img
-      src="salon-hair.jpg"
+      src="/img/salon-hair-1200.webp" srcset="/img/salon-hair-640.webp 640w, /img/salon-hair-1200.webp 965w" sizes="(max-width:860px) 92vw, 620px"
       alt="Hair salon treatment area"
       width="1800"
       height="1200"
@@ -115,7 +115,7 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 
   <div class="shot">
     <img
-      src="salon-nails.jpg"
+      src="/img/salon-nails-1200.webp" srcset="/img/salon-nails-640.webp 640w, /img/salon-nails-1200.webp 904w" sizes="(max-width:860px) 92vw, 620px"
       alt="Nail treatment area"
       width="1800"
       height="1200"
@@ -126,7 +126,7 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 
   <div class="shot">
     <img
-      src="salon-wellness.jpg"
+      src="/img/salon-wellness-1200.webp" srcset="/img/salon-wellness-640.webp 640w, /img/salon-wellness-1200.webp 870w" sizes="(max-width:860px) 92vw, 620px"
       alt="Wellness treatment area"
       width="1800"
       height="1200"
@@ -144,8 +144,8 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 </div>
 <div class="g3">
 <article class="stylist reveal">
-<h3>Elena Marsh</h3><span>Colour director</span>
-<p class="muted-sm" style="margin-top:12px">Balayage and corrective colour. Books four to six weeks ahead.</p></article>
+<h3>Elena Marsh</h3><span>Color director</span>
+<p class="muted-sm" style="margin-top:12px">Balayage and corrective color. Books four to six weeks ahead.</p></article>
 <article class="stylist reveal" style="--d:110ms">
 <h3>Jonah Pike</h3><span>Senior stylist · cutting</span>
 <p class="muted-sm" style="margin-top:12px">Precision cutting and curly hair. Tuesday to Saturday.</p></article>
@@ -165,7 +165,7 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 </div></section>
 <section class="section"><div class="wrap-narrow">
 <div class="center reveal"><span class="kicker nomark">Good to know</span><h2 style="margin-bottom:38px">Before you book</h2></div>
-<details class="faq-item"><summary>How do I know which appointment to book?</summary><p>Book the consultation if you are unsure · it is free and it takes fifteen minutes. A real build can also recommend the right service and duration from a few questions.</p></details><details class="faq-item"><summary>Do you require a deposit?</summary><p>For colour appointments over two hours, yes. It comes off the final bill and is refundable with forty-eight hours’ notice.</p></details><details class="faq-item"><summary>Can I request a specific stylist?</summary><p>Always. Each profile books directly into that person’s calendar rather than a general queue.</p></details><details class="faq-item"><summary>What if I am unhappy with the result?</summary><p>Tell us within seven days and we will put it right at no charge. It is rare, and it is far better than you living with it.</p></details><details class="faq-item"><summary>Do you do patch tests?</summary><p>Required at least forty-eight hours before any colour service for new guests. A real build books the patch test automatically alongside the appointment.</p></details>
+<details class="faq-item"><summary>How do I know which appointment to book?</summary><p>Book the consultation if you are unsure · it is free and it takes fifteen minutes. A real build can also recommend the right service and duration from a few questions.</p></details><details class="faq-item"><summary>Do you require a deposit?</summary><p>For color appointments over two hours, yes. It comes off the final bill and is refundable with forty-eight hours’ notice.</p></details><details class="faq-item"><summary>Can I request a specific stylist?</summary><p>Always. Each profile books directly into that person’s calendar rather than a general queue.</p></details><details class="faq-item"><summary>What if I am unhappy with the result?</summary><p>Tell us within seven days and we will put it right at no charge. It is rare, and it is far better than you living with it.</p></details><details class="faq-item"><summary>Do you do patch tests?</summary><p>Required at least forty-eight hours before any color service for new guests. A real build books the patch test automatically alongside the appointment.</p></details>
 </div></section>
 <section class="section tint" id="contact"><div class="wrap">
 <div class="sec-head reveal"><div><span class="kicker">Visit</span><h2>Linden Court</h2></div></div>
@@ -201,5 +201,5 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 </div>
 <script src="app.js"></script>
 <script src="theme-fx.js"></script>
-<script src="site-upgrades.js"></script><script id="ndd-video-script">(function(){document.querySelectorAll('.ndd-video-hero').forEach(function(h){var v=h.querySelector('video'),b=h.querySelector('.ndd-toggle'),failed=false,userPaused=false,evs=['pointerup','touchend','click','keydown','scroll'];function label(){b.textContent=v.paused?'Play video':'Pause video'}function hide(){h.classList.remove('video-ready');b.hidden=true}function fail(){failed=true;v.pause();hide()}function arm(){evs.forEach(function(e){addEventListener(e,play,{passive:true})})}function disarm(){evs.forEach(function(e){removeEventListener(e,play)})}function play(){if(failed||userPaused||document.hidden)return;v.muted=true;v.defaultMuted=true;var p=v.play();if(p&&p.catch)p.catch(function(){hide();showAnim()})}v.addEventListener('playing',function(){h.classList.add('video-ready');b.hidden=false;label();disarm();hideAnim()});v.addEventListener('pause',function(){label();if(!userPaused&&!document.hidden)arm()});var s=v.querySelector('source'),full=s.getAttribute('src'),lite=full.replace('.mp4','-mobile.mp4'),isLite=false;var anim=null;function showAnim(){if(anim||failed)return;anim=new Image();anim.className='ndd-video ndd-anim';anim.alt='';anim.setAttribute('aria-hidden','true');anim.src=full.replace('-b-roll.mp4','-b-roll-anim.webp');v.insertAdjacentElement('afterend',anim)}function hideAnim(){if(anim){anim.remove();anim=null}}function useFull(){isLite=false;s.setAttribute('src',full);v.load()}v.addEventListener('error',fail);s.addEventListener('error',function(){if(isLite)useFull();else fail()});v.addEventListener('canplay',play);v.addEventListener('loadeddata',play);document.addEventListener('visibilitychange',play);addEventListener('pageshow',play);b.addEventListener('click',function(){if(v.paused){userPaused=false;play()}else{userPaused=true;v.pause()}});v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');arm();play();setTimeout(function(){if(v.paused&&!userPaused)showAnim()},2500)})})();</script></body>
+<script src="site-upgrades.js"></script></body>
 </html>
