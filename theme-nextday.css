@@ -170,3 +170,7 @@ html[data-site="agency"] .hero .hero-inner{margin-left:max(5%,calc((100% - 1200p
 /* Links inside text should look like links */
 main p a:not(.btn):not(.social-link),main details a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 main p a:not(.btn):hover{color:var(--accent)}
+
+/* The form offers a text first on phones. Computers mostly can't open a text app, so they get email only. */
+.send-text{display:none}
+@media(hover:none) and (pointer:coarse){.send-text{display:inline-flex;order:-1}.send-email{background:transparent;color:var(--fg);border-color:var(--line)}}
