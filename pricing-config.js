@@ -30,18 +30,18 @@ window.NDD_PRICING = {
       "Custom, mobile-friendly website (up to 5 pages) with click-to-call, a contact form and a map",
       "Basic Google setup: titles, descriptions and sitemap",
       "Launch within 24 hours of payment",
-      "Connecting your own domain, plus a free .com for year 1 if you need one",
+      "Connecting your own domain",
       "Hosting included at no monthly cost",
       "1 week of free edits after launch",
       "14-day money-back guarantee if you haven't received your website"
     ]
   },
   noAccounts: {
-    title: "No accounts needed",
+    title: "No accounts with us",
     points: [
       "Pay as a guest on Stripe. No account to create.",
       "We host the site, so you don't need a hosting account.",
-      "Want a free .com? We register and connect it for you, and can transfer it to you later.",
+      "Need a domain? You buy it in your own name from a domain seller, and we connect it for you.",
       "Already own a domain? Add us as a user, or change two DNS records we send you (about 5 minutes).",
       "Google Business Profile is optional. Google has the owner verify it, then you can add us as a manager.",
       "Manage a monthly plan anytime from an emailed link. No password."
