@@ -1,4 +1,4 @@
-# NextDay Digital | Anthony & Luciano Alfano
+# Next Day Digital | Anthony & Luciano Alfano
 
 MERGED CODE PACKAGE: both upload batches, including the previous Part 2 upgrades.
 
@@ -16,7 +16,7 @@ VIDEO: Only the contractor and gym demos use a hero video (video/ folder). The o
 
 IMAGES: Pages load the small WebP files in img/. The full-size JPGs in the root are the originals. img/site-*.webp are screenshots of the demos used on the theme cards. img/og/ holds the pictures shown when a link is shared.
 
-FONTS: NextDay pages use the font files in fonts/. The demos still load theirs from Google Fonts.
+FONTS: Next Day Digital pages use the font files in fonts/. The demos still load theirs from Google Fonts.
 
 EFFECTS: theme-fx.css was absent from both uploads; a compatible stylesheet is reconstructed. It uses the supplied SVG tool cursors and a dark shadow only. Back up any newer deployed custom-fork-image integration before replacing effects files.
 
