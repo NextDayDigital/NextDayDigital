@@ -41,7 +41,7 @@
     this.stage = stage; this.space = space; this.pls = pls; this.bodies = bodies;
     this.a = [0, 0, 0, 0, 0, 0, 0]; this.va = [0, 0, 0, 0, 0, 0, 0];
     this.s = { e: 1, x: 0, y: 0, k: 1, h: 0, tx: 0, ty: 0, dim: 0 }; this.v = {}; this.t = { e: 1, x: 0, y: 0, k: 1, h: 0, tx: 0, ty: 0, dim: 0 };
-    this.on = -1; this.front = { x: 0, y: 0, k: 1 }; this.gap = 64; this.last = 0; this.busy = false; this.seen = true; this.drag = 0;
+    this.on = -1; this.front = { x: 0, y: 0, k: 1 }; this.gap = 64; this.low = .8; this.last = 0; this.busy = false; this.seen = true; this.drag = 0;
     this.name();
     var me = this; this.loop = function (n) { me.step(n); };
   }
@@ -79,9 +79,9 @@
     this.pls.forEach(function (p, i) {
       var up = 6 - i, ei = clamp(e * 1.5 - i * .083, 0, 1.06), z = (3 + up * 1.2 + (up + .9) * me.gap * ei - lift * e) * s.k, a = clamp(me.a[i], -.05, 1.05), q = ease(a);
       var hop = Math.sin(Math.PI * clamp(a, 0, 1)) * 60 * s.k, f = me.front;
-      put(p, mix(s.x + nx * z, f.x + me.drag * .5, q), mix(s.y + ny * z, f.y, q) - hop, mix(nz * z, 190, q) + hop, mix(s.k, f.k, q), mix(rx, s.ty * 7, q), mix(ry, s.tx * 11 + me.drag * .06, q), mix(rz, 0, q));
+      put(p, mix(s.x + nx * z, f.x + me.drag * .5, q), mix(s.y + ny * z, f.y, q) - hop, mix(nz * z, 380, q) + hop, mix(s.k, f.k * .875, q), mix(rx, s.ty * 7, q), mix(ry, s.tx * 11 + me.drag * .06, q), mix(rz, 0, q));
       p.style.setProperty('--e', clamp(ei, 0, 1).toFixed(3));
-      var vis = GLASS[i] ? clamp(ei * 2.2, 0, 1) : 1; p.style.opacity = (vis * mix(1, mix(.8, 1, q), clamp(s.dim, 0, 1))).toFixed(3);
+      var vis = GLASS[i] ? clamp(ei * 2.2, 0, 1) : 1; p.style.opacity = (vis * mix(1, mix(me.low, 1, q), clamp(s.dim, 0, 1))).toFixed(3);
     });
     this.stage.style.setProperty('--e', (clamp(e, 0, 1) * s.h).toFixed(3));
   };
@@ -109,12 +109,12 @@
       menu.style.opacity = m; menu.classList.toggle('up', m > .5);
       var t = st.t, f = st.front, k, copyH;
       if (wide) {
-        k = Math.min(1, (vh - 120) / 590, vw / 1240); st.gap = 66;
+        k = Math.min(1, (vh - 120) / 590, vw / 1240); st.gap = 66; st.low = .8;
         var kk = Math.min(.84, (vh - 110) / 760, vw / 1680);
         t.x = mix(vw * .235, vw * .27, e); t.y = mix(24, 30, e); t.k = mix(k, kk, e);
         f.x = vw * .015; f.y = 24; f.k = Math.min(.96, (vh - 150) / 570, vw / 1330);
       } else {
-        st.gap = 58; copyH = copy.lastElementChild.offsetTop + copy.lastElementChild.offsetHeight + 68;
+        st.gap = 58; st.low = .5; copyH = copy.lastElementChild.offsetTop + copy.lastElementChild.offsetHeight + 68;
         var sheet = 268, room = vh - 104 - sheet, mid = 104 + room / 2 - vh / 2;
         k = Math.min(.86, vw / 400); t.x = mix(0, vw * .13, e); t.y = mix(Math.max(copyH + 26, vh * .7) + 280 * k - vh / 2, mid + 6, e); t.k = mix(k, Math.min(.72, vw / 610, room / 610), e);
         f.x = -vw * .1; f.y = mid; f.k = Math.min(.92, room / 575, vw / 420);
