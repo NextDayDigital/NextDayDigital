@@ -84,6 +84,7 @@
       var vis = GLASS[i] ? clamp(ei * 2.2, 0, 1) : 1; p.style.opacity = (vis * mix(1, mix(me.low, 1, q), clamp(s.dim, 0, 1))).toFixed(3);
     });
     this.stage.style.setProperty('--e', (clamp(e, 0, 1) * s.h).toFixed(3));
+    var ap = e * s.h > .35; if (ap !== this.ap) { this.ap = ap; this.space.classList.toggle('apart', ap); }
   };
   Stack.prototype.watch = function () {
     var me = this;
@@ -176,6 +177,8 @@
     links.addEventListener('click', function (e) { if (e.target.closest('a')) shut(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && links.classList.contains('open')) { shut(); burger.focus(); } });
   }
+  /* the sunrise headline comes up a letter at a time, with the sun */
+  if (dawn && !calm) { var h2 = $('h2', dawn), txt = h2.textContent, len = txt.length, c = 0; h2.setAttribute('aria-label', txt); h2.innerHTML = '<span aria-hidden="true">' + txt.split(' ').map(function (w) { var o = w.split('').map(function (ch) { return '<i style="--n:' + (.02 + .6 * c++ / len).toFixed(3) + '">' + ch + '</i>'; }).join(''); c++; return '<span class="w">' + o + '</span>'; }).join(' ') + '</span>'; }
   var due = false;
   function paint() {
     due = false; var h = root.scrollHeight - innerHeight, a = day ? day.getBoundingClientRect().top : 1e6, z = close ? close.getBoundingClientRect().top : 1e6;
