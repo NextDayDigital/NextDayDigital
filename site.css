@@ -147,6 +147,7 @@ html:not(.js) .top nav{height:auto;flex-wrap:wrap;padding-block:12px}html:not(.j
 .pl.body{border-radius:42px;width:324px;height:584px;margin:-292px 0 0 -162px;background:#04160f;box-shadow:inset 0 0 0 2px #5d8370,inset 0 0 0 9px #0a2419}
 .pl.body::before,.pl.body::after{display:none}
 .pl.edge{background:#345c47;box-shadow:none}
+.pl::before{transition:background-color .35s}.pl.lit::before{background-color:#17523aee}
 .pl.glass{color:var(--cream)}
 .pl.glass::before{background:linear-gradient(150deg,#1d6444f2,#0f4630eb);opacity:1}
 .pl i,.pl em{font-style:normal}.pl>div{position:absolute;inset:0;padding:22px;border-radius:inherit;overflow:hidden}
@@ -190,10 +191,10 @@ html:not(.js) .top nav{height:auto;flex-wrap:wrap;padding-block:12px}html:not(.j
 .host p{font-weight:650;font-size:15px;text-align:center;margin-top:6px}
 
 /* ---- sunrise ---- */
-.dawn{position:relative;height:max(112svh,720px);overflow:hidden;color:var(--cream);background:linear-gradient(#0b3324,#124630 22%,#3f7c4d 44%,#a3bf6e 62%,#ecdf96 78%,#fbf2c4)}
+.dawn{position:relative;height:max(112svh,720px);overflow:hidden;color:var(--cream);background:linear-gradient(#0b3324,#124630 26%,#2f6a45 42%,#4f8a50 50%,#a3bf6e 62%,#ecdf96 78%,#fbf2c4)}
 .dawn .wrap{position:relative;z-index:6;padding-top:clamp(48px,9vh,110px)}
 .dawn h2{font-size:clamp(2.3rem,6.6vw,6.2rem);max-width:9.5em}
-.dawn .lede{margin-top:20px;max-width:32em;color:#e4f0dc}
+.dawn .lede{margin-top:20px;max-width:32em;color:var(--cream);font-weight:550}
 .dawn .sun{position:absolute;left:50%;bottom:24%;width:clamp(150px,21vw,310px);aspect-ratio:1;margin-left:calc(clamp(150px,21vw,310px)/-2);border-radius:50%;background:#fff6c4;box-shadow:0 0 90px 40px #ffe27a80;transform:translateY(calc((1 - var(--s,1))*95%));will-change:transform}
 .dawn .r{position:absolute;left:0;right:0;bottom:0;background-position:50% 100%;background-size:cover;background-repeat:no-repeat;will-change:transform}
 .r.far{height:min(34vw,46%);min-height:250px;bottom:9%!important;background-image:url(/img/river/river-far.svg);transform:translateY(calc((1 - var(--s,1))*24px))}
@@ -222,6 +223,7 @@ html:not(.js) .top nav{height:auto;flex-wrap:wrap;padding-block:12px}html:not(.j
 .items.n4{grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))}
 .items li{padding-top:18px;border-top:2px solid var(--leaf)}
 .items p,.steps p{margin-top:8px}
+@media(min-width:1000px){.steps.n4{grid-template-columns:repeat(4,1fr)}}@media(min-width:640px) and (max-width:999px){.steps.n4{grid-template-columns:1fr 1fr}}
 .steps{counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding-top:66px}
 .steps li::before{content:counter(s);position:absolute;top:0;left:0;font-size:2.7rem;line-height:1;font-weight:750;font-stretch:125%;color:var(--leaf)}
