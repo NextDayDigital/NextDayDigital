@@ -59,7 +59,8 @@ main:focus{outline:0}[hidden]{display:none!important}
 .burger[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}.burger[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
 @media(max-width:920px){
 .js .burger{display:block}
-.js .top .links{position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;gap:0;padding:4px var(--gut) 24px;background:inherit;height:calc(100svh - 68px);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .35s var(--ease),visibility 0s .3s}
+.js .top .links{position:absolute;left:0;right:0;top:68px;flex-direction:column;align-items:stretch;gap:0;padding:4px var(--gut) 24px;background:var(--night);overflow-y:auto;height:calc(100svh - 68px);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .35s var(--ease),visibility 0s .3s}
+.js .top.is-day .links{background:var(--day)}
 .js .top .links.open{visibility:visible;opacity:1;transform:none;transition-delay:0s}
 .top .links a:not(.btn){font-size:1.55rem;font-stretch:118%;font-weight:680;padding:14px 0;border-bottom:1px solid #7fa58d55}
 .top .links .btn{margin-top:22px;min-height:54px;font-size:1.05rem}
