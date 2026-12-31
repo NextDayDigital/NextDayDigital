@@ -2,7 +2,7 @@
 
 The site of Next Day Digital LLC, run by Luciano Alfano. GitHub Pages publishes the `main` branch as it is.
 
-**Go back to the old site:** the tag `before-rebuild-dec-31` is the version from before the December 31, 2026 rebuild.
+**Go back to the old site:** the branch `before-rebuild-dec-31` is the version from before the December 31, 2026 rebuild.
 
 ## Changing a page
 - Page text is in `_build/pages/`, the home page in `_build/home.html`, its questions in `_build/home-faq.json`.

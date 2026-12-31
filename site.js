@@ -22,10 +22,10 @@
     office: ['Clear answers, no jargon.', 'Ask a question', 'accountant', 'Taxes, books and planning.']
   };
   var FACES = [
-    '<div class="f0"><i class="bar"></i><i class="b" data-t="1"></i><i class="c">Call</i><i class="m">Map</i></div>',
+    '<div class="f0"><i class="bar"></i><i class="fm"><span>Your name</span><span>Phone number</span><span>What do you need?</span></i><i class="b" data-t="1"></i><i class="c">Call</i><i class="m">Map</i></div>',
     '<div class="f1"><b data-biz></b><strong data-t="0"></strong><p data-t="3"></p></div>',
     '<div class="f2"><span></span></div>',
-    '<div class="f3"><div class="q"><span data-t="2"></span>&nbsp;near me</div><div class="res"><small data-url></small><b data-biz></b><span data-t="3"></span></div><div class="pin"><i></i><b data-biz></b></div></div>',
+    '<div class="f3"><div class="q"><span data-t="2"></span>near me</div><div class="res"><small data-url></small><b data-biz></b><span data-t="3"></span></div><div class="pin"><i></i><b data-biz></b></div><div class="tags"><i>Call</i><i>Directions</i><i>Website</i></div></div>',
     '<div class="f4 flow"><span>New message<small>From the form on your site</small></span><span>Your inbox<small>And your spreadsheet</small></span><span>Reply sent<small>“Thanks, we got it.”</small></span><i></i></div>',
     '<div class="f5 care"><span>Hours updated</span><span>Photo swapped</span><span>Backup saved</span><em>' + Array(19).join('<i></i>') + '</em></div>',
     '<div class="f6 host"><b data-url></b><span></span><span></span><span></span><p>Hosted, and the name is yours</p></div>'
@@ -81,7 +81,7 @@
       var hop = Math.sin(Math.PI * clamp(a, 0, 1)) * 60 * s.k, f = me.front;
       put(p, mix(s.x + nx * z, f.x + me.drag * .5, q), mix(s.y + ny * z, f.y, q) - hop, mix(nz * z, 190, q) + hop, mix(s.k, f.k, q), mix(rx, s.ty * 7, q), mix(ry, s.tx * 11 + me.drag * .06, q), mix(rz, 0, q));
       p.style.setProperty('--e', clamp(ei, 0, 1).toFixed(3));
-      var vis = GLASS[i] ? clamp(ei * 2.2, 0, 1) : 1; p.style.opacity = (vis * mix(1, mix(.5, 1, q), clamp(s.dim, 0, 1))).toFixed(3);
+      var vis = GLASS[i] ? clamp(ei * 2.2, 0, 1) : 1; p.style.opacity = (vis * mix(1, mix(.8, 1, q), clamp(s.dim, 0, 1))).toFixed(3);
     });
     this.stage.style.setProperty('--e', (clamp(e, 0, 1) * s.h).toFixed(3));
   };
@@ -110,9 +110,9 @@
       var t = st.t, f = st.front, k, copyH;
       if (wide) {
         k = Math.min(1, (vh - 120) / 590, vw / 1240); st.gap = 66;
-        var kk = Math.min(.9, (vh - 110) / 730, vw / 1420);
-        t.x = mix(vw * .235, vw * .285, e); t.y = mix(24, 30, e); t.k = mix(k, kk, e);
-        f.x = vw * .03; f.y = 24; f.k = Math.min(.96, (vh - 150) / 570, vw / 1330);
+        var kk = Math.min(.84, (vh - 110) / 760, vw / 1680);
+        t.x = mix(vw * .235, vw * .27, e); t.y = mix(24, 30, e); t.k = mix(k, kk, e);
+        f.x = vw * .015; f.y = 24; f.k = Math.min(.96, (vh - 150) / 570, vw / 1330);
       } else {
         st.gap = 58; copyH = copy.lastElementChild.offsetTop + copy.lastElementChild.offsetHeight + 68;
         var sheet = 268, room = vh - 104 - sheet, mid = 104 + room / 2 - vh / 2;
@@ -183,7 +183,7 @@
     if (dawn && !calm) { var r = dawn.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) dawn.style.setProperty('--s', ease((innerHeight * .75 - r.top) / (innerHeight * .85)).toFixed(3)); }
   }
   addEventListener('scroll', function () { if (!due) { due = true; requestAnimationFrame(paint); } }, { passive: true }); addEventListener('resize', paint);
-  if (window.IntersectionObserver) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' }); $$('.wipe,.relay').forEach(function (x) { io.observe(x); }); } else $$('.wipe,.relay').forEach(function (x) { x.classList.add('seen'); });
+  if (window.IntersectionObserver) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { $$('.wipe,.relay', e.target).concat(e.target).forEach(function (x) { x.classList.add('seen'); }); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' }); $$('.wipe,.relay').forEach(function (x) { io.observe(x.parentNode); }); } else $$('.wipe,.relay').forEach(function (x) { x.classList.add('seen'); });
   paint();
   if (show) home(); $$('.stage[data-layer]').forEach(still);
 
