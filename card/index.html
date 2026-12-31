@@ -11,30 +11,32 @@
 <meta property="og:title" content="Luciano Alfano | Next Day Digital">
 <meta property="og:description" content="Contact Luciano Alfano at Next Day Digital in Conway, SC. Find your website demo or browse ready-made website themes.">
 <meta property="og:url" content="https://nextdaydigital.org/card/">
-<meta property="og:image" content="https://nextdaydigital.org/img/og/nextday.jpg?v=5">
+<meta property="og:image" content="https://nextdaydigital.org/img/og/nextday.jpg?v=6">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#004f51">
+<meta name="theme-color" content="#0b3324">
 <link rel="icon" href="/assets/favicon.ico">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5">
 <link rel="preload" as="image" href="/img/luciano-alfano-372.webp">
 <style>
+  @font-face{font-family:"Mona";src:url(/fonts/mona-sans-ndd.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:swap}
+  h1,h2{font-stretch:114%;letter-spacing:-.02em}
   :root{
-    --teal:#006f71;
-    --teal-dark:#004f51;
-    --teal-bright:#00a3a6;
-    --teal-soft:#e2f3f3;
-    --bronze:#a27752;
-    --ink:#0d1f20;
-    --gray:#566668;
-    --line:#dceaea;
-    --bg:#f4f9f9;
+    --teal:#2c6a3f;
+    --teal-dark:#0b3324;
+    --teal-bright:#5e8c31;
+    --teal-soft:#e4efd2;
+    --bronze:#a3b840;
+    --ink:#0d2a1b;
+    --gray:#40594a;
+    --line:#cfdfc0;
+    --bg:#edf5e0;
     --white:#ffffff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
   body{
     min-height:100vh;overflow-x:hidden;
-    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-family:"Mona",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--ink);background:var(--bg);
   }
   a{-webkit-tap-highlight-color:transparent}
@@ -59,20 +61,20 @@
   /* Profile header */
   .hero{
     position:relative;overflow:hidden;padding:30px 24px 26px;text-align:center;color:var(--white);
-    background:linear-gradient(160deg,var(--teal-dark) 0%,var(--teal) 60%,#00807f 100%);
-    border-radius:24px;box-shadow:0 18px 40px rgba(0,79,81,.28);
+    background:linear-gradient(160deg,var(--teal-dark) 0%,var(--teal) 60%,#3f7c4d 100%);
+    border-radius:24px;box-shadow:0 18px 40px rgba(11,51,36,.28);
   }
   .hero::after{
     content:"";position:absolute;z-index:0;width:200px;height:200px;top:-75px;right:-70px;border-radius:50%;
-    background:radial-gradient(circle,rgba(0,200,200,.35),transparent 70%);pointer-events:none;
+    background:radial-gradient(circle,rgba(255,226,122,.35),transparent 70%);pointer-events:none;
   }
   .hero::before{
     content:"";position:absolute;z-index:0;left:0;right:0;bottom:0;height:5px;
-    background:linear-gradient(90deg,var(--bronze),#d0a77c,var(--bronze));
+    background:linear-gradient(90deg,var(--bronze),#ffe27a,var(--bronze));
   }
   .hero > *{position:relative;z-index:1}
   .brand{margin-bottom:22px;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.95}
-  .brand-dot{color:#d0a77c}
+  .brand-dot{color:#ffe27a}
 
   .avatar{
     position:relative;display:grid;place-items:center;width:124px;height:124px;margin:0 auto 17px;overflow:hidden;
@@ -83,7 +85,7 @@
   .avatar img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 
   h1{font-size:29px;font-weight:800;line-height:1.15}
-  .role{margin-top:6px;color:#cdeeee;font-size:15px}
+  .role{margin-top:6px;color:#dcead9;font-size:15px}
   .location{display:inline-block;margin-top:10px;padding:5px 12px;font-size:12.5px;font-weight:700;
     letter-spacing:.04em;color:var(--white);background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px}
 
@@ -103,7 +105,7 @@
   /* Panels */
   .panel{
     padding:22px 20px;margin-top:16px;background:var(--white);border:1px solid var(--line);
-    border-radius:18px;box-shadow:0 6px 20px rgba(0,79,81,.07);
+    border-radius:18px;box-shadow:0 6px 20px rgba(11,51,36,.07);
   }
   .panel h2{margin-bottom:5px;color:var(--teal-dark);font-size:20px}
   .description{margin-bottom:15px;color:var(--gray);font-size:14.5px;line-height:1.5}
@@ -119,8 +121,7 @@
 
   /* CCU badge */
   .badge-panel{display:flex;align-items:center;gap:16px}
-  .badge-panel img{width:110px;height:auto;flex-shrink:0}
-  .badge-panel h2{font-size:18px}
+    .badge-panel h2{font-size:18px}
   .badge-panel p{color:var(--gray);font-size:14px;line-height:1.45}
 
   /* Search */
@@ -135,21 +136,21 @@
   .results:empty{display:none}
   .result{
     display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;color:var(--teal-dark);
-    font-weight:750;text-decoration:none;background:var(--teal-soft);border:1px solid #bfe2e2;border-radius:12px;
+    font-weight:750;text-decoration:none;background:var(--teal-soft);border:1px solid #c5d6b8;border-radius:12px;
   }
   .result small{display:block;margin-top:2px;color:var(--gray);font-size:13px;font-weight:500}
   .result-arrow{font-size:20px}
   .results-label{margin:4px 2px 0;color:var(--gray);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
   .more-btn{width:100%;padding:13px 14px;color:var(--teal-dark);font:inherit;font-weight:750;background:var(--white);border:2px solid var(--line);border-radius:12px;cursor:pointer}
   .more-btn:hover{border-color:var(--teal-bright)}
-  .no-result{padding:14px;color:var(--gray);font-size:14.5px;line-height:1.5;background:var(--bg);border:1px dashed #c3d8d8;border-radius:12px}
+  .no-result{padding:14px;color:var(--gray);font-size:14.5px;line-height:1.5;background:var(--bg);border:1px dashed #b5cba4;border-radius:12px}
   .no-result strong{color:var(--ink)}
   .no-result a{color:var(--teal);font-weight:700}
 
   /* Themes */
-  .themes-panel{background:linear-gradient(135deg,var(--teal-soft),#f3fbfb);border-color:#bfe2e2}
+  .themes-panel{background:linear-gradient(135deg,var(--teal-soft),#f7fbee);border-color:#c5d6b8}
   .themes-button{width:100%;color:var(--white);background:var(--teal)}
-  .themes-button:hover{box-shadow:0 6px 18px rgba(0,111,113,.3)}
+  .themes-button:hover{box-shadow:0 6px 18px rgba(44,106,63,.3)}
 
   footer{margin-top:26px;color:var(--gray);font-size:13px;text-align:center}
   footer a{color:var(--teal);font-weight:650;text-decoration:none}
@@ -159,8 +160,7 @@
     .hero{padding-left:16px;padding-right:16px}
     h1{font-size:26px}
     .contact-value{font-size:14px}
-    .badge-panel img{width:88px}
-  }
+      }
 </style>
 </head>
 <body>
@@ -222,12 +222,11 @@
     </ul>
   </section>
 
-  <!-- CCU GRADUATE -->
+  <!-- LOCAL -->
   <section class="panel badge-panel">
-    <img src="/img/ccu-graduate-330.webp" alt="Coastal Carolina University Graduate" loading="lazy" onerror="this.remove()">
     <div>
       <h2>Local &amp; proud</h2>
-      <p>Coastal Carolina University graduate, building websites for businesses right here in the Grand Strand.</p>
+      <p>I’m finishing my degree at Coastal Carolina University, class of 2027, and I build websites for businesses right here on the Grand Strand.</p>
     </div>
   </section>
 
@@ -382,7 +381,7 @@ if (urlQuery) { searchInput.value = urlQuery; searchDemos(); }
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var box = document.getElementById("leaves");
-  var colors = ["#006f71", "#00a3a6", "#a27752", "#7cc9c9"];
+  var colors = ["#1f4d2e", "#5e8c31", "#a3b840", "#8dbf4b"];
   for (var i = 0; i < 12; i++) {
     var leaf = document.createElement("div");
     leaf.className = "leaf";

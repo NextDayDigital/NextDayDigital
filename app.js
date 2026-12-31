@@ -145,7 +145,7 @@
     function message(){var fd=new FormData(form);return ['Name: '+(fd.get('name')||'Not provided'),'Business: '+(fd.get('business')||''),'Website: '+(fd.get('website')||'None yet'),'Phone: '+(fd.get('phone')||'Not provided'),'Theme: '+(fd.get('theme')||'Help me choose'),'','What I need:',fd.get('needs')||''].join('\n');}
     function preview(){var box=$('#email-preview'),label=$('#email-preview-label');if(box)box.value=message();if(label)label.hidden=false;}
     var copy=$('#copy-inquiry'),clear=$('#clear-inquiry');
-    if(copy)copy.addEventListener('click',async function(){preview();try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(message());if(status)status.textContent='Message copied. Paste it into a text to (732) 856-1662 or an email to anthonyalfano157@gmail.com.';}catch(e){var box=$('#email-preview');if(box){box.focus();box.select();}if(status)status.textContent='Select and copy the message preview, then paste it into your email app.';}});
+    if(copy)copy.addEventListener('click',async function(){preview();try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(message());if(status)status.textContent='Message copied. Paste it into a text to (732) 856-1662 or an email to lalfanodesign@gmail.com.';}catch(e){var box=$('#email-preview');if(box){box.focus();box.select();}if(status)status.textContent='Select and copy the message preview, then paste it into your email app.';}});
     if(clear)clear.addEventListener('click',function(){form.reset();try{sessionStorage.removeItem(DRAFT);}catch(e){}var label=$('#email-preview-label');if(label)label.hidden=true;if(status)status.textContent='Draft cleared from this tab.';});
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -174,7 +174,7 @@
         saveDraft();
         return;
       }
-      location.href = 'mailto:anthonyalfano157@gmail.com'
+      location.href = 'mailto:lalfanodesign@gmail.com'
         + '?subject=' + encodeURIComponent('Website inquiry — ' + fd.get('business'))
         + '&body='    + encodeURIComponent(body);
       if (status) status.textContent = 'Your email app should open with the message ready. Attach any photos and press send. If nothing opens, use Copy message.';
