@@ -1,11 +1,50 @@
-[["Is it really live the next day?","Yes. Your site goes live within 24 hours of payment, once I have your details: your logo if you have one, photos, hours and services. If something is missing I email you, and the 24 hours start when it arrives."],
-["Do you do all of it yourself?","Yes. I design it, write it, build it and answer the messages. If a project needs more than one person, I’ll tell you before you pay."],
-["What will my website cost?","It’s one payment, and you see the amount at Stripe checkout before you pay. That covers up to 5 pages, Google setup, hosting with no monthly cost and 1 week of free edits. For a bigger project, send me a short description and you’ll get a written quote before you decide."],
-["Are the eight designs real clients?","No. I made up all eight, including the names, prices, addresses and reviews inside them. They show design, not results. More sites I’ve made, including ones for local businesses, are on <a href=\"/card/\">my card page</a>."],
-["Do I need to set up any accounts?","Not with me. You pay as a guest on Stripe and I host the site. If you need a domain, you buy it in your own name and I connect it. If you already own one, you can add me as a user or change two DNS records I send you, which takes about five minutes."],
-["What if I don’t have good photos?","Most businesses don’t at first. Photos from your phone usually work better than stock. Send what you have."],
-["Will I own the website?","Your domain stays in your name, and your words, photos and logo are yours. I host the site, so you don’t need a hosting account."],
-["Who updates it after launch?","I do. You get 1 week of free edits after launch. After that you can add Care, Growth or Pro for monthly help, or just leave it as it is."],
-["Can you work with the site I have?","Yes. Send me the link and tell me what bothers you about it. I’ll tell you honestly whether to fix it, <a href=\"/website-redesign/\">replace it</a> or leave it alone."],
-["Will you get me to the top of Google?","I can’t promise that, and nobody else can either. I set your site up so Google can read it, and I can help with your <a href=\"/google-business-profile-help/\">Google profile</a> and <a href=\"/local-seo/\">local SEO</a>."],
-["What is your refund policy?","If you haven’t received your website within 14 days of payment, you get your money back. Once your site has been delivered, the website fee is non-refundable."]]
+[
+ [
+  "Is it really live the next day?",
+  "Yes. Your site goes live within 24 hours of payment, once I have your details: your logo if you have one, photos, hours and services. If something is missing I email you, and the 24 hours start when it arrives."
+ ],
+ [
+  "Do you do all of it yourself?",
+  "Yes. I design it, write it, build it and answer the messages. If a project needs more than one person, I’ll tell you before you pay."
+ ],
+ [
+  "What will my website cost?",
+  "It’s one payment, and you see the amount at Stripe checkout before you pay. That covers up to 5 pages, Google setup, hosting with no monthly cost and 1 week of free edits. For a bigger project, send me a short description and you’ll get a written quote before you decide."
+ ],
+ [
+  "Are the eight designs real clients?",
+  "No. I made up all eight, including the names, prices, addresses and reviews inside them. They show design, not results. More sites I’ve made, including ones for local businesses, are on <a href=\"/card/\">my card page</a>."
+ ],
+ [
+  "Do you make personal portfolios?",
+  "Yes. If you’re a student, a creative, a freelancer or looking for a job, I can build a site around your work. Here’s <a href=\"/portfolio-websites/\">how a professional portfolio works</a>."
+ ],
+ [
+  "Do I need to set up any accounts?",
+  "Not with me. You pay as a guest on Stripe and I host the site. If you need a domain, you buy it in your own name and I connect it. If you already own one, you can add me as a user or change two DNS records I send you, which takes about five minutes."
+ ],
+ [
+  "What if I don’t have good photos?",
+  "Most businesses don’t at first. Photos from your phone usually work better than stock. Send what you have."
+ ],
+ [
+  "Will I own the website?",
+  "Your domain stays in your name, and your words, photos and logo are yours. I host the site, so you don’t need a hosting account."
+ ],
+ [
+  "Who updates it after launch?",
+  "I do. You get 1 week of free edits after launch. After that you can add Care, Growth or Pro for monthly help, or just leave it as it is."
+ ],
+ [
+  "Can you work with the site I have?",
+  "Yes. Send me the link and tell me what bothers you about it. I’ll tell you honestly whether to fix it, <a href=\"/website-redesign/\">replace it</a> or leave it alone."
+ ],
+ [
+  "Will you get me to the top of Google?",
+  "I can’t promise that, and nobody else can either. I set your site up so Google can read it, and I can help with your <a href=\"/google-business-profile-help/\">Google profile</a> and <a href=\"/local-seo/\">local SEO</a>."
+ ],
+ [
+  "What is your refund policy?",
+  "If you haven’t received your website within 14 days of payment, you get your money back. Once your site has been delivered, the website fee is non-refundable."
+ ]
+]

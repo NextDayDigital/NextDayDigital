@@ -17,12 +17,13 @@
   var TRADES = {
     landscaping: { h: 'Yards done right, every season.', c: 'Get a quote', s: 'landscaper', k: 'Landscaping', p: 'Mowing, planting, patios and cleanups.', w: 'What we do', i: 'One crew for the whole yard, from the first cut to the last stone.', l: [['Weekly mowing', 'Cut, edged and blown clean'], ['Beds and planting', 'Plants that like it here'], ['Patios and paths', 'Stone, pavers and edging']], n: 'Patio and new beds' },
     contractor: { h: 'The crew that calls you back.', c: 'Ask for an estimate', s: 'contractor', k: 'General contractor', p: 'Repairs, additions and new builds.', w: 'Our work', i: 'We show up when we said we would, and you know the plan before we start.', l: [['Additions', 'More room, same house'], ['Remodels', 'Kitchens, baths and floors'], ['Repairs', 'Small jobs are welcome']], n: 'Kitchen remodel' },
-    restaurant: { h: 'Tonight’s menu is up.', c: 'See the menu', s: 'restaurant', k: 'Restaurant', p: 'Dinner, a good wine list and a table for you.', w: 'The menu', i: 'It changes with what came in this morning.', l: [['Truffle fettuccine', 'Parmesan, black pepper'], ['Seared scallops', 'Herb butter, greens'], ['Strip steak', 'Warm farro, squash']], n: 'Table for four, Friday' },
+    restaurant: { h: 'Tonight’s menu is up.', c: 'See the menu', s: 'restaurant', k: 'Restaurant', p: 'Dinner, wine and a table for you.', w: 'The menu', i: 'It changes with what came in this morning.', l: [['Truffle fettuccine', 'Parmesan, black pepper'], ['Seared scallops', 'Herb butter, greens'], ['Strip steak', 'Warm farro, squash']], n: 'Table for four, Friday' },
     bakery: { h: 'Baked this morning.', c: 'Order for pickup', s: 'bakery', k: 'Bakery', p: 'Bread, pastry and cakes to order.', w: 'On the shelf', i: 'We bake early, and when it’s gone, it’s gone.', l: [['Butter croissants', 'Out of the oven at seven'], ['Cinnamon rolls', 'With the good icing'], ['Country sourdough', 'Sliced if you ask']], n: 'Birthday cake, Saturday' },
     salon: { h: 'Your chair is open.', c: 'Book a visit', s: 'hair salon', k: 'Hair salon', p: 'Cuts, color and care.', w: 'Services', i: 'Take your time. We’ll talk it through before we pick up the scissors.', l: [['Cut and style', 'Wash and blowout included'], ['Color', 'Roots, gloss and balayage'], ['Nails', 'Manicure and pedicure']], n: 'Cut and color, Thursday' },
     auto: { h: 'Clean enough to eat in.', c: 'Book a detail', s: 'auto detailing', k: 'Auto detailing', p: 'Interior, exterior and paint.', w: 'Packages', i: 'Drop it off dirty. Pick it up looking like the day you bought it.', l: [['Inside', 'Seats, vents, carpet, glass'], ['Outside', 'Hand wash, wheels and wax'], ['Paint', 'Polish and coating']], n: 'Full detail, Tuesday' },
     gym: { h: 'Start where you are.', c: 'See class times', s: 'gym', k: 'Gym', p: 'Classes, coaching and open floor.', w: 'Classes', i: 'Nobody here started strong. Come as you are and we’ll show you the lifts.', l: [['Strength', 'Barbell basics, small groups'], ['Conditioning', 'Hard, fast and done by seven'], ['Open floor', 'Your own plan, your own pace']], n: 'First class, Monday' },
-    office: { h: 'Clear answers, no jargon.', c: 'Ask a question', s: 'accountant', k: 'Accounting', p: 'Taxes, books and planning.', w: 'How we help', i: 'You’ll talk to the same person every time, in words that make sense.', l: [['Taxes', 'Personal and business'], ['Bookkeeping', 'Clean books every month'], ['Planning', 'Know what’s coming']], n: 'Question about taxes' }
+    office: { h: 'Clear answers, no jargon.', c: 'Ask a question', s: 'accountant', k: 'Accounting', p: 'Taxes, books and planning.', w: 'How we help', i: 'You’ll talk to the same person every time, in words that make sense.', l: [['Taxes', 'Personal and business'], ['Bookkeeping', 'Clean books every month'], ['Planning', 'Know what’s coming']], n: 'Question about taxes' },
+    portfolio: { b: 'Your Name', h: 'Good work, easy to find.', c: 'See my work', s: 'designer', k: 'Designer', p: 'Posters, packaging and books.', w: 'Selected work', i: 'Three projects: the problem, what I did and how it turned out.', l: [['River run', 'Poster, shirts and signs'], ['Corner market', 'New name and paper bags'], ['Pocket bird guide', 'Written, drawn and printed']], n: 'A project for spring', t: ['Work', 'About', 'Email'], o: 'Resume and LinkedIn inside' }
   };
   var TOP = '<header><b data-biz data-fit></b><i class="bar"></i></header>', FOOT = '<footer><b data-biz data-fit></b><i data-url data-fit></i></footer>';
   var FACES = [
@@ -48,12 +49,13 @@
     var me = this; this.loop = function (n) { me.step(n); };
   }
   Stack.prototype.name = function () {
-    var biz = keep.get('ndd-biz') || 'Your Business', tr = keep.get('ndd-trade'), sp = this.space, me = this; if (this.stage.hasAttribute('data-only')) { if (tr !== this.trade) biz = 'Your Business'; tr = this.trade; } if (!TRADES[tr]) tr = TRADES[this.trade] ? this.trade : 'landscaping';
+    var biz = keep.get('ndd-biz') || 'Your Business', tr = keep.get('ndd-trade'), sp = this.space, me = this; if (this.stage.hasAttribute('data-only')) { if (tr !== this.trade) biz = TRADES[this.trade].b || 'Your Business'; tr = this.trade; } if (!TRADES[tr]) tr = TRADES[this.trade] ? this.trade : 'landscaping';
     var T = TRADES[tr], url = (biz.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '') || 'yourbusiness') + '.com';
     $$('[data-biz]', sp).forEach(function (x) { x.textContent = biz; }); $$('[data-url]', sp).forEach(function (x) { x.textContent = url; });
     if (this.now !== tr) {
       this.now = tr; sp.dataset.trade = tr;
       $$('[data-t]', sp).forEach(function (x) { x.textContent = T[x.dataset.t]; });
+      $$('.g0 .tap i', sp).forEach(function (x, i) { x.textContent = (T.t || ['Call', 'Text', 'Map'])[i]; }); $('.g0 .hrs', sp).textContent = T.o || 'Open today until 6';
       $('.list', sp).innerHTML = T.l.map(function (r) { return '<li><b>' + r[0] + '</b><span>' + r[1] + '</span></li>'; }).join('');
       this.pics = false; $('.g0 .ph', sp).style.backgroundImage = 'url(/img/stack/' + tr + '.webp)'; if (this.deep) this.photos();
     }
