@@ -120,14 +120,21 @@
     rest.className = 'stop'; rest.style.bottom = 0; for (var q = 0; q < 8; q++) { stops.push(d.createElement('div')); stops[q].className = 'stop'; show.appendChild(stops[q]); } d.body.appendChild(rest);
     /* an open keyboard makes the phone nudge the page; that is not a swipe, so the top stays put until the box is closed */
     var hold = false, letgo = 0;
-    function free(home) { clearTimeout(letgo); if (!hold) return; hold = false; if (home && scrollY - top0 < E * .7) scrollTo({ top: 0, behavior: 'instant' }); root.classList.toggle('snap', live && snapping); scroll(); }
+    /* Safari moves the page to a stop as soon as stops exist, even while it is still loading. So there are no stops
+       until the visitor touches the page, and until then a page opened without a #section stays at the top. */
+    var touched = false, nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0], fresh = !location.hash && !(nav && nav.type === 'back_forward');
+    if (fresh && 'scrollRestoration' in history) { history.scrollRestoration = 'manual'; addEventListener('pagehide', function () { history.scrollRestoration = 'auto'; }); }
+    function snaps() { root.classList.toggle('snap', !!live && snapping && touched && !hold); }
+    function toTop() { if (fresh && !touched && scrollY > 0) scrollTo({ top: 0, behavior: 'instant' }); }
+    ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(function (n) { addEventListener(n, function () { if (!touched) { touched = true; snaps(); } }, { passive: true, capture: true }); });
+    function free(home) { clearTimeout(letgo); if (!hold) return; hold = false; if (home && scrollY - top0 < E * .7) scrollTo({ top: 0, behavior: 'instant' }); snaps(); scroll(); }
     function place() {
       vw = root.clientWidth; vh = innerHeight; wide = vw >= 900; live = !calm && vh >= 480;
-      show.classList.toggle('live', live); show.classList.toggle('calm', !live); root.classList.toggle('snap', live && snapping && !hold);
+      show.classList.toggle('live', live); show.classList.toggle('calm', !live); if (!live) snaps();
       if (!live) { show.style.height = ''; st.photos(); st.gap = 62; st.t.e = st.t.h = 1; st.t.x = 0; st.t.k = Math.min(.92, vw / 640); st.t.y = 0; st.pick(-1); st.jump(); return; }
       vh = stick.clientHeight; E = Math.round(vh * (snapping ? .8 : .9)); S = Math.round(vh * (snapping ? .62 : .58));
       show.style.height = E + S * 6 + (snapping ? 0 : Math.round(S * .5)) + vh + 'px'; top0 = show.offsetTop;
-      stops.forEach(function (x, i) { x.style.top = (i ? E + S * (i - 1) : 0) + 'px'; x.style.height = '1px'; }); rest.style.top = top0 + show.offsetHeight + 'px';
+      stops.forEach(function (x, i) { x.style.top = (i ? E + S * (i - 1) : 0) + 'px'; x.style.height = '1px'; }); rest.style.top = top0 + show.offsetHeight + 'px'; snaps(); toTop();
       copyH = copy.lastElementChild.offsetTop + copy.lastElementChild.offsetHeight + 68; sheet = wide ? 0 : Math.max.apply(0, items.map(function (x) { return x.offsetHeight; })) + 74; scroll(true);
     }
     function set(n) {
@@ -188,7 +195,7 @@
       [biz, tr].forEach(function (x) { x.addEventListener('focus', function () { stage.classList.add('typing'); }); x.addEventListener('blur', function () { stage.classList.remove('typing'); }); }); }
     if (biz && snapping) {
       biz.addEventListener('focus', function () {
-        if (!live) return; clearTimeout(letgo); hold = true; root.classList.remove('snap'); scroll();
+        if (!live) return; clearTimeout(letgo); hold = true; snaps(); scroll();
         /* already clear of the keyboard: Safari leaves the page alone if the box is unseen for the moment it checks */
         if (biz.getBoundingClientRect().bottom < screen.height - 460) { biz.style.opacity = 0; setTimeout(function () { biz.style.opacity = ''; }, 0); }
       });
@@ -201,6 +208,7 @@
     w = root.clientWidth; place();
     if (live) { st.jump(); if (scrollY < 40) { st.s.y += 46; st.s.tx = .5; } st.draw(); st.started = true; }
     st.watch(); requestAnimationFrame(function () { st.space.classList.add('in'); st.wake(); }); setTimeout(function () { st.photos(); }, 3500);
+    addEventListener('load', function () { toTop(); setTimeout(toTop, 300); });
     if (location.hash === '#services') setTimeout(function () { go(0); }, 60);
   }
 
