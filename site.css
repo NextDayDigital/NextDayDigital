@@ -215,12 +215,15 @@ html:not(.js) .top nav{height:auto;flex-wrap:wrap;padding-block:12px}html:not(.j
 .dawn .wrap{position:relative;z-index:6;padding-top:clamp(48px,9vh,110px)}
 .dawn h2{font-size:clamp(2.3rem,6.6vw,6.2rem);max-width:9.5em}
 .dawn .lede{margin-top:20px;max-width:32em;font-weight:550}
-.dawn .sun{position:absolute;left:50%;bottom:24%;width:clamp(150px,21vw,310px);aspect-ratio:1;margin-left:calc(clamp(150px,21vw,310px)/-2);border-radius:50%;background:#ffe27a;box-shadow:0 0 70px 30px #fff3b8;will-change:transform}
-.dawn .r{position:absolute;left:0;right:0;bottom:0;background-position:50% 100%;background-size:cover;background-repeat:no-repeat;will-change:transform}
-.r.far{height:min(34vw,46%);min-height:230px;bottom:9%!important;background-image:url(/img/river/river-far.svg?v=2)}
-.r.mid{height:min(36vw,52%);min-height:270px;bottom:4%!important;background-image:url(/img/river/river-mid.svg?v=2)}
-.r.near{height:min(40vw,60%);min-height:330px;background-image:url(/img/river/river-near.svg?v=2)}
-.dawn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(#f4fbf000,#f4fbf0c0 55%,var(--day));z-index:5}
+.dawn .scene{--sun:clamp(150px,21vw,310px);position:absolute;left:0;right:0;bottom:0;height:max(41.7vw,50%)}
+.dawn .sun{position:absolute;left:50%;bottom:36%;width:var(--sun);aspect-ratio:1;margin:0 0 calc(var(--sun)*-.12) calc(var(--sun)/-2);border-radius:50%;background:radial-gradient(#fff0a6,#ffe27a 52%,#ffd963);box-shadow:0 0 calc(var(--sun)*.5) calc(var(--sun)*.3) #fff0a0cc;will-change:transform}
+.dawn .r{position:absolute;bottom:0;display:block;will-change:transform}
+.dawn .r img{display:block;height:100%;width:100%;max-width:none;object-fit:cover;object-position:50% 100%}
+.r.far,.r.river{inset:0}
+.r.left,.r.right{z-index:2}.r.left img,.r.right img{width:auto}
+.r.left{left:0;height:min(44vw,58%)}.r.right{right:0;height:min(46vw,70%)}
+@media(max-width:700px){.r.left{height:44%}.r.right{height:38%}.r.left{left:-8%}.r.right{right:-10%}}
+.dawn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:11%;background:linear-gradient(#f4fbf000,#f4fbf099 60%,var(--day));z-index:5}
 
 /* ---- day sections ---- */
 .band{padding:clamp(64px,8.5vw,124px) 0}
