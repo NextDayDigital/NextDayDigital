@@ -36,6 +36,37 @@
     '<div class="url spot"><i></i><b data-url data-fit></b></div><div class="ph tall name" data-ph="2"><b data-biz data-fit></b><p data-t="p"></p></div><div class="pad grow"><ol><li>Online, day and night</li><li>Secure connection</li><li>The name belongs to you</li></ol></div>' + FOOT
   ];
 
+  /* ---------- personalize ----------
+     Each choice only sets the style values the seven screens already share. Any color a visitor picks is turned into a
+     full set here, and the text colors are worked out from it, so the sample can always be read. */
+  var FONTS = { classic: ['Classic', '"T Landscaping",Georgia,serif', 700, 1, '-.01em'], clean: ['Clean', '"Mona",Arial,sans-serif', 750, .96, '-.02em'], bold: ['Bold', '"T Contractor",Arial,sans-serif', 800, .94, '-.03em'], elegant: ['Elegant', '"T Restaurant",Georgia,serif', 600, 1.24, '0'], warm: ['Warm', '"T Bakery",Georgia,serif', 600, 1.12, '-.02em'], formal: ['Formal', '"T Salon",Georgia,serif', 600, .92, '.03em'], tall: ['Tall', '"T Auto",Impact,sans-serif', 400, 1.3, '.03em', 'uppercase'] };
+  var HUES = { '#2f6b3f': 'Forest', '#0f766e': 'Teal', '#1b6ca8': 'Ocean', '#27408b': 'Navy', '#7a3e78': 'Plum', '#b4354a': 'Cherry', '#c4532d': 'Clay', '#f08a24': 'Orange', '#e0b030': 'Gold', '#3a3f45': 'Charcoal' };
+  var PICKS = { t: { light: 'Light', dark: 'Dark' }, s: { small: 'Small', large: 'Large', xl: 'Extra large' }, r: { square: 'Square', soft: 'Soft', round: 'Round' }, p: { 2: '2', 3: '3' } }, SIZE = { small: .92, large: 1.1, xl: 1.2 }, EDGE = { square: '0px', soft: '10px', round: '99px' };
+  var look = { c: '', t: '', f: '', s: '', r: '', p: '' };
+  try { var old = JSON.parse(keep.get('ndd-look') || '{}'); if (/^#[0-9a-f]{6}$/.test(old.c)) look.c = old.c; if (FONTS.hasOwnProperty(old.f)) look.f = old.f; for (var pk in PICKS) if (PICKS[pk].hasOwnProperty(old[pk])) look[pk] = old[pk]; } catch (e) {}
+  function rgb(x) { x = x.trim().replace('#', ''); if (x.length < 6) x = x.replace(/./g, '$&$&'); return [0, 2, 4].map(function (i) { return parseInt(x.substr(i, 2), 16) / 255; }); }
+  function lum(x) { var c = rgb(x).map(function (v) { return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+  function against(a, b) { a = lum(a); b = lum(b); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); }
+  function hsl(x) { var c = rgb(x), a = Math.max.apply(0, c), b = Math.min.apply(0, c), m = a - b, l = (a + b) / 2, h = !m ? 0 : a === c[0] ? (c[1] - c[2]) / m % 6 : a === c[1] ? (c[2] - c[0]) / m + 2 : (c[0] - c[1]) / m + 4; return [(h * 60 + 360) % 360, m ? m / (1 - Math.abs(2 * l - 1)) : 0, l]; }
+  function hex(h, s, l) { l = clamp(l, 0, 1); var a = s * Math.min(l, 1 - l); return '#' + [0, 8, 4].map(function (n) { var k = (n + h / 30) % 12; return ('0' + Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16)).slice(-2); }).join(''); }
+  /* move a color lighter or darker until it stands out enough */
+  function until(x, bg, need, up) { var q = hsl(x), n = 0, y = x; while (against(y, bg) < need && n++ < 40) { q[2] += up ? .025 : -.025; y = hex(q[0], q[1], q[2]); } return y; }
+  function palette(x, dark) {
+    var q = hsl(x), h = q[0], s = function (m) { return Math.min(q[1], m); }, v = dark
+      ? { bg: hex(h, s(.25), .085), fg: hex(h, s(.2), .95), mu: hex(h, s(.14), .71), ru: hex(h, s(.18), .23), sf: hex(h, s(.2), .135), ik: hex(h, s(.3), .045), 'if': hex(h, s(.2), .95) }
+      : { bg: hex(h, s(.38), .967), fg: hex(h, s(.38), .125), mu: hex(h, s(.2), .36), ru: hex(h, s(.28), .86), sf: '#ffffff', ik: hex(h, s(.45), .14), 'if': hex(h, s(.35), .955) };
+    v.ac = until(x, v.bg, dark ? 2.6 : 1.4, dark); v.oa = against(v.ac, '#ffffff') >= 4.5 ? '#ffffff' : '#000000'; v.tk = until(v.ac, v.bg, 3, dark); return v;
+  }
+  var SETS = ['bg', 'fg', 'mu', 'ru', 'sf', 'ac', 'oa', 'ik', 'if', 'tk', 'fd', 'fw', 'fz', 'ls', 'tt', 'r', 'ts'];
+  function dress(sp, k) {
+    var z = sp.style, v = {}, F = FONTS[k.f]; SETS.forEach(function (n) { z.removeProperty('--' + n); });
+    if (k.c || k.t) { var cs = getComputedStyle(sp), was = lum(cs.getPropertyValue('--bg')) < .2, dark = k.t ? k.t === 'dark' : was; if (k.c || dark !== was) v = palette(k.c || cs.getPropertyValue('--ac').trim(), dark); }
+    if (F) { v.fd = F[1]; v.fw = F[2]; v.fz = F[3]; v.ls = F[4]; v.tt = F[5] || 'none'; }
+    if (k.r) v.r = EDGE[k.r]; if (k.s) v.ts = SIZE[k.s];
+    for (var n in v) z.setProperty('--' + n, v[n]);
+  }
+  function lookText() { var a = []; if (look.c) a.push((HUES[look.c] || look.c) + ' colors'); if (look.t) a.push(look.t + ' background'); if (look.f) a.push(FONTS[look.f][0] + ' font'); if (look.s) a.push(PICKS.s[look.s].toLowerCase() + ' text'); if (look.r) a.push(look.r + ' corners'); if (look.p) a.push('photo ' + look.p); return a.join(', '); }
+
   function Stack(stage) {
     var space = d.createElement('div'), pls = [], bodies = [], i, el;
     space.className = 'space'; stage.setAttribute('aria-hidden', 'true'); stage.appendChild(space);
@@ -43,24 +74,32 @@
     for (i = 6; i >= 0; i--) { el = d.createElement('div'); el.className = 'pl'; el.innerHTML = '<div class="pg g' + i + '">' + FACES[i] + '</div>'; el.dataset.i = i; space.appendChild(el); pls[i] = el; }
     this.stage = stage; this.space = space; this.pls = pls; this.bodies = bodies; this.zi = []; this.trade = stage.dataset.trade;
     this.a = [0, 0, 0, 0, 0, 0, 0]; this.va = [0, 0, 0, 0, 0, 0, 0];
-    this.s = { e: 1, x: 0, y: 0, k: 1, h: 0, tx: 0, ty: 0 }; this.v = {}; this.t = { e: 1, x: 0, y: 0, k: 1, h: 0, tx: 0, ty: 0 };
+    this.s = { e: 1, x: 0, y: 0, k: 1, h: 0, tx: 0, ty: 0, m: 0 }; this.v = {}; this.t = { e: 1, x: 0, y: 0, k: 1, h: 0, tx: 0, ty: 0, m: 0 };
     this.on = -1; this.front = { x: 0, y: 0, k: 1 }; this.gap = 64; this.last = 0; this.busy = false; this.seen = true; this.drag = 0; this.pull = 0;
     this.name();
     var me = this; this.loop = function (n) { me.step(n); };
   }
   Stack.prototype.name = function () {
-    var biz = keep.get('ndd-biz') || 'Your Business', tr = keep.get('ndd-trade'), sp = this.space, me = this; if (this.stage.hasAttribute('data-only')) { if (tr !== this.trade) biz = TRADES[this.trade].b || 'Your Business'; tr = this.trade; } if (!TRADES[tr]) tr = TRADES[this.trade] ? this.trade : 'landscaping';
+    var biz = keep.get('ndd-biz') || 'Your Business', tr = keep.get('ndd-trade'), sp = this.space, me = this, k = look; if (this.stage.hasAttribute('data-only')) { if (tr !== this.trade) { biz = TRADES[this.trade].b || 'Your Business'; k = {}; } tr = this.trade; } if (!TRADES[tr]) tr = TRADES[this.trade] ? this.trade : 'landscaping';
     var T = TRADES[tr], url = (biz.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '') || 'yourbusiness') + '.com';
     $$('[data-biz]', sp).forEach(function (x) { x.textContent = biz; }); $$('[data-url]', sp).forEach(function (x) { x.textContent = url; });
-    if (this.now !== tr) {
-      this.now = tr; sp.dataset.trade = tr;
+    var shot = +k.p || 1, other = this.now !== tr; this.now = tr;
+    if (shot !== this.shot || other) { this.shot = shot; this.pics = false; $('.g0 .ph', sp).style.backgroundImage = pic(tr, shot); if (this.deep) this.photos(); }
+    if (other) {
+      sp.dataset.trade = tr;
       $$('[data-t]', sp).forEach(function (x) { x.textContent = T[x.dataset.t]; });
       $$('.g0 .tap i', sp).forEach(function (x, i) { x.textContent = (T.t || ['Call', 'Text', 'Map'])[i]; }); $('.g0 .hrs', sp).textContent = T.o || 'Open today until 6';
       $('.list', sp).innerHTML = T.l.map(function (r) { return '<li><b>' + r[0] + '</b><span>' + r[1] + '</span></li>'; }).join('');
-      this.pics = false; $('.g0 .ph', sp).style.backgroundImage = 'url(/img/stack/' + tr + '.webp)'; if (this.deep) this.photos();
     }
+    dress(sp, k);
     /* long names shrink to fit instead of being cut off */
     function fit() {
+      /* bigger text that would spill out of a screen comes down a little on that screen */
+      $$('.pg', sp).forEach(function (g, n) {
+        g.style.removeProperty('--ts'); if (n === 3 || !(k.s || k.f)) return;
+        var ts = SIZE[k.s] || 1, low = Math.min(ts, 1) - .1, parts = $$('.pad,.ph,.cta,.tap i,header', g).concat(g);
+        while (ts > low && parts.some(function (x) { return x.scrollHeight > x.clientHeight + 1 || x.scrollWidth > x.clientWidth + 1; })) { ts -= .03; g.style.setProperty('--ts', ts.toFixed(2)); }
+      });
       $$('[data-fit]', sp).forEach(function (x) {
         var z = x.style; z.fontSize = z.whiteSpace = z.lineHeight = '';
         var cs = getComputedStyle(x), base = parseFloat(cs.fontSize), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), w = x.clientWidth - pad, n = x.scrollWidth - pad, r = w / n, size, i;
@@ -73,11 +112,12 @@
     }
     fit(); if (d.fonts && d.fonts.load) { var c = getComputedStyle($('.g0 header b', sp)); d.fonts.load(c.fontWeight + ' 20px ' + c.fontFamily.split(',')[0], biz).then(fit, fit); }
   };
-  Stack.prototype.photos = function () { this.deep = true; if (this.pics) return; this.pics = true; var tr = this.now; $$('[data-ph]', this.space).forEach(function (x) { x.style.backgroundImage = 'url(/img/stack/' + tr + (x.dataset.ph > 1 ? '-' + x.dataset.ph : '') + '.webp)'; }); };
+  Stack.prototype.photos = function () { this.deep = true; if (this.pics) return; this.pics = true; var tr = this.now, me = this; $$('[data-ph]', this.space).forEach(function (x) { x.style.backgroundImage = pic(tr, (+x.dataset.ph + me.shot - 2) % 3 + 1); }); };
+  function pic(tr, n) { return 'url(/img/stack/' + tr + (n > 1 ? '-' + n : '') + '.webp)'; }
   Stack.prototype.pick = function (n) { if (n === this.on) return; this.on = n; this.pls.forEach(function (p, i) { p.classList.toggle('on', i === n); }); this.wake(); };
   Stack.prototype.wake = function () { if (!this.busy && this.seen) { this.busy = true; this.last = 0; requestAnimationFrame(this.loop); } };
   Stack.prototype.jump = function () { for (var k in this.t) { this.s[k] = this.t[k]; this.v[k] = 0; } for (var i = 0; i < 7; i++) { this.a[i] = i === this.on ? 1 : 0; this.va[i] = 0; } this.draw(); };
-  var KEYS = ['e', 'x', 'y', 'k', 'h', 'tx', 'ty'];
+  var KEYS = ['e', 'x', 'y', 'k', 'h', 'tx', 'ty', 'm'];
   Stack.prototype.step = function (now) {
     var dt = this.last ? Math.min(.034, (now - this.last) / 1000) : .016, moving = 0, me = this; this.last = now;
     function spring(o, v, key, to, k, c) { var x = o[key], w = v[key] || 0, n; for (n = 0; n < 3; n++) { w += (k * (to - x) - c * w) * dt / 3; x += w * dt / 3; } o[key] = x; v[key] = w; var big = key === 'x' || key === 'y' ? .01 : 1; moving = Math.max(moving, Math.abs(to - x) * big, Math.abs(w) * big * .2); }
@@ -89,7 +129,7 @@
   Stack.prototype.draw = function () {
     var s = this.s, R = Math.PI / 180, me = this, e = clamp(s.e, 0, 1.05);
     /* from a phone standing up (h=0) to a phone lying flat with its screens in the air (h=1) */
-    var rx = mix(6, 58, s.h) + s.ty * 3, ry = mix(-20, 0, s.h) + s.tx * mix(9, 2, s.h), rz = mix(2.5, -38, s.h) + s.tx * mix(0, 5, s.h);
+    var rx = mix(6, 58, s.h) + s.ty * 3, ry = mix(-20, 0, s.h) + s.tx * mix(9, 2, s.h), rz = mix(2.5, -38, s.h) + s.tx * mix(0, 5, s.h), face = 1 - .8 * s.m; rx *= face; ry *= face; rz *= face;
     var nx = Math.sin(ry * R), ny = -Math.sin(rx * R) * Math.cos(ry * R), nz = Math.cos(rx * R) * Math.cos(ry * R);
     function put(el, x, y, z, k, ax, ay, az) { el.style.transform = 'perspective(1700px) translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateX(' + ax.toFixed(2) + 'deg) rotateY(' + ay.toFixed(2) + 'deg) rotateZ(' + az.toFixed(2) + 'deg) scale(' + k.toFixed(4) + ')'; }
     var lift = this.gap * 3.4 * s.h;
@@ -146,8 +186,50 @@
     var shown = 0, was = -1; function cap() { var o = wide ? shown : Math.min(shown, clamp((st.s.e - .88) / .1, 0, 1)); o = Math.round(o * 100) / 100; if (o === was) return; was = o; menu.style.opacity = o; menu.classList.toggle('up', o > .5); }
     var lit = 1, lit0 = -1; function head() { var c = wide || !st.started ? lit : Math.min(lit, clamp((.5 - st.s.e) / .35, 0, 1)); c = Math.round(c * 100) / 100; if (c === lit0) return; lit0 = c; copy.style.opacity = c; copy.style.transform = 'translate3d(0,' + (-(1 - c) * 60).toFixed(1) + 'px,0)'; copy.style.visibility = c > .01 ? '' : 'hidden'; }
     st.tick = function () { if (live) { cap(); head(); } };
+    /* personalize: the phone turns to face you while the panel is open, and scrolling on puts the panel away */
+    var making = false, panel = $('#look'), opener = $('.mk', show), groups = [], own, auto;
+    function pose(now) {
+      var t = st.t, k; lit = shown = 0; want = -1; head(); cap(); if (idx !== -1) set(-1);
+      if (wide) { k = Math.min(1.12, (vh - 100) / 590, vw / 1180); t.x = Math.max(vw * .24, (vw / 2 + (panel.getBoundingClientRect().right || 0)) / 2 - vw / 4); t.y = 34; }
+      else { var room = vh - 78 - panel.offsetHeight - 14; k = Math.min(.94, room / 596); t.x = 0; t.y = 78 + room / 2 - vh / 2; }
+      t.k = k; t.e = t.h = 0; t.m = 1; st.pull = 0; if (now === true && !st.started) return; st.wake();
+    }
+    function sync() {
+      groups.forEach(function (g) { var k = g.key, r = $('input[type=radio][value="' + look[k] + '"]', g.el); $$('input[type=radio]', g.el).forEach(function (x) { x.checked = x === r; }); });
+      var mine = look.c && !HUES[look.c]; own.classList.toggle('on', !!mine); if (look.c) $('input', own).value = look.c; $('small', panel).textContent = mine ? 'Your own' : HUES[look.c] || 'Match my business';
+      auto.style.setProperty('--a', TINT[st.now]); $$('.pic i', panel).forEach(function (x, i) { x.style.backgroundImage = pic(st.now, i + 1); });
+    }
+    function wear() { keep.set('ndd-look', lookText() ? JSON.stringify(look) : ''); st.name(); sync(); d.dispatchEvent(new Event('ndd-look')); }
+    var TINT = { landscaping: '#4a6f3a', contractor: '#f0811f', restaurant: '#d9b86a', bakery: '#b0562a', salon: '#9a5d6d', auto: '#c6f24e', gym: '#e5382b', office: '#1e3a63' };
+    function make() {
+      function opt(k, v, inner, cls, name) { return '<label class="opt ' + (cls || '') + '"' + (name ? ' title="' + name + '"' : '') + '><input type="radio" name="look-' + k + '" value="' + v + '"' + (name ? ' aria-label="' + name + '"' : '') + '>' + inner + '</label>'; }
+      function words(k, first) { var o = opt(k, '', '<span>' + first + '</span>'); for (var v in PICKS[k]) o += opt(k, v, '<span>' + PICKS[k][v] + '</span>'); return o; }
+      var tone = opt('c', '', '<i></i><em>Match</em>', 'sw auto', 'Match my business'), face = opt('f', '', '<span>Match</span>'), x;
+      for (x in HUES) tone += opt('c', x, '<i style="--a:' + x + ';--b:' + palette(x).ik + '"></i><em>' + HUES[x] + '</em>', 'sw', HUES[x]);
+      tone += '<label class="opt sw own" title="Your own color"><input type="color" value="#4f7f27" aria-label="Your own color"><i></i><em>Your own</em></label>';
+      for (x in FONTS) face += opt('f', x, '<span style="font-family:' + FONTS[x][1].replace(/"/g, '&quot;') + ';font-weight:' + FONTS[x][2] + ';text-transform:' + (FONTS[x][5] || 'none') + ';font-size:' + (FONTS[x][3] * 1.02).toFixed(2) + 'rem">' + FONTS[x][0] + '</span>');
+      var G = [['c', 'Colors', tone], ['f', 'Font', face], ['s', 'Text size', opt('s', 'small', '<span>Small</span>') + opt('s', '', '<span>Regular</span>') + opt('s', 'large', '<span>Large</span>') + opt('s', 'xl', '<span>Extra large</span>')], ['t', 'Background', words('t', 'Match')], ['r', 'Corners', words('r', 'Match')], ['p', 'Main photo', [1, 2, 3].map(function (n) { return opt('p', n > 1 ? n : '', '<i></i>', 'pic', 'Photo ' + n); }).join('')]];
+      panel.innerHTML = '<div class="look-top"><b>Personalize</b><button type="button" class="redo">Start over</button><button type="button" class="ok">Done</button></div><div class="look-tabs">' + G.map(function (g, i) { return '<button type="button" aria-pressed="' + !i + '">' + g[1] + '</button>'; }).join('') + '</div>' + G.map(function (g, i) { return '<div class="look-g' + (i ? '' : ' on') + '"><span id="lk-' + g[0] + '">' + g[1] + (i ? '' : '<small></small>') + '</span><div class="opts" data-k="' + g[0] + '" role="radiogroup" aria-labelledby="lk-' + g[0] + '">' + g[2] + '</div></div>'; }).join('') + '<div class="look-end"><a class="btn" href="#ask" data-sample>Get a free sample</a><p>Your choices go into the message to me.</p></div>';
+      var tabs = $$('.look-tabs button', panel), sets = $$('.look-g', panel); groups = $$('.opts', panel).map(function (e) { return { key: e.dataset.k, el: e }; }); own = $('.own', panel); auto = $('.auto', panel);
+      tabs.forEach(function (b, i) { b.addEventListener('click', function () { tabs.forEach(function (x, n) { x.setAttribute('aria-pressed', String(n === i)); sets[n].classList.toggle('on', n === i); }); b.parentNode.scrollTo({ left: b.offsetLeft - b.parentNode.clientWidth / 2 + b.offsetWidth / 2, behavior: calm ? 'auto' : 'smooth' }); }); });
+      panel.addEventListener('input', function (ev) { var x = ev.target; look[x.type === 'color' ? 'c' : x.name.slice(5)] = x.value; wear(); });
+      $('.own input', panel).addEventListener('click', function () { if (look.c !== this.value) { look.c = this.value; wear(); } });
+      $('.redo', panel).addEventListener('click', function () { for (var k in look) look[k] = ''; wear(); });
+      $('.ok', panel).addEventListener('click', function () { shape(false, true); });
+      panel.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') shape(false, true); });
+    }
+    function shape(on, back) {
+      if (on === making) return; if (on && !groups.length) make();
+      making = on; panel.classList.toggle('open', on); opener.setAttribute('aria-expanded', String(on));
+      if (on) { sync(); if (live && scrollY > top0) scrollTo({ top: top0, behavior: 'instant' }); }
+      scroll();
+      if (on) $('.ok', panel).focus({ preventScroll: true }); else if (back) opener.focus({ preventScroll: true });
+    }
+    if (opener) opener.addEventListener('click', function () { shape(!making); });
     function scroll(now) {
       if (!live) return;
+      if (making) { if (scrollY - top0 > 90 && now !== true) { shape(false); return; } pose(now); return; }
+      st.t.m = 0;
       var y = hold ? 0 : Math.max(0, scrollY - top0), e = ease((y - vh * .04) / (E * .84)), p = (y - E) / S, c = clamp(1 - y / (vh * .32), 0, 1), m = clamp((y - E * .7) / (E * .22), 0, 1);
       if (y > 4 && !st.deep) st.photos();
       want = y < E * .78 ? -1 : idx >= 0 && Math.abs(p - idx) < .6 ? idx : clamp(Math.round(p), 0, 6);
@@ -168,7 +250,7 @@
       if (now === true) { clearTimeout(timer); timer = 0; if (want !== idx) set(want); } else if (want !== idx && !timer) next();
       if (now === true && !st.started) return; st.wake();
     }
-    function go(i) { if (!live) return; free(); i = clamp(i, 0, 6); var far = Math.abs(i - Math.max(idx, -1)) > 1; scrollTo({ top: top0 + E + S * i, behavior: far ? 'instant' : 'smooth' }); }
+    function go(i) { if (!live) return; if (making) shape(false); free(); i = clamp(i, 0, 6); var far = Math.abs(i - Math.max(idx, -1)) > 1; scrollTo({ top: top0 + E + S * i, behavior: far ? 'instant' : 'smooth' }); }
     /* small-screen controls */
     var box = $('.dots', show), span = d.createElement('span'), b;
     function btn(label, fn) { var x = d.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', label); x.addEventListener('click', fn); return x; }
@@ -180,7 +262,7 @@
     stage.addEventListener('pointerdown', function (ev) { x0 = ev.clientX; y0 = ev.clientY; t0 = ev.timeStamp; moved = false; hit = ev.target.closest('.pl'); });
     addEventListener('pointermove', function (ev) { if (x0 === null) return; var dx = ev.clientX - x0; if (Math.abs(dx) > 8) moved = true; if (moved && idx >= 0) { st.drag = clamp(dx, -260, 260); st.wake(); } }, { passive: true });
     function end(ev) {
-      if (x0 === null) return; var dx = ev.clientX - x0, fast = Math.abs(dx) / Math.max(1, ev.timeStamp - t0) > .35; x0 = null; st.drag = 0; st.wake();
+      if (x0 === null) return; if (making) { x0 = null; st.drag = 0; return; } var dx = ev.clientX - x0, fast = Math.abs(dx) / Math.max(1, ev.timeStamp - t0) > .35; x0 = null; st.drag = 0; st.wake();
       if (ev.type === 'pointercancel') return;
       if (moved && (Math.abs(dx) > 70 || (fast && Math.abs(dx) > 24))) go((idx < 0 ? -1 : idx) + (dx < 0 ? 1 : -1));
       else if (!moved && hit && Math.abs(ev.clientY - y0) < 10) go(hit.dataset.i === undefined ? 0 : +hit.dataset.i === idx ? (idx + 1) % 7 : +hit.dataset.i);
@@ -258,7 +340,10 @@
   function sample() { fill(SAMPLE); }
   asks.forEach(function (a) { a.addEventListener('click', function () { fill(a.dataset.ask); }); });
   if (new URLSearchParams(location.search).get('ask') === 'sample') sample();
-  $$('[data-sample]').forEach(function (a) { a.addEventListener('click', sample); });
+  d.addEventListener('click', function (e) { if (e.target.closest('[data-sample]')) sample(); });
+  /* what they picked under Personalize goes along, unless they wrote something else there */
+  var plan = $('#f-design'); function bring() { if (plan.value && plan.value !== keep.get('ndd-auto')) return; plan.value = lookText(); keep.set('ndd-auto', plan.value); save(); }
+  if (!want) bring(); d.addEventListener('ndd-look', bring);
   function save() { var v = {}; fields.forEach(function (f) { if (f.value) v[f.name] = f.value; }); keep.set('ndd-draft', JSON.stringify(v)); }
   function text() { var g = function (n, z) { return form.elements[n].value.trim() || z; }; return ['Name: ' + g('name', 'Not provided'), 'Business: ' + g('business', ''), 'Website: ' + g('website', 'None yet'), 'Phone: ' + g('phone', 'Not provided'), 'Design: ' + g('design', 'Help me choose'), '', 'What I need:', g('needs', '')].join('\n'); }
   function preview() { box.value = text(); box.parentNode.hidden = false; }
