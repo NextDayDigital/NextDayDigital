@@ -6,7 +6,7 @@ The site of Next Day Digital LLC, run by Luciano Alfano. GitHub Pages publishes 
 
 ## Changing a page
 - Page text is in `_build/pages/`, the home page in `_build/home.html`, its questions in `_build/home-faq.json`.
-- The header, footer, plans, Stripe links, contact form and business details are in `_build/build.py`.
+- The header, footer, plans, contact form and business details are in `_build/build.py`.
 - Run `python3 _build/build.py`. It rewrites the finished pages and `sitemap.xml`. Commit both.
 - After changing `site.css` or `site.js`, change `VER` in `_build/build.py` so returning visitors get the new version.
 - `card/index.html` is edited by hand.
