@@ -317,7 +317,7 @@ form.ask{display:grid;gap:16px;background:var(--paper);padding:clamp(22px,3vw,40
 .send-text{display:none}@media(hover:none) and (pointer:coarse){.send-text{display:inline-flex}.send-email{background:none;color:var(--ink)}}
 .ask .acts{margin:0}
 @media(max-width:860px){.me,.start,.offer{grid-template-columns:minmax(0,1fr)}.me img{max-width:260px}}
-@media(max-width:480px){.two{grid-template-columns:1fr}.acts .btn{flex:1 1 auto}}
+@media(max-width:640px){.two{grid-template-columns:1fr}}@media(max-width:480px){.acts .btn{flex:1 1 auto}}
 .faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px clamp(32px,6vw,96px)}
 .faq h2{font-size:clamp(1.8rem,3.2vw,3rem)}
 details{border-bottom:1px solid var(--rule)}details:first-of-type{border-top:2px solid var(--ink)}
@@ -357,3 +357,7 @@ details p+p{margin-top:-8px}
 @media(max-width:900px){.foot .wrap{grid-template-columns:1fr 1fr}.foot .wrap>div:first-child,.foot .c{grid-column:1/-1}.foot li a,.foot .c a{padding:9px 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}@view-transition{navigation:none}.js .wipe{clip-path:none}}
 @media print{.top,.stage,.dawn .r{display:none}body{background:#fff}}
+
+/* short text-only headers get a plain soft fade, and the last header on a page keeps clear of the footer */
+.lead.plain{background:linear-gradient(#fff 76px,var(--day))}
+main>.lead:last-child{padding-bottom:56px}
