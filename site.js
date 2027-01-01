@@ -65,7 +65,7 @@
     if (k.r) v.r = EDGE[k.r]; if (k.s) v.ts = SIZE[k.s];
     for (var n in v) z.setProperty('--' + n, v[n]);
   }
-  function lookText() { var a = []; if (look.c) a.push((HUES[look.c] || look.c) + ' colors'); if (look.t) a.push(look.t + ' background'); if (look.f) a.push(FONTS[look.f][0] + ' font'); if (look.s) a.push(PICKS.s[look.s].toLowerCase() + ' text'); if (look.r) a.push(look.r + ' corners'); if (look.p) a.push('photo ' + look.p); return a.join(', '); }
+  function lookText() { var a = []; if (look.c) a.push(HUES[look.c] ? HUES[look.c] + ' colors' : 'my own color (' + look.c + ')'); if (look.t) a.push(look.t + ' background'); if (look.f) a.push(FONTS[look.f][0] + ' font'); if (look.s) a.push(PICKS.s[look.s].toLowerCase() + ' text'); if (look.r) a.push(look.r + ' corners'); if (look.p) a.push('photo ' + look.p); return a.join(', '); }
 
   function Stack(stage) {
     var space = d.createElement('div'), pls = [], bodies = [], i, el;
