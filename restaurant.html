@@ -29,7 +29,7 @@
 try{s=localStorage.getItem('ndd-mode')}catch(e){}
 h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='light')?s:h.getAttribute('data-default'))||'light'))})();
 </script>
-<link href="site-upgrades.css?v=20261224" id="ndd-upgrade-css" rel="stylesheet"/>
+<link as="image" fetchpriority="high" href="/video/restaurant-poster.webp" rel="preload"/><link href="site-upgrades.css?v=20261231" id="ndd-upgrade-css" rel="stylesheet"/>
 <link href="restaurant-menu-live.css?v=20261224" rel="stylesheet"/>
 <link href="restaurant-extras.css?v=20261224" rel="stylesheet"/>
 <link href="restaurant-cursor.css?v=20261224" rel="stylesheet"/>
@@ -97,8 +97,8 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 <div class="drawer" id="drawer"><a aria-current="page" href="restaurant.html">Home</a><a href="restaurant-menu.html">Menu</a><a href="restaurant-wine.html">Wine List</a><a href="restaurant-private-dining.html">Private Dining</a><a href="restaurant-about.html">Our Story</a><a href="restaurant-contact.html">Contact</a><a href="restaurant-reservations.html">Reserve a table</a><a href="themes.html">← All website themes</a></div>
 </div>
 </header>
-<main id="main"><section class="hero hero-still">
-<img alt="" aria-hidden="true" fetchpriority="high" src="/img/restaurant-1600.webp" srcset="/img/restaurant-640.webp 640w, /img/restaurant-1200.webp 1200w, /img/restaurant-1600.webp 1672w" sizes="100vw"/>
+<main id="main"><section class="hero ndd-video-hero has-video" style="--ndd-video-zoom:1">
+<img class="ndd-fallback" alt="" aria-hidden="true" loading="lazy" src="/img/restaurant-1600.webp" srcset="/img/restaurant-640.webp 640w, /img/restaurant-1200.webp 1200w, /img/restaurant-1600.webp 1672w" sizes="100vw"/><video aria-hidden="true" autoplay="" class="ndd-video" disablepictureinpicture="" id="ndd-video" loop="" muted="" playsinline="" poster="/video/restaurant-poster.webp" preload="auto" tabindex="-1"><source media="(max-width:860px)" src="/video/restaurant-540.mp4" type="video/mp4"/><source src="/video/restaurant-720.mp4" type="video/mp4"/></video>
 <div class="hero-inner">
 <span class="kicker">Seasonal American · Est. 2014</span>
 <h1>A table worth<br/>staying at.</h1>
@@ -109,7 +109,7 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 </div>
 <p class="hero-meta">Dinner Tuesday–Sunday  ·  Private dining for 10–52</p>
 </div>
-</section><section class="bar"><div class="wrap"><div class="bar-cell"><b>Seasonal</b><span>Menu rewritten every few weeks</span></div><div class="bar-cell"><b>Four courses</b><span>Or order à la carte</span></div><div class="bar-cell"><b>180 bottles</b><span>Coastal and old-world list</span></div><div class="bar-cell"><b>Walk-ins</b><span>Welcome at the bar</span></div></div></section><section class="section tint" id="signatures"><div class="wrap">
+<button aria-controls="ndd-video" class="ndd-toggle" hidden="" type="button">Pause video</button></section><section class="bar"><div class="wrap"><div class="bar-cell"><b>Seasonal</b><span>Menu rewritten every few weeks</span></div><div class="bar-cell"><b>Four courses</b><span>Or order à la carte</span></div><div class="bar-cell"><b>180 bottles</b><span>Coastal and old-world list</span></div><div class="bar-cell"><b>Walk-ins</b><span>Welcome at the bar</span></div></div></section><section class="section tint" id="signatures"><div class="wrap">
 <div class="sec-head reveal"><div><span class="kicker">From the pass</span><h2>Three plates people come back for</h2></div>
 <p class="lede">Photographed at service, not in a studio.</p></div>
 <div class="hv-sig-grid">
@@ -153,7 +153,7 @@ h.setAttribute('data-theme',(u==='dark'||u==='light')?u:(((s==='dark'||s==='ligh
 <script src="app.js?v=20261229"></script>
 <script src="theme-fx.js?v=20261224"></script>
 <script src="restaurant-menu-live.js?v=20261224"></script>
-<script src="site-upgrades.js?v=20261224"></script>
+<script src="site-upgrades.js?v=20261224"></script><script src="/hero-video.js?v=1" defer=""></script>
 <script src="restaurant-cursor.js?v=20261224"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "97d96aa8cb514a82b6cf3ad4f2773954"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
