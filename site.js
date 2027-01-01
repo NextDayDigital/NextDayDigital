@@ -118,7 +118,7 @@
         st.gap = 58; st.low = .5; copyH = copy.lastElementChild.offsetTop + copy.lastElementChild.offsetHeight + 68;
         var sheet = 268, room = vh - 104 - sheet, mid = 104 + room / 2 - vh / 2;
         k = Math.min(.86, vw / 400); t.x = mix(0, vw * .13, e); t.y = mix(Math.max(copyH + 26, vh * .7) + 280 * k - vh / 2, mid + 6, e); t.k = mix(k, Math.min(.72, vw / 610, room / 610), e);
-        f.x = -vw * .1; f.y = mid; f.k = Math.min(.92, room / 668, vw / 420);
+        f.x = -vw * .1; f.y = mid + 18; f.k = Math.min(.92, room / 668, vw / 420);
       }
       t.e = e; t.h = e; t.dim = n < 0 ? 0 : 1;
       if (n !== idx) { idx = n; st.pick(n); var sh = Math.max(0, n); items.forEach(function (li, i) { li.classList.toggle('on', i === sh); }); dots.forEach(function (b, i) { b.classList.toggle('on', i === sh); if (i === sh) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }); }
