@@ -101,7 +101,7 @@
   var show = $('#show'), snapping = matchMedia('(hover:none) and (pointer:coarse)').matches || root.dataset.snap === '1';
   function home() {
     var stage = $('.stage', show), stick = $('.stick', show), copy = $('.show-copy', show), menu = $('.menu', show), items = $$('.layers li', show);
-    var st = new Stack(stage), vw, vh, wide, live, top0, E, S, copyH = 0, idx = -2, want = -1, timer = 0, dots = [], stops = [], rest = d.createElement('div');
+    var st = new Stack(stage), vw, vh, wide, live, top0, E, S, copyH = 0, sheet = 218, idx = -2, want = -1, timer = 0, dots = [], stops = [], rest = d.createElement('div');
     rest.className = 'stop'; rest.style.bottom = 0; for (var q = 0; q < 8; q++) { stops.push(d.createElement('div')); stops[q].className = 'stop'; show.appendChild(stops[q]); } d.body.appendChild(rest);
     function place() {
       vw = root.clientWidth; vh = innerHeight; wide = vw >= 900; live = !calm && vh >= 480;
@@ -110,7 +110,7 @@
       vh = stick.clientHeight; E = Math.round(vh * (snapping ? .8 : .9)); S = Math.round(vh * (snapping ? .62 : .58));
       show.style.height = E + S * 6 + (snapping ? 0 : Math.round(S * .5)) + vh + 'px'; top0 = show.offsetTop;
       stops.forEach(function (x, i) { x.style.top = (i ? E + S * (i - 1) : 0) + 'px'; x.style.height = '1px'; }); rest.style.top = top0 + show.offsetHeight + 'px';
-      copyH = copy.lastElementChild.offsetTop + copy.lastElementChild.offsetHeight + 68; scroll(true);
+      copyH = copy.lastElementChild.offsetTop + copy.lastElementChild.offsetHeight + 68; sheet = wide ? 0 : Math.max.apply(0, items.map(function (x) { return x.offsetHeight; })) + 74; scroll(true);
     }
     function set(n) {
       idx = n; st.pick(n); var sh = Math.max(0, n);
@@ -131,9 +131,9 @@
         t.x = mix(vw * .24, vw * .292, e); t.y = mix(30, 40, e); t.k = mix(k, kk, e);
         f.x = vw * .045; f.y = 32; f.k = Math.min(1.1, (vh - 130) / 568, vw / 1220);
       } else {
-        st.gap = 66; var sheet = 218, room = vh - 76 - sheet, mid = 76 + room / 2 - vh / 2;
-        k = Math.min(.94, vw / 380); t.x = mix(0, vw * .2, e); t.y = mix(Math.max(copyH + 26, vh * .66) + 292 * k - vh / 2, mid + 14, e); t.k = mix(k, Math.min(.62, vw / 660, room / 700), e);
-        f.x = -vw * .15; f.y = mid; f.k = Math.min(1, room / 572, vw / 440);
+        st.gap = 62; var room = vh - 78 - sheet, mid = 78 + room / 2 - vh / 2;
+        k = Math.min(.94, vw / 380); t.x = mix(0, vw * .2, e); t.y = mix(Math.max(copyH + 26, vh * .66) + 292 * k - vh / 2, mid, e); t.k = mix(k, Math.min(.6, vw / 680, room / 780), e);
+        f.k = Math.min(1, room / 572, vw / 440); f.x = Math.max(-vw * .17, -vw / 2 + 20 + 150 * f.k); f.y = mid;
       }
       t.e = e; t.h = e; st.pull = idx >= 0 && want === idx ? clamp((idx - p) * 46, -30, 30) : 0;
       if (now === true) { clearTimeout(timer); timer = 0; if (want !== idx) set(want); } else if (want !== idx && !timer) next();

@@ -121,7 +121,7 @@ html:not(.js) .top nav{height:auto;flex-wrap:wrap;padding-block:12px}html:not(.j
 .live .show-copy h1{font-size:clamp(2rem,9.8vw,3.4rem)}
 .live .menu{justify-content:flex-end;padding-bottom:max(10px,env(safe-area-inset-bottom))}
 .live .menu h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.live .layers{display:grid;width:auto;margin:0;min-height:150px;align-items:start}
+.live .layers{display:grid;width:auto;margin:0 0 6px;align-items:start}
 .live .layers li,.live .layers li:last-child{grid-area:1/1;border:0;visibility:hidden;opacity:0;transform:translate3d(0,14px,0);transition:opacity .16s,transform .28s var(--ease),visibility 0s .16s}
 .live .layers li.on{visibility:visible;opacity:1;transform:none;transition-delay:.06s,.06s,0s}
 .live .layers h3{font-size:1.45rem}.live .layers h3 button{padding:0}.live .layers li.on h3 button{transform:none}
