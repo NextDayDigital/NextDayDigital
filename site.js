@@ -111,14 +111,17 @@
   /* home: scroll takes it apart, then moves through the seven layers.
      On a touch screen each layer is a stop, so one swipe is always one layer. With a wheel or trackpad
      the layers still change one at a time, even when the page is moving fast. */
-  var show = $('#show'), snapping = matchMedia('(hover:none) and (pointer:coarse)').matches || root.dataset.snap === '1';
+  var show = $('#show'), snapping = matchMedia('(hover:none) and (pointer:coarse)').matches || /[?&]swipe=1/.test(location.search);
   function home() {
     var stage = $('.stage', show), stick = $('.stick', show), copy = $('.show-copy', show), menu = $('.menu', show), items = $$('.layers li', show);
     var st = new Stack(stage), vw, vh, wide, live, top0, E, S, copyH = 0, sheet = 218, idx = -2, want = -1, timer = 0, dots = [], stops = [], rest = d.createElement('div');
     rest.className = 'stop'; rest.style.bottom = 0; for (var q = 0; q < 8; q++) { stops.push(d.createElement('div')); stops[q].className = 'stop'; show.appendChild(stops[q]); } d.body.appendChild(rest);
+    /* an open keyboard makes the phone nudge the page; that is not a swipe, so the top stays put until the box is closed */
+    var hold = false, letgo = 0;
+    function free(home) { clearTimeout(letgo); if (!hold) return; hold = false; if (home && scrollY - top0 < E * .7) scrollTo({ top: 0, behavior: 'instant' }); root.classList.toggle('snap', live && snapping); scroll(); }
     function place() {
       vw = root.clientWidth; vh = innerHeight; wide = vw >= 900; live = !calm && vh >= 480;
-      show.classList.toggle('live', live); show.classList.toggle('calm', !live); root.classList.toggle('snap', live && snapping);
+      show.classList.toggle('live', live); show.classList.toggle('calm', !live); root.classList.toggle('snap', live && snapping && !hold);
       if (!live) { show.style.height = ''; st.photos(); st.gap = 62; st.t.e = st.t.h = 1; st.t.x = 0; st.t.k = Math.min(.92, vw / 640); st.t.y = 0; st.pick(-1); st.jump(); return; }
       vh = stick.clientHeight; E = Math.round(vh * (snapping ? .8 : .9)); S = Math.round(vh * (snapping ? .62 : .58));
       show.style.height = E + S * 6 + (snapping ? 0 : Math.round(S * .5)) + vh + 'px'; top0 = show.offsetTop;
@@ -136,7 +139,7 @@
     st.tick = function () { if (live) { cap(); head(); } };
     function scroll(now) {
       if (!live) return;
-      var y = Math.max(0, scrollY - top0), e = ease((y - vh * .04) / (E * .84)), p = (y - E) / S, c = clamp(1 - y / (vh * .32), 0, 1), m = clamp((y - E * .7) / (E * .22), 0, 1);
+      var y = hold ? 0 : Math.max(0, scrollY - top0), e = ease((y - vh * .04) / (E * .84)), p = (y - E) / S, c = clamp(1 - y / (vh * .32), 0, 1), m = clamp((y - E * .7) / (E * .22), 0, 1);
       if (y > 4 && !st.deep) st.photos();
       want = y < E * .78 ? -1 : idx >= 0 && Math.abs(p - idx) < .6 ? idx : clamp(Math.round(p), 0, 6);
       lit = c; head();
@@ -156,7 +159,7 @@
       if (now === true) { clearTimeout(timer); timer = 0; if (want !== idx) set(want); } else if (want !== idx && !timer) next();
       if (now === true && !st.started) return; st.wake();
     }
-    function go(i) { if (!live) return; i = clamp(i, 0, 6); var far = Math.abs(i - Math.max(idx, -1)) > 1; scrollTo({ top: top0 + E + S * i, behavior: far ? 'instant' : 'smooth' }); }
+    function go(i) { if (!live) return; free(); i = clamp(i, 0, 6); var far = Math.abs(i - Math.max(idx, -1)) > 1; scrollTo({ top: top0 + E + S * i, behavior: far ? 'instant' : 'smooth' }); }
     /* small-screen controls */
     var box = $('.dots', show), span = d.createElement('span'), b;
     function btn(label, fn) { var x = d.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', label); x.addEventListener('click', fn); return x; }
@@ -181,6 +184,16 @@
       var put = function () { keep.set('ndd-biz', biz.value.trim()); keep.set('ndd-trade', tr.value); st.name(); var f = $('#f-business'); if (f && !f.dataset.own) f.value = biz.value.trim(); };
       biz.addEventListener('input', put); tr.addEventListener('change', put); $('.tryit').addEventListener('submit', function (ev) { ev.preventDefault(); biz.blur(); go(0); });
       [biz, tr].forEach(function (x) { x.addEventListener('focus', function () { stage.classList.add('typing'); }); x.addEventListener('blur', function () { stage.classList.remove('typing'); }); }); }
+    if (biz && snapping) {
+      biz.addEventListener('focus', function () {
+        if (!live) return; clearTimeout(letgo); hold = true; root.classList.remove('snap'); scroll();
+        /* already clear of the keyboard: Safari leaves the page alone if the box is unseen for the moment it checks */
+        if (biz.getBoundingClientRect().bottom < screen.height - 460) { biz.style.opacity = 0; setTimeout(function () { biz.style.opacity = ''; }, 0); }
+      });
+      biz.addEventListener('blur', function () { clearTimeout(letgo); letgo = setTimeout(function () { free(true); }, 140); });
+      var ty = null; addEventListener('touchstart', function (ev) { ty = ev.touches[0].clientY; }, { passive: true });
+      addEventListener('touchmove', function (ev) { if (hold && ty !== null && Math.abs(ev.touches[0].clientY - ty) > 12) { biz.blur(); free(); } }, { passive: true });
+    }
     var w = 0; addEventListener('resize', function () { if (root.clientWidth === w && live && !wide) return; w = root.clientWidth; place(); }); addEventListener('scroll', scroll, { passive: true });
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(place);
     w = root.clientWidth; place();
