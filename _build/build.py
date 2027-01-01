@@ -6,13 +6,13 @@ Stripe links are in PLANS below. Change VER after editing site.css or site.js.""
 import json,re,html,os,sys
 from datetime import date
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); B=os.path.join(ROOT,'_build')
-VER='20261231e'; SITE='https://nextdaydigital.org'; MAIL='lalfanodesign@gmail.com'; TODAY='2026-12-31'
-OG=SITE+'/img/og/nextday.jpg?v=6'
+VER='20261231f'; SITE='https://nextdaydigital.org'; MAIL='lalfanodesign@gmail.com'; TODAY='2026-12-31'
+OG=SITE+'/img/og/nextday.jpg?v=7'
 MARK='<svg viewBox="52 154 408 204" aria-hidden="true" focusable="false"><g transform="translate(-6 0)" fill="none" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M80 176l80 80-80 80"/><path class="c2" d="M180 176l80 80-80 80"/><path stroke="#a3b840" d="M280 176l80 80-80 80"/><circle class="c4" cx="438" cy="324" r="28" stroke="none"/></g></svg>'
 strip=lambda s:html.unescape(re.sub(r'<[^>]+>','',s)).strip()
 esc=lambda s:html.escape(html.unescape(s),quote=True)
 
-BIZ={"@type":["ProfessionalService","LocalBusiness"],"@id":SITE+"/#business","name":"Next Day Digital","legalName":"Next Day Digital LLC","alternateName":"NextDay Digital","url":SITE+"/","logo":SITE+"/assets/logo-512.png","image":SITE+"/img/og/nextday.jpg?v=6","telephone":"+1-732-856-1662","email":MAIL,
+BIZ={"@type":["ProfessionalService","LocalBusiness"],"@id":SITE+"/#business","name":"Next Day Digital","legalName":"Next Day Digital LLC","alternateName":"NextDay Digital","url":SITE+"/","logo":SITE+"/assets/logo-512.png","image":SITE+"/img/og/nextday.jpg?v=7","telephone":"+1-732-856-1662","email":MAIL,
 "description":"Luciano Alfano designs, writes and builds websites for small businesses in Conway, Myrtle Beach and Horry County, South Carolina.",
 "address":{"@type":"PostalAddress","addressLocality":"Conway","addressRegion":"SC","addressCountry":"US"},
 "areaServed":[{"@type":"City","name":n+", SC"} for n in("Conway","Myrtle Beach","North Myrtle Beach","Surfside Beach","Murrells Inlet","Little River","Loris")]+[{"@type":"AdministrativeArea","name":"Horry County, SC"},{"@type":"City","name":"Charleston, SC"}],
@@ -21,6 +21,7 @@ BIZ={"@type":["ProfessionalService","LocalBusiness"],"@id":SITE+"/#business","na
 ME={"@type":"Person","@id":SITE+"/#luciano","name":"Luciano Alfano","jobTitle":"Web designer and developer","url":SITE+"/about/","image":SITE+"/img/luciano-alfano-372.webp","worksFor":{"@id":SITE+"/#business"}}
 SERVICES=[("Small business website design","/small-business-website-design/"),("Website redesign","/website-redesign/"),("Website maintenance","/website-maintenance/"),("Local SEO","/local-seo/"),("Google Business Profile help","/google-business-profile-help/"),("Small business automation","/business-automation/"),("Contractor websites","/contractor-websites/"),("Restaurant websites","/restaurant-websites/"),("Landscaping websites","/landscaping-websites/"),("Salon websites","/salon-websites/"),("Auto detailing websites","/auto-detailing-websites/")]
 SVC={'web-design-conway-sc':'Web design in Conway, SC','web-design-myrtle-beach-sc':'Web design in Myrtle Beach, SC','website-redesign':'Website redesign','website-maintenance':'Website maintenance','google-business-profile-help':'Google Business Profile help','contractor-websites':'Contractor website design','restaurant-websites':'Restaurant website design','small-business-website-design':'Small business website design','website-in-24-hours':'Website in 24 hours'}
+TRADE={'contractor-websites':'contractor','restaurant-websites':'restaurant','landscaping-websites':'landscaping','salon-websites':'salon','auto-detailing-websites':'auto','web-design-myrtle-beach-sc':'restaurant','local-seo':'contractor','business-automation':'salon','website-maintenance':'bakery','google-business-profile-help':'auto','website-redesign':'office','small-business-website-design':'bakery','website-in-24-hours':'gym'}
 LAYER={'web-design-conway-sc':2,'web-design-myrtle-beach-sc':1,'website-redesign':2,'website-maintenance':5,'google-business-profile-help':3,'contractor-websites':0,'restaurant-websites':1,'small-business-website-design':2,'website-in-24-hours':6,'pricing':6}
 TITLES={'web-design-conway-sc':('Web Design in Conway, SC | Luciano Alfano, Next Day Digital','Local web design in Conway, SC by Luciano Alfano. One payment, hosting included, and your site is live within 24 hours once I have your details.'),
 'web-design-myrtle-beach-sc':('Web Design in Myrtle Beach, SC | Next Day Digital','Web design for Myrtle Beach small businesses by Luciano Alfano, based in Conway. One payment, hosting included, live within 24 hours of your details.'),
@@ -36,7 +37,7 @@ PL=[('Care','',['Uptime and backup monitoring','Security and SSL','Up to 30 minu
 ('Growth','The one I’d pick',['Everything in Care','Google Business Profile setup and upkeep','Basic local SEO','Up to 2 hours of updates a month'],'https://buy.stripe.com/3cI28qaDTaQv8Xj8qR7ok03','https://buy.stripe.com/3cI28q13j9Mr2yV6iJ7ok07'),
 ('Pro','',['Everything in Growth','4 Instagram and Google posts a month','Priority same-day changes'],'https://buy.stripe.com/4gM3cu6nD8Inc9v7mN7ok04','https://buy.stripe.com/cNidR87rH3o37Tf22t7ok08')]
 def buy(u,t,c=''): return f'<a{" class="+chr(34)+c+chr(34) if c else ""} href="{u}" target="_blank" rel="noopener noreferrer" aria-label="{t} (opens Stripe checkout in a new tab)">{t}</a>'
-PLANS=f'''<div class="offer"><div><h3>Your website, paid once</h3><p>Pay as a guest on Stripe. There’s no account to make with me and no monthly plan to sign up for.</p><div class="acts night" style="background:none">{buy(SITEBUY,"Get started","btn")}</div></div>
+PLANS=f'''<div class="offer"><div><h3>Your website, paid once</h3><p>Pay as a guest on Stripe. There’s no account to make with me and no monthly plan to sign up for.</p><div class="acts" style="background:none">{buy(SITEBUY,"Get started","btn")}</div></div>
 <ul><li>Custom site for phones and computers, up to 5 pages, with tap to call, a contact form and a map</li><li>Basic Google setup: titles, descriptions and a sitemap</li><li>Live within 24 hours of payment, once I have your details</li><li>Hosting included, with no monthly cost</li><li>Your own domain connected. If you need one, you buy it in your name</li><li>1 week of free edits after launch</li><li>14-day money-back guarantee if you haven’t received your website</li></ul></div>
 <div class="sub"><h3>Monthly help, if you want it</h3><p>Not required. Add one now or later, switch or cancel anytime.</p><div class="plans">'''+''.join(f'<div><h4>{n}{f"<span>{b}</span>" if b else ""}</h4><ul>'+''.join(f'<li>{x}</li>' for x in L)+f'</ul>{buy(u,"Website + "+n,"btn line")}<p class="small">Already have your site? {buy(a,"Add "+n+" only")}</p></div>' for n,b,L,u,a in PL)+'</div></div>'
 
@@ -80,7 +81,7 @@ def page(path,title,desc,main,graph,index=True,out=None):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 {'<link rel="canonical" href="'+c+'">' if index else '<meta name="robots" content="noindex">'}
-<meta name="theme-color" content="#0b3324">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Next Day Digital">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{c}">
 <meta property="og:image" content="{OG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Next Day Digital: web design in Conway, SC, by Luciano Alfano">
@@ -105,7 +106,7 @@ def page(path,title,desc,main,graph,index=True,out=None):
     f=out or (path.strip('/')+('/index.html' if path.endswith('/') else '')) or 'index.html'
     if path=='/' and not out: f='index.html'
     f=os.path.join(ROOT,f); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w',encoding='utf8').write(t)
-def closer(h,p,acts): return f'<section class="close night"><div class="wrap"><h2>{h}</h2><p class="lede">{p}</p><div class="acts">{acts}</div></div></section>'
+def closer(h,p,acts): return f'<section class="close"><div class="wrap"><h2>{h}</h2><p class="lede">{p}</p><div class="acts">{acts}</div></div></section>'
 ACT='<a class="btn" href="sms:+17328561662">Text (732) 856-1662</a><a class="btn line" href="/contact/">Send me a message</a>'
 
 SITEMAP=['/']
@@ -124,7 +125,7 @@ for n in ORDER:
     m,b=load(n); path=f'/{n}/'; b=fix(b); SITEMAP.append(path); t,dsc=TITLES.get(n,(m['title'],m['desc'])); lay=m.get('layer',LAYER.get(n,2))
     acts=''.join(f'<a class="btn{"" if i==0 else " line"}" href="{"/contact/" if u=="/#start" else u}">{x}</a>' for i,(u,x) in enumerate(m['ctas']))
     note=f'<p class="small">{fix(m["note"])}</p>' if m.get('note') else ''
-    main=f'<section class="lead night"><div class="wrap"><div class="say"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{m["crumb"]}</span></nav><h1>{m["h1"]}</h1><p class="lede">{m["lede"]}</p><div class="acts">{acts}</div>{note}</div><div class="stage" data-layer="{lay}"></div></div></section>\n'
+    main=f'<section class="lead"><div class="wrap"><div class="say"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{m["crumb"]}</span></nav><h1>{m["h1"]}</h1><p class="lede">{m["lede"]}</p><div class="acts">{acts}</div>{note}</div><div class="stage" data-layer="{lay}" data-trade="{TRADE.get(n,"landscaping")}"></div></div></section>\n'
     body=b
     if m.get('person'): body=f'<section class="band"><div class="wrap me"><img src="/img/luciano-alfano-372.webp" width="372" height="496" alt="Luciano Alfano, who runs Next Day Digital in Conway, SC"><div><h2>Hi, I’m Luciano.</h2><div class="prose"><p>A lot of good businesses around here have a website they’re embarrassed by, or no website at all.</p><p>Most of them don’t need a big project. They need a clean site that says what they do, works on a phone and makes it easy to call. That’s what I build.</p></div></div></div></section>'+body
     if m.get('fig'):
@@ -141,7 +142,7 @@ for n in ORDER:
     if m['faq']: g.append(faqld(m['faq']))
     page(path,html.unescape(t),html.unescape(dsc),main,g)
 # ---- designs
-TH='''<section class="lead night plain"><div class="wrap"><div class="say"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Designs</span></nav><h1>Eight designs you can open and use.</h1><p class="lede">Each one is a full website with its own fonts, colors and layout, because a bakery and an accounting firm shouldn’t look the same. Every business, price and review in them is made up.</p><div class="acts"><a class="btn" href="#grid">Look through them</a><a class="btn line" href="/card/">More sites I’ve made</a></div></div></div></section>
+TH='''<section class="lead plain"><div class="wrap"><div class="say"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Designs</span></nav><h1>Eight designs you can open and use.</h1><p class="lede">Each one is a full website with its own fonts, colors and layout, because a bakery and an accounting firm shouldn’t look the same. Every business, price and review in them is made up.</p><div class="acts"><a class="btn" href="#grid">Look through them</a><a class="btn line" href="/card/">More sites I’ve made</a></div></div></div></section>
 <section class="band" id="grid" data-day><div class="wrap"><h2 style="margin-bottom:28px">Find one close to your trade</h2><div class="chips" role="group" aria-label="Filter designs">'''+''.join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k=="all" else "false"}">{t}</button>' for k,t in(('all','All eight'),('food','Food and drink'),('home','Home and trades'),('auto','Auto'),('health','Health and beauty'),('pro','Professional')))+'</div><p class="small" id="count" role="status" style="margin:-20px 0 28px;color:var(--soft)">Showing 8 of 8</p><ul class="grid8">'+'\n'.join(demo(*r,grid=True) for r in RAIL)+'''</ul></div></section>
 <section class="band paper"><div class="wrap"><div class="head"><h2>Your trade isn’t here? That’s fine.</h2><p class="lede">The structure matters more than the label. The contractor design suits a plumber or an electrician, and the bakery one works for a florist.</p></div>
 <div class="facts"><div><h3>In every site I build</h3><p>A layout made for phones first, support for keyboards and screen readers, quick loading on phone data, and no ad trackers.</p></div><div><h3>What changes</h3><p>Everything you can see. Your words, photos, colors and pages go on top of the structure you liked, so it stops looking like the demo.</p></div><div><h3>Quoted separately</h3><p>Online stores, customer logins, live booking systems and <a href="/business-automation/">automation</a>. I’ll tell you when a tool you already pay for does the job.</p></div></div></div></section>'''+closer('Tell me which one you liked.','Open two or three on your phone and pick the one you’d trust with your own money. Then tell me what yours needs to do.',ACT)
@@ -149,8 +150,8 @@ SITEMAP.append('/themes.html')
 page('/themes.html','Website Designs: 8 Live Demos to Open | Next Day Digital','Open eight full website designs: restaurant, landscaping, auto detailing, bakery, gym, salon, contractor and professional services. Made in Conway, SC.',TH,[BIZ,ME,{"@type":"ItemList","name":"Website design demos","itemListElement":[{"@type":"ListItem","position":i+1,"name":strip(r[1])} for i,r in enumerate(RAIL)]}])
 for n in('privacy','terms','refund'):
     m,b=load(n); SITEMAP.append(f'/{n}.html')
-    page(f'/{n}.html',html.unescape(m['title']),html.unescape(m['desc']),f'<section class="lead night plain"><div class="wrap"><div class="say"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{m["crumb"]}</span></nav><h1>{m["h1"]}</h1></div></div></section><section class="band" data-day><div class="wrap"><div class="legal">{fix(b)}</div></div></section>',[BIZ])
-page('/404.html','Page not found | Next Day Digital','That page does not exist.','<section class="lead night"><div class="wrap"><div class="say"><h1>That page isn’t here.</h1><p class="lede">The link may be old or mistyped. The home page has everything, or you can text me and I’ll point you to it.</p><div class="acts"><a class="btn" href="/">Go to the home page</a><a class="btn line" href="/themes.html">Look at designs</a></div></div><div class="stage" data-layer="6"></div></div></section>',[BIZ],index=False)
+    page(f'/{n}.html',html.unescape(m['title']),html.unescape(m['desc']),f'<section class="lead plain"><div class="wrap"><div class="say"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{m["crumb"]}</span></nav><h1>{m["h1"]}</h1></div></div></section><section class="band" data-day><div class="wrap"><div class="legal">{fix(b)}</div></div></section>',[BIZ])
+page('/404.html','Page not found | Next Day Digital','That page does not exist.','<section class="lead"><div class="wrap"><div class="say"><h1>That page isn’t here.</h1><p class="lede">The link may be old or mistyped. The home page has everything, or you can text me and I’ll point you to it.</p><div class="acts"><a class="btn" href="/">Go to the home page</a><a class="btn line" href="/themes.html">Look at designs</a></div></div><div class="stage" data-layer="6"></div></div></section>',[BIZ],index=False)
 SITEMAP.append('/card/')
 open(ROOT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in SITEMAP)+'</urlset>\n')
 print(len(SITEMAP),'pages')
