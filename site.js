@@ -24,12 +24,12 @@
     gym: { h: 'Start where you are.', c: 'See class times', s: 'gym', k: 'Gym', p: 'Classes, coaching and open floor.', w: 'Classes', i: 'Nobody here started strong. Come as you are and we’ll show you the lifts.', l: [['Strength', 'Barbell basics, small groups'], ['Conditioning', 'Hard, fast and done by seven'], ['Open floor', 'Your own plan, your own pace']], n: 'First class, Monday' },
     office: { h: 'Clear answers, no jargon.', c: 'Ask a question', s: 'accountant', k: 'Accounting', p: 'Taxes, books and planning.', w: 'How we help', i: 'You’ll talk to the same person every time, in words that make sense.', l: [['Taxes', 'Personal and business'], ['Bookkeeping', 'Clean books every month'], ['Planning', 'Know what’s coming']], n: 'Question about taxes' }
   };
-  var TOP = '<header><b data-biz data-fit></b><i class="bar"></i></header>', FOOT = '<footer><b data-biz data-fit></b><i data-url></i></footer>';
+  var TOP = '<header><b data-biz data-fit></b><i class="bar"></i></header>', FOOT = '<footer><b data-biz data-fit></b><i data-url data-fit></i></footer>';
   var FACES = [
     TOP + '<div class="ph" data-ph="1"><strong data-t="h"></strong><p data-t="p"></p></div><div class="pad"><span class="cta" data-t="c"></span><div class="tap spot"><i>Call</i><i>Text</i><i>Map</i></div></div><p class="hrs">Open today until 6</p>',
     TOP + '<div class="ph low" data-ph="3"></div><div class="pad grow"><div class="spot"><h4 data-t="w"></h4><p data-t="i"></p></div><ul class="list"></ul></div>' + FOOT,
     TOP + '<div class="ph tall" data-ph="2"><strong data-t="h"></strong></div><div class="duo"><div class="ph" data-ph="1"></div><div class="ph" data-ph="3"></div></div><div class="kit spot"><b>Aa</b><i></i><i></i><i></i><i></i></div>',
-    '<div class="find"><div class="q"><span data-t="s"></span>&nbsp;near me</div><div class="tabs"><i>All</i><i>Maps</i><i>Images</i></div><div class="map"><i></i></div><div class="res spot"><div class="ph" data-ph="1"></div><div><b data-biz data-fit></b><span data-t="k"></span><em>Open now</em></div></div><div class="tap"><i>Call</i><i>Directions</i><i>Website</i></div><div class="hit"><small data-url></small><b data-biz data-fit></b><span data-t="p"></span></div></div>',
+    '<div class="find"><div class="q"><span data-t="s"></span>&nbsp;near me</div><div class="tabs"><i>All</i><i>Maps</i><i>Images</i></div><div class="map"><i></i></div><div class="res spot"><div class="ph" data-ph="1"></div><div><b data-biz data-fit></b><span data-t="k"></span><em>Open now</em></div></div><div class="tap"><i>Call</i><i>Directions</i><i>Website</i></div><div class="hit"><small data-url data-fit></small><b data-biz data-fit></b><span data-t="p"></span></div></div>',
     TOP + '<div class="ph low" data-ph="1"></div><div class="pad grow done"><i class="ok"></i><h4>Thanks, we got it.</h4><div class="card"><small>Your request</small><b data-t="n"></b></div><ol class="spot"><li>Reply sent to the customer</li><li>New line in your list</li><li>Reminder set for you</li></ol></div>' + FOOT,
     TOP + '<div class="ph low" data-ph="2"><em class="tag">New photo</em></div><div class="pad grow hours"><h4>Hours</h4><dl><dt>Mon to Fri</dt><dd>8 to 6</dd></dl><dl class="spot"><dt>Saturday <em class="tag">Updated</em></dt><dd>9 to 2</dd></dl><dl><dt>Sunday</dt><dd>Closed</dd></dl><p class="saved">Saved and backed up</p></div>' + FOOT,
     '<div class="url spot"><i></i><b data-url data-fit></b></div><div class="ph tall name" data-ph="2"><b data-biz data-fit></b><p data-t="p"></p></div><div class="pad grow"><ol><li>Online, day and night</li><li>Secure connection</li><li>The name belongs to you</li></ol></div>' + FOOT
@@ -58,7 +58,17 @@
       this.pics = false; $('.g0 .ph', sp).style.backgroundImage = 'url(/img/stack/' + tr + '.webp)'; if (this.deep) this.photos();
     }
     /* long names shrink to fit instead of being cut off */
-    function fit() { $$('[data-fit]', sp).forEach(function (x) { x.style.fontSize = ''; var w = x.clientWidth, n = x.scrollWidth; if (n > w && w) x.style.fontSize = (parseFloat(getComputedStyle(x).fontSize) * w / n * .97).toFixed(2) + 'px'; }); }
+    function fit() {
+      $$('[data-fit]', sp).forEach(function (x) {
+        var z = x.style; z.fontSize = z.whiteSpace = z.lineHeight = '';
+        var cs = getComputedStyle(x), base = parseFloat(cs.fontSize), pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), w = x.clientWidth - pad, n = x.scrollWidth - pad, r = w / n, size, i;
+        if (n <= w || w <= 0) return;
+        if (r > .7 || !x.hasAttribute('data-biz') || !/\s/.test(biz)) { z.fontSize = (base * r * .97).toFixed(2) + 'px'; return; }
+        /* very long: two lines at a size you can still read */
+        z.whiteSpace = 'normal'; z.lineHeight = 1.18; size = base * Math.min(.8, r * 1.9);
+        for (i = 0; i < 12; i++) { z.fontSize = size.toFixed(2) + 'px'; if (x.scrollWidth <= x.clientWidth && x.scrollHeight < size * 1.18 * 2.4) break; size *= .94; }
+      });
+    }
     fit(); if (d.fonts && d.fonts.load) { var c = getComputedStyle($('.g0 header b', sp)); d.fonts.load(c.fontWeight + ' 20px ' + c.fontFamily.split(',')[0], biz).then(fit, fit); }
   };
   Stack.prototype.photos = function () { this.deep = true; if (this.pics) return; this.pics = true; var tr = this.now; $$('[data-ph]', this.space).forEach(function (x) { x.style.backgroundImage = 'url(/img/stack/' + tr + (x.dataset.ph > 1 ? '-' + x.dataset.ph : '') + '.webp)'; }); };
