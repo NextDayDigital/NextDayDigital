@@ -245,6 +245,9 @@
   var want = new URLSearchParams(location.search).get('theme'), draft = {}; try { draft = JSON.parse(keep.get('ndd-draft') || '{}'); } catch (e) {}
   fields.forEach(function (f) { if (typeof draft[f.name] === 'string') f.value = draft[f.name]; f.addEventListener('input', function () { f.dataset.own = 1; f.removeAttribute('aria-invalid'); save(); }); });
   if (!biz.value) biz.value = keep.get('ndd-biz'); if (want) $('#f-design').value = want.slice(0, 80);
+  function sample() { if (!need.value.trim()) { need.value = 'I’d like a free sample of a website for my business.'; save(); } }
+  if (new URLSearchParams(location.search).get('ask') === 'sample') sample();
+  $$('[data-sample]').forEach(function (a) { a.addEventListener('click', sample); });
   function save() { var v = {}; fields.forEach(function (f) { if (f.value) v[f.name] = f.value; }); keep.set('ndd-draft', JSON.stringify(v)); }
   function text() { var g = function (n, z) { return form.elements[n].value.trim() || z; }; return ['Name: ' + g('name', 'Not provided'), 'Business: ' + g('business', ''), 'Website: ' + g('website', 'None yet'), 'Phone: ' + g('phone', 'Not provided'), 'Design: ' + g('design', 'Help me choose'), '', 'What I need:', g('needs', '')].join('\n'); }
   function preview() { box.value = text(); box.parentNode.hidden = false; }
@@ -255,7 +258,7 @@
     var miss = [biz, need].filter(function (f) { return !f.value.trim(); });
     if (miss.length) { miss.forEach(function (f) { f.setAttribute('aria-invalid', 'true'); }); miss[0].focus(); status.textContent = 'Add your business name and a short note, then try again.'; return; }
     preview(); save(); var sms = e.submitter && e.submitter.value === 'text', body = encodeURIComponent(text());
-    location.href = sms ? 'sms:' + PHONE + '?&body=' + body : 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Website for ' + biz.value.trim()) + '&body=' + body;
+    location.href = sms ? 'sms:' + PHONE + '?&body=' + body : 'mailto:' + EMAIL + '?subject=' + encodeURIComponent((/free sample/i.test(need.value) ? 'Free sample for ' : 'Website for ') + biz.value.trim()) + '&body=' + body;
     status.textContent = (sms ? 'Your text app' : 'Your email app') + ' should open with the message ready. Press send there. If nothing opens, use Copy message.';
   });
 })();

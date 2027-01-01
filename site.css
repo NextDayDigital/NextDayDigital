@@ -305,7 +305,7 @@ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidde
 .me img{width:100%;max-width:372px;border-radius:24px}
 .me .prose{margin-top:22px}
 .start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px clamp(36px,7vw,110px);align-items:start}
-.start .lede{margin-top:20px;color:var(--soft)}
+.start .lede{margin-top:20px;color:var(--soft)}.start .lede+p{margin-top:12px;color:var(--soft)}
 .reach{list-style:none;padding:0;margin-top:28px;border-top:1px solid var(--rule)}
 .reach a{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:650;font-size:1.1rem;overflow-wrap:anywhere}
 .reach a span:first-child{color:var(--soft);font-weight:450}.reach a:hover span:last-child{text-decoration:underline}
