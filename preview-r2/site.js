@@ -24,7 +24,7 @@
   };
   var TOP = '<header><b data-biz data-fit></b><i class="bar"></i></header>', FOOT = '<footer><b data-biz data-fit></b><i data-url></i></footer>';
   var FACES = [
-    TOP + '<div class="ph" data-ph="1"><strong data-t="h"></strong><p data-t="p"></p></div><div class="pad"><span class="cta" data-t="c"></span><div class="tap spot"><i>Call</i><i>Text</i><i>Map</i></div></div><p class="open">Open today until 6</p>',
+    TOP + '<div class="ph" data-ph="1"><strong data-t="h"></strong><p data-t="p"></p></div><div class="pad"><span class="cta" data-t="c"></span><div class="tap spot"><i>Call</i><i>Text</i><i>Map</i></div></div><p class="hrs">Open today until 6</p>',
     TOP + '<div class="ph low" data-ph="3"></div><div class="pad grow"><div class="spot"><h4 data-t="w"></h4><p data-t="i"></p></div><ul class="list"></ul></div>' + FOOT,
     TOP + '<div class="ph tall" data-ph="2"><strong data-t="h"></strong></div><div class="duo"><div class="ph" data-ph="1"></div><div class="ph" data-ph="3"></div></div><div class="kit spot"><b>Aa</b><i></i><i></i><i></i><i></i></div>',
     '<div class="find"><div class="q"><span data-t="s"></span>&nbsp;near me</div><div class="tabs"><i>All</i><i>Maps</i><i>Images</i></div><div class="map"><i></i></div><div class="res spot"><div class="ph" data-ph="1"></div><div><b data-biz data-fit></b><span data-t="k"></span><em>Open now</em></div></div><div class="tap"><i>Call</i><i>Directions</i><i>Website</i></div><div class="hit"><small data-url></small><b data-biz data-fit></b><span data-t="p"></span></div></div>',
@@ -127,8 +127,8 @@
       var t = st.t, f = st.front, k;
       if (wide) {
         k = Math.min(1.04, (vh - 110) / 590, vw / 1240); st.gap = 70;
-        var kk = Math.min(.8, (vh - 110) / 800, vw / 1760);
-        t.x = mix(vw * .24, vw * .3, e); t.y = mix(30, 40, e); t.k = mix(k, kk, e);
+        var kk = Math.min(.78, (vh - 110) / 820, vw / 1800);
+        t.x = mix(vw * .24, vw * .292, e); t.y = mix(30, 40, e); t.k = mix(k, kk, e);
         f.x = vw * .045; f.y = 32; f.k = Math.min(1.1, (vh - 130) / 568, vw / 1220);
       } else {
         st.gap = 66; var sheet = 218, room = vh - 76 - sheet, mid = 76 + room / 2 - vh / 2;
