@@ -245,7 +245,10 @@
   var want = new URLSearchParams(location.search).get('theme'), draft = {}; try { draft = JSON.parse(keep.get('ndd-draft') || '{}'); } catch (e) {}
   fields.forEach(function (f) { if (typeof draft[f.name] === 'string') f.value = draft[f.name]; f.addEventListener('input', function () { f.dataset.own = 1; f.removeAttribute('aria-invalid'); save(); }); });
   if (!biz.value) biz.value = keep.get('ndd-biz'); if (want) $('#f-design').value = want.slice(0, 80);
-  function sample() { if (!need.value.trim()) { need.value = 'I’d like a free sample of a website for my business.'; save(); } }
+  var SAMPLE = 'I’d like a free sample of a website for my business.', asks = $$('[data-ask]'), ready = asks.map(function (a) { return a.dataset.ask; }).concat(SAMPLE, '');
+  function fill(t) { if (ready.indexOf(need.value.trim()) > -1) { need.value = t; save(); } }
+  function sample() { fill(SAMPLE); }
+  asks.forEach(function (a) { a.addEventListener('click', function () { fill(a.dataset.ask); }); });
   if (new URLSearchParams(location.search).get('ask') === 'sample') sample();
   $$('[data-sample]').forEach(function (a) { a.addEventListener('click', sample); });
   function save() { var v = {}; fields.forEach(function (f) { if (f.value) v[f.name] = f.value; }); keep.set('ndd-draft', JSON.stringify(v)); }
