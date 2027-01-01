@@ -38,6 +38,6 @@ html .hero.ndd-video-hero.has-video::before{z-index:1;pointer-events:none}
 .hero.has-video>.ndd-toggle{position:absolute;right:16px;bottom:16px;z-index:3;min-height:44px;background:#000a;color:#fff;border:1px solid #fff9;padding:9px 14px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
 .hero.has-video>.ndd-toggle[hidden]{display:none}
 .hero.has-video>.ndd-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media(max-width:860px){.hero.has-video .hero-inner{padding-bottom:84px}}
+@media(max-width:860px){.hero.has-video>.ndd-toggle{top:14px;right:14px;bottom:auto}}
 /* keep the preview bar off the hero words on computers */
 @media(min-width:861px){.dock{left:auto;right:20px;transform:none}.hero.has-video>.ndd-toggle{right:auto;left:20px}}
