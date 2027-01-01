@@ -156,6 +156,7 @@ html:not(.js) .top nav{height:auto;flex-wrap:wrap;padding-block:12px}html:not(.j
 .space[data-trade=auto]{--bg:#0e1111;--fg:#f2f4f1;--mu:#a4aea9;--ru:#2a3130;--sf:#181d1c;--ac:#c6f24e;--oa:#0c0e0e;--ik:#050606;--if:#f2f4f1;--fd:"T Auto",Impact,sans-serif;--fw:400;--fz:1.3;--ls:.03em;--tt:uppercase;--r:3px}
 .space[data-trade=gym]{--bg:#111317;--fg:#f4f5f6;--mu:#a2a8b1;--ru:#2b3037;--sf:#1a1d22;--ac:#e5382b;--oa:#fff;--ik:#e5382b;--if:#fff;--fd:"T Gym",Impact,sans-serif;--fw:700;--fz:1.26;--ls:.005em;--tt:uppercase;--r:0px}
 .space[data-trade=portfolio]{--bg:#f7f7fb;--fg:#14162b;--mu:#555a75;--ru:#dadcea;--sf:#fff;--ac:#1d2fb8;--oa:#fff;--ik:#14162b;--if:#eef0ff;--fd:"Mona",Arial,sans-serif;--fw:800;--fz:.96;--ls:-.03em;--r:12px}
+.space[data-trade=portfolio] .ph.low{background-position:50% 30%}
 .space[data-trade=office]{--bg:#f6f7f9;--fg:#101a2c;--mu:#4f5a6e;--ru:#d8dde5;--sf:#fff;--ac:#1e3a63;--oa:#fff;--ik:#0e1a2d;--if:#eef2f8;--fd:"T Office",Georgia,serif;--fw:700;--fz:.94;--ls:-.01em;--r:4px}
 .space{position:absolute;inset:0;opacity:0;transition:opacity .3s;pointer-events:none}
 .space.in{opacity:1}
