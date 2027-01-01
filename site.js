@@ -222,12 +222,12 @@
     links.addEventListener('click', function (e) { if (e.target.closest('a')) shut(); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && links.classList.contains('open')) { shut(); burger.focus(); } });
   }
-  var far = $('.r.far'), midr = $('.r.mid'), near = $('.r.near'), sun = $('.dawn .sun');
+  var far = $('.r.far'), lft = $('.r.left'), rgt = $('.r.right'), sun = $('.dawn .sun');
   var due = false;
   function paint() {
     due = false; var h = root.scrollHeight - innerHeight;
     top.classList.toggle('on', scrollY > 8); track.style.transform = 'scaleX(' + (h > 0 ? clamp(scrollY / h, 0, 1).toFixed(4) : 0) + ')';
-    if (dawn && !calm) { var r = dawn.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { var u = 1 - ease((innerHeight * .8 - r.top) / (innerHeight * .8)); sun.style.transform = 'translate3d(0,' + (u * 95).toFixed(1) + '%,0)'; far.style.transform = 'translate3d(0,' + (u * 24).toFixed(1) + 'px,0)'; midr.style.transform = 'translate3d(0,' + (u * 60).toFixed(1) + 'px,0)'; near.style.transform = 'translate3d(0,' + (u * 120).toFixed(1) + 'px,0)'; } }
+    if (dawn && !calm) { var r = dawn.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) { var u = 1 - ease((innerHeight * .8 - r.top) / (innerHeight * .8)); sun.style.transform = 'translate3d(0,' + (u * 95).toFixed(1) + '%,0)'; far.style.transform = 'translate3d(0,' + (u * 30).toFixed(1) + 'px,0)'; lft.style.transform = 'translate3d(' + (u * -70).toFixed(1) + 'px,' + (u * 50).toFixed(1) + 'px,0)'; rgt.style.transform = 'translate3d(' + (u * 70).toFixed(1) + 'px,' + (u * 50).toFixed(1) + 'px,0)'; } }
   }
   addEventListener('scroll', function () { if (!due) { due = true; requestAnimationFrame(paint); } }, { passive: true }); addEventListener('resize', paint);
   if (window.IntersectionObserver) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { $$('.wipe,.relay', e.target).concat(e.target).forEach(function (x) { x.classList.add('seen'); }); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -12% 0px' }); $$('.wipe,.relay').forEach(function (x) { io.observe(x.parentNode); }); } else $$('.wipe,.relay').forEach(function (x) { x.classList.add('seen'); });
