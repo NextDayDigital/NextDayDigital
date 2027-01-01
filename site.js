@@ -8,6 +8,8 @@
   var PHONE = '+17328561662', EMAIL = 'lalfanodesign@gmail.com';
   var keep = { get: function (k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }, set: function (k, v) { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) {} } };
 
+  $$('[data-year]').forEach(function (x) { x.textContent = Math.max(2026, new Date().getFullYear()); });
+
   /* ---------- the take-apart ----------
      Seven finished screens are stacked in a phone. Each one's place is worked out here and written as a
      single transform with its own perspective, so the browser only slides flat pictures around: no page
