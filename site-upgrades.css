@@ -39,3 +39,5 @@ html .hero.ndd-video-hero.has-video::before{z-index:1;pointer-events:none}
 .hero.has-video>.ndd-toggle[hidden]{display:none}
 .hero.has-video>.ndd-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:860px){.hero.has-video .hero-inner{padding-bottom:84px}}
+/* keep the preview bar off the hero words on computers */
+@media(min-width:861px){.dock{left:auto;right:20px;transform:none}.hero.has-video>.ndd-toggle{right:auto;left:20px}}
