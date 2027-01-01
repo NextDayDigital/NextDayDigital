@@ -6,7 +6,7 @@ Stripe links are in PLANS below. Change VER after editing site.css or site.js.""
 import json,re,html,os,sys
 from datetime import date
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); B=os.path.join(ROOT,'_build')
-VER='20261231q'; SITE='https://nextdaydigital.org'; MAIL='lalfanodesign@gmail.com'; TODAY='2026-12-31'
+VER='20261231r'; SITE='https://nextdaydigital.org'; MAIL='lalfanodesign@gmail.com'; TODAY='2026-12-31'
 OG=SITE+'/img/og/nextday.jpg?v=7'
 MARK='<svg viewBox="52 154 408 204" aria-hidden="true" focusable="false"><g transform="translate(-6 0)" fill="none" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M80 176l80 80-80 80"/><path class="c2" d="M180 176l80 80-80 80"/><path stroke="#a3b840" d="M280 176l80 80-80 80"/><circle class="c4" cx="438" cy="324" r="28" stroke="none"/></g></svg>'
 strip=lambda s:html.unescape(re.sub(r'<[^>]+>','',s)).strip()
@@ -42,7 +42,7 @@ PLANS=f'''<div class="offer"><div><h3>Your website, paid once</h3><p>Pay as a gu
 <div class="sub"><h3>Monthly help, if you want it</h3><p>Not required. Add one now or later, switch or cancel anytime.</p><div class="plans">'''+''.join(f'<div><h4>{n}{f"<span>{b}</span>" if b else ""}</h4><ul>'+''.join(f'<li>{x}</li>' for x in L)+f'</ul>{buy(u,"Website + "+n,"btn line")}<p class="small">Already have your site? {buy(a,"Add "+n+" only")}</p></div>' for n,b,L,u,a in PL)+'</div></div>'
 
 FORM='''<section class="band" id="start"%s><div class="wrap start">
-<div><h2 class="wipe">Tell me what your business does.</h2><p class="lede">Have a question, a bigger project, or details to send after you’ve paid? It all comes to me. Bigger projects get a written quote before you decide.</p>
+<div><h2 class="wipe">Get a free sample of your website.</h2><p class="lede">Tell me your business name and what you do, and I’ll make you a sample. It’s free, and you don’t have to buy anything.</p><p>Have a question, a bigger project or details to send after you’ve paid? Use the same form. Bigger projects get a written quote before you decide.</p>
 <ul class="reach"><li><a href="sms:+17328561662"><span>Text</span><span>(732) 856-1662</span></a></li><li><a href="tel:+17328561662"><span>Call</span><span>(732) 856-1662</span></a></li><li><a href="mailto:lalfanodesign@gmail.com"><span>Email</span><span>lalfanodesign@gmail.com</span></a></li><li><a href="https://www.instagram.com/nextday.digital" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>@nextday.digital</span></a></li><li><a href="https://www.linkedin.com/in/lucianoalfano" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span>Luciano Alfano</span></a></li></ul></div>
 <form class="ask" id="ask" aria-describedby="ask-help">
 <p class="small" id="ask-help">Fill this in and your text or email app opens with the message ready. Nothing is sent until you press send there.</p>
@@ -64,7 +64,7 @@ NAV=[('/#services','Services'),('/themes.html','Designs'),('/#pricing','Plans'),
 def header(path):
     a=''.join(f'<a href="{u}"{" aria-current=%spage%s"%(chr(34),chr(34)) if u==path else ""}>{t}</a>' for u,t in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><nav aria-label="Main"><a class="brand" href="/" aria-label="Next Day Digital, home">{MARK}<span>Next Day Digital</span></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button><div class="links" id="links">{a}<a class="btn" href="{"#start" if path=="/" else "/contact/"}">Start your website</a></div></nav></div><div class="track" aria-hidden="true"><i></i></div></header>'''
+<header class="top"><div class="wrap"><nav aria-label="Main"><a class="brand" href="/" aria-label="Next Day Digital, home">{MARK}<span>Next Day Digital</span></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button><div class="links" id="links">{a}<a class="btn" href="{"#start" if path=="/" else "/contact/?ask=sample"}"{" data-sample" if path=="/" else ""}>Get a free sample</a></div></nav></div><div class="track" aria-hidden="true"><i></i></div></header>'''
 lis=lambda L:'<ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul>'
 FOOT=f'''<footer class="foot"><div class="wrap"><div><a class="brand" href="/">{MARK}<span>Next Day Digital</span></a><p>Websites for small businesses in Conway, Myrtle Beach and the rest of Horry County, SC, by Luciano Alfano.</p><p>&copy; <span data-year>2026</span> Next Day Digital LLC</p></div>
 <nav aria-label="Services"><h2>Services</h2>{lis([("/small-business-website-design/","Small business websites"),("/website-in-24-hours/","Website in 24 hours"),("/website-redesign/","Website redesign"),("/website-maintenance/","Website maintenance"),("/portfolio-websites/","Professional portfolios"),("/local-seo/","Local SEO"),("/google-business-profile-help/","Google profile help"),("/business-automation/","Automation"),("/pricing/","What you get")])}</nav>
@@ -107,14 +107,14 @@ def page(path,title,desc,main,graph,index=True,out=None):
     if path=='/' and not out: f='index.html'
     f=os.path.join(ROOT,f); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w',encoding='utf8').write(t)
 def closer(h,p,acts): return f'<section class="close"><div class="wrap"><h2>{h}</h2><p class="lede">{p}</p><div class="acts">{acts}</div></div></section>'
-ACT='<a class="btn" href="sms:+17328561662">Text (732) 856-1662</a><a class="btn line" href="/contact/">Send me a message</a>'
+ACT='<a class="btn" href="/contact/?ask=sample">Get a free sample</a><a class="btn line" href="sms:+17328561662">Text (732) 856-1662</a>'
 
 SITEMAP=['/']
 # ---- home
 HF=[tuple(x) for x in json.load(open(B+'/home-faq.json',encoding='utf8'))]
 h=open(B+'/home.html',encoding='utf8').read().replace('{{RAIL}}','\n'.join(demo(*r) for r in RAIL)).replace('{{PLANS}}',PLANS).replace('{{FORM}}',FORM%'').replace('{{FAQ}}',faq(HF))
 biz={**BIZ,"hasOfferCatalog":{"@type":"OfferCatalog","name":"Website services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":n,"url":SITE+u}} for n,u in SERVICES]}}
-page('/','Web Design in Conway & Myrtle Beach, SC | Next Day Digital','Web design for small businesses in Conway and Myrtle Beach, SC, by Luciano Alfano. One payment, hosting included, live within 24 hours of your details.',h+closer('Send it today. Look for the link tomorrow.','The 24 hours start once I have your payment and your details. If you’re not sure yet, just ask me something.','<a class="btn" href="sms:+17328561662">Text (732) 856-1662</a><a class="btn line" href="#pricing">See what’s included</a>'),
+page('/','Web Design in Conway & Myrtle Beach, SC | Next Day Digital','Web design for small businesses in Conway and Myrtle Beach, SC, by Luciano Alfano. Get a free sample first. One payment, hosting included, live within 24 hours of your details.',h+closer('Send it today. Look for the link tomorrow.','Not sure yet? Ask me for a free sample and decide after you’ve seen it. Once you buy, the 24 hours start when I have your payment and your details.','<a class="btn" href="#start" data-sample>Get a free sample</a><a class="btn line" href="sms:+17328561662">Text (732) 856-1662</a>'),
  [{"@type":"WebSite","@id":SITE+"/#site","url":SITE+"/","name":"Next Day Digital","publisher":{"@id":SITE+"/#business"}},biz,ME,faqld(HF)])
 # ---- inner pages
 ORDER=['web-design-conway-sc','web-design-myrtle-beach-sc','small-business-website-design','website-in-24-hours','website-redesign','website-maintenance','local-seo','google-business-profile-help','business-automation','contractor-websites','landscaping-websites','restaurant-websites','salon-websites','auto-detailing-websites','portfolio-websites','pricing','about','contact']
@@ -131,7 +131,7 @@ for n in ORDER:
     if m.get('fig'):
         g=m['fig']; sm=g['src'].replace('-1200','-640'); w,hh=((1200,750) if 'site-' in g['src'] else (1200,1000))
         body=f'<section class="band"><div class="wrap"><figure class="demoshot"><img src="{g["src"]}" srcset="{sm} 640w, {g["src"]} 1200w" sizes="(max-width:760px) 90vw, 740px" width="{w}" height="{hh}" loading="lazy" alt="{esc(g["alt"])}"><figcaption>{fix(g["cap"])}</figcaption></figure></div></section>'+body
-    if m.get('form'): body=(FORM%' data-day').replace('Tell me what your business does.','Send me a message.')+body
+    if m.get('form'): body=(FORM%' data-day')+body
     body=body.replace('<section class="band"','<section data-day class="band"',1) if ' data-day' not in body else body
     main+=body+faq(m['faq'])+(closer(*m['closer'],ACT) if m.get('closer') else '')
     g=[BIZ,ME,{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":SITE+"/"},{"@type":"ListItem","position":2,"name":strip(m['crumb']),"item":SITE+path}]}]
