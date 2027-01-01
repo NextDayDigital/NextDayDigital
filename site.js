@@ -120,13 +120,14 @@
     function next() { timer = 0; if (idx === want) return; set(idx < -1 ? want : idx + (want > idx ? 1 : -1)); if (idx !== want) timer = setTimeout(next, 230); }
     /* on a phone the words wait until the screens are out of their way */
     var shown = 0, was = -1; function cap() { var o = wide ? shown : Math.min(shown, clamp((st.s.e - .88) / .1, 0, 1)); o = Math.round(o * 100) / 100; if (o === was) return; was = o; menu.style.opacity = o; menu.classList.toggle('up', o > .5); }
-    st.tick = function () { if (live) cap(); };
+    var lit = 1, lit0 = -1; function head() { var c = wide || !st.started ? lit : Math.min(lit, clamp((.5 - st.s.e) / .35, 0, 1)); c = Math.round(c * 100) / 100; if (c === lit0) return; lit0 = c; copy.style.opacity = c; copy.style.transform = 'translate3d(0,' + (-(1 - c) * 60).toFixed(1) + 'px,0)'; copy.style.visibility = c > .01 ? '' : 'hidden'; }
+    st.tick = function () { if (live) { cap(); head(); } };
     function scroll(now) {
       if (!live) return;
       var y = Math.max(0, scrollY - top0), e = ease((y - vh * .04) / (E * .84)), p = (y - E) / S, c = clamp(1 - y / (vh * .32), 0, 1), m = clamp((y - E * .7) / (E * .22), 0, 1);
       if (y > 4 && !st.deep) st.photos();
       want = y < E * .78 ? -1 : idx >= 0 && Math.abs(p - idx) < .6 ? idx : clamp(Math.round(p), 0, 6);
-      copy.style.opacity = c; copy.style.transform = 'translate3d(0,' + (-(1 - c) * 60).toFixed(1) + 'px,0)'; copy.style.visibility = c > .01 ? '' : 'hidden';
+      lit = c; head();
       shown = m; cap();
       var t = st.t, f = st.front, k;
       if (wide) {
