@@ -6,10 +6,12 @@
 <form class="tryit" action="#services">
 <label class="n"><span>Put your name on it</span><input id="try-name" type="text" maxlength="48" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Business name"></label>
 <label class="t"><span>Type of business</span><select id="try-trade"><option value="landscaping">Landscaping</option><option value="contractor">Contractor</option><option value="restaurant">Restaurant</option><option value="bakery">Bakery</option><option value="salon">Salon</option><option value="auto">Auto detailing</option><option value="gym">Gym</option><option value="office">Office</option></select></label>
-<button class="btn line see" type="submit">Take it apart</button>
+<button class="btn line mk" type="button" aria-expanded="false" aria-controls="look"><i aria-hidden="true"></i>Personalize</button>
+<button class="see" type="submit" tabindex="-1">Take it apart</button>
 </form>
 <div class="acts"><a class="btn" href="#ask" data-sample>Get a free sample</a><a class="btn line take" href="#services">Take it apart</a></div>
 </div>
+<div class="look" id="look" role="group" aria-label="Personalize the sample website"></div>
 <div class="menu" id="services">
 <h2>Everything I do, one layer at a time.</h2>
 <p class="lede">This is what’s inside a small business website, from the button a customer taps down to the address it lives at.</p>

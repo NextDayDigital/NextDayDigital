@@ -6,7 +6,7 @@ Online checkout is off for now. The old Stripe links are in commit affe4cf. Chan
 import json,re,html,os,sys
 from datetime import date
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); B=os.path.join(ROOT,'_build')
-VER='20270101a'; SITE='https://nextdaydigital.org'; MAIL='lalfanodesign@gmail.com'; TODAY='2026-12-31'
+VER='20270101b'; SITE='https://nextdaydigital.org'; MAIL='lalfanodesign@gmail.com'; TODAY='2026-12-31'
 OG=SITE+'/img/og/nextday.jpg?v=7'
 MARK='<svg viewBox="52 154 408 204" aria-hidden="true" focusable="false"><g transform="translate(-6 0)" fill="none" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M80 176l80 80-80 80"/><path class="c2" d="M180 176l80 80-80 80"/><path stroke="#a3b840" d="M280 176l80 80-80 80"/><circle class="c4" cx="438" cy="324" r="28" stroke="none"/></g></svg>'
 strip=lambda s:html.unescape(re.sub(r'<[^>]+>','',s)).strip()
@@ -47,7 +47,7 @@ FORM='''<section class="band" id="start"%s><div class="wrap start">
 <p class="small" id="ask-help">Fill this in and your text or email app opens with the message ready. Nothing is sent until you press send there.</p>
 <noscript><p>This form needs JavaScript. Please text or call (732) 856-1662 or email lalfanodesign@gmail.com.</p></noscript>
 <div class="two"><label>Business name<input id="f-business" name="business" maxlength="150" autocomplete="organization" required></label><label>Your name<input name="name" maxlength="100" autocomplete="name"></label><label>Current website<input name="website" maxlength="300" inputmode="url" placeholder="If you have one"></label><label>Phone<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label></div>
-<label>A design you liked<input id="f-design" name="design" maxlength="90" placeholder="Or leave it to me"></label>
+<label>A design you liked<input id="f-design" name="design" maxlength="180" placeholder="Or leave it to me"></label>
 <label>What do you need?<textarea id="f-needs" name="needs" maxlength="3000" required placeholder="For example: I clean pools in Surfside and need people to be able to find me and call."></textarea></label>
 <div class="hp" aria-hidden="true"><label>Leave this empty<input name="company_url" tabindex="-1" autocomplete="off"></label></div>
 <div class="acts"><button class="btn send-text" type="submit" value="text">Send as a text</button><button class="btn send-email" type="submit" value="email">Open my email</button></div>
