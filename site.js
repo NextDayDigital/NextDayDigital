@@ -46,7 +46,7 @@
     var me = this; this.loop = function (n) { me.step(n); };
   }
   Stack.prototype.name = function () {
-    var biz = keep.get('ndd-biz') || 'Your Business', tr = keep.get('ndd-trade'), sp = this.space, me = this; if (!TRADES[tr]) tr = TRADES[this.trade] ? this.trade : 'landscaping';
+    var biz = keep.get('ndd-biz') || 'Your Business', tr = keep.get('ndd-trade'), sp = this.space, me = this; if (this.stage.hasAttribute('data-only')) { if (tr !== this.trade) biz = 'Your Business'; tr = this.trade; } if (!TRADES[tr]) tr = TRADES[this.trade] ? this.trade : 'landscaping';
     var T = TRADES[tr], url = (biz.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '') || 'yourbusiness') + '.com';
     $$('[data-biz]', sp).forEach(function (x) { x.textContent = biz; }); $$('[data-url]', sp).forEach(function (x) { x.textContent = url; });
     if (this.now !== tr) {

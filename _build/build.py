@@ -6,7 +6,7 @@ Stripe links are in PLANS below. Change VER after editing site.css or site.js.""
 import json,re,html,os,sys
 from datetime import date
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); B=os.path.join(ROOT,'_build')
-VER='20261231g'; SITE='https://nextdaydigital.org'; MAIL='lalfanodesign@gmail.com'; TODAY='2026-12-31'
+VER='20261231h'; SITE='https://nextdaydigital.org'; MAIL='lalfanodesign@gmail.com'; TODAY='2026-12-31'
 OG=SITE+'/img/og/nextday.jpg?v=7'
 MARK='<svg viewBox="52 154 408 204" aria-hidden="true" focusable="false"><g transform="translate(-6 0)" fill="none" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M80 176l80 80-80 80"/><path class="c2" d="M180 176l80 80-80 80"/><path stroke="#a3b840" d="M280 176l80 80-80 80"/><circle class="c4" cx="438" cy="324" r="28" stroke="none"/></g></svg>'
 strip=lambda s:html.unescape(re.sub(r'<[^>]+>','',s)).strip()
@@ -125,7 +125,7 @@ for n in ORDER:
     m,b=load(n); path=f'/{n}/'; b=fix(b); SITEMAP.append(path); t,dsc=TITLES.get(n,(m['title'],m['desc'])); lay=m.get('layer',LAYER.get(n,2))
     acts=''.join(f'<a class="btn{"" if i==0 else " line"}" href="{"/contact/" if u=="/#start" else u}">{x}</a>' for i,(u,x) in enumerate(m['ctas']))
     note=f'<p class="small">{fix(m["note"])}</p>' if m.get('note') else ''
-    main=f'<section class="lead"><div class="wrap"><div class="say"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{m["crumb"]}</span></nav><h1>{m["h1"]}</h1><p class="lede">{m["lede"]}</p><div class="acts">{acts}</div>{note}</div><div class="stage" data-layer="{lay}" data-trade="{TRADE.get(n,"landscaping")}"></div></div></section>\n'
+    main=f'<section class="lead"><div class="wrap"><div class="say"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{m["crumb"]}</span></nav><h1>{m["h1"]}</h1><p class="lede">{m["lede"]}</p><div class="acts">{acts}</div>{note}</div><div class="stage" data-layer="{lay}" data-trade="{TRADE.get(n,"landscaping")}"{" data-only" if n.endswith("-websites") else ""}></div></div></section>\n'
     body=b
     if m.get('person'): body=f'<section class="band"><div class="wrap me"><img src="/img/luciano-alfano-372.webp" width="372" height="496" alt="Luciano Alfano, who runs Next Day Digital in Conway, SC"><div><h2>Hi, I’m Luciano.</h2><div class="prose"><p>A lot of good businesses around here have a website they’re embarrassed by, or no website at all.</p><p>Most of them don’t need a big project. They need a clean site that says what they do, works on a phone and makes it easy to call. That’s what I build.</p></div></div></div></section>'+body
     if m.get('fig'):

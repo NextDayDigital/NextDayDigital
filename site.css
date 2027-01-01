@@ -330,7 +330,7 @@ details p+p{margin-top:-8px}
 @media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
 
 /* inner page hero */
-.lead{background:linear-gradient(#fff 10%,#f1faec 46%,var(--fresh));overflow:hidden;position:relative}
+.lead{background:linear-gradient(#fff 8%,#dcf0d2 66%,var(--day));overflow:hidden;position:relative}
 .lead .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:24px clamp(24px,4vw,64px);align-items:center;min-height:min(660px,78svh)}
 .lead.plain .wrap{grid-template-columns:minmax(0,1fr);min-height:0}
 .lead .say{padding:clamp(34px,6vw,84px) 0 clamp(44px,7vw,96px);position:relative;z-index:3}
