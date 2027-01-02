@@ -7,7 +7,7 @@ import json,re,html,os,sys
 from datetime import date
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); B=os.path.join(ROOT,'_build')
 VER='20270101d'; SITE='https://nextdaydigital.org'; MAIL='lalfanodesign@gmail.com'; TODAY='2026-12-31'
-OG=SITE+'/img/og/nextday.jpg?v=7'
+OG=SITE+'/img/og/website-maker.jpg'
 MARK='<svg viewBox="52 154 408 204" aria-hidden="true" focusable="false"><g transform="translate(-6 0)" fill="none" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M80 176l80 80-80 80"/><path class="c2" d="M180 176l80 80-80 80"/><path stroke="#a3b840" d="M280 176l80 80-80 80"/><circle class="c4" cx="438" cy="324" r="28" stroke="none"/></g></svg>'
 strip=lambda s:html.unescape(re.sub(r'<[^>]+>','',s)).strip()
 esc=lambda s:html.escape(html.unescape(s),quote=True)
@@ -83,8 +83,8 @@ def page(path,title,desc,main,graph,index=True,out=None):
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Next Day Digital">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{c}">
-<meta property="og:image" content="{OG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Next Day Digital: web design in Conway, SC, by Luciano Alfano">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{OG}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The website maker on the Next Day Digital home page: type your business name, pick a color and see it on a phone">
+<meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{OG}">
 <link rel="icon" href="/favicon.ico?v=5" sizes="32x32"><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png?v=5"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=5">
 <link rel="preload" href="/fonts/mona-sans-ndd.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v={VER}">
