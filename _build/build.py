@@ -12,7 +12,7 @@ MARK='<svg viewBox="52 154 408 204" aria-hidden="true" focusable="false"><g tran
 strip=lambda s:html.unescape(re.sub(r'<[^>]+>','',s)).strip()
 esc=lambda s:html.escape(html.unescape(s),quote=True)
 
-BIZ={"@type":["ProfessionalService","LocalBusiness"],"@id":SITE+"/#business","name":"Next Day Digital","legalName":"Next Day Digital LLC","alternateName":"NextDay Digital","url":SITE+"/","logo":SITE+"/assets/logo-512.png","image":SITE+"/img/og/nextday.jpg?v=7","telephone":"+1-732-856-1662","email":MAIL,
+BIZ={"@type":["ProfessionalService","LocalBusiness"],"@id":SITE+"/#business","name":"Next Day Digital","legalName":"Next Day Digital LLC","alternateName":"NextDay Digital","url":SITE+"/","logo":SITE+"/assets/logo-512.png","image":SITE+"/img/og/website-maker.jpg","telephone":"+1-732-856-1662","email":MAIL,
 "description":"Luciano Alfano designs, writes and builds websites for small businesses in Conway, Myrtle Beach and Horry County, South Carolina.",
 "address":{"@type":"PostalAddress","addressLocality":"Conway","addressRegion":"SC","addressCountry":"US"},
 "areaServed":[{"@type":"City","name":n+", SC"} for n in("Conway","Myrtle Beach","North Myrtle Beach","Surfside Beach","Murrells Inlet","Little River","Loris")]+[{"@type":"AdministrativeArea","name":"Horry County, SC"},{"@type":"City","name":"Charleston, SC"}],
