@@ -339,7 +339,7 @@
   function fill(t) { if (ready.indexOf(need.value.trim()) > -1) { need.value = t; save(); } }
   function sample() { fill(SAMPLE); }
   asks.forEach(function (a) { a.addEventListener('click', function () { fill(a.dataset.ask); }); });
-  if (new URLSearchParams(location.search).get('ask') === 'sample') sample();
+  function asked() { if (location.hash === '#sample' || new URLSearchParams(location.search).get('ask') === 'sample') sample(); } asked(); addEventListener('hashchange', asked);
   d.addEventListener('click', function (e) { if (e.target.closest('[data-sample]')) sample(); });
   /* what they picked under Personalize goes along, unless they wrote something else there */
   var plan = $('#f-design'); function bring() { if (plan.value && plan.value !== keep.get('ndd-auto')) return; plan.value = lookText(); keep.set('ndd-auto', plan.value); save(); }
