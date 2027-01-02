@@ -6,7 +6,7 @@ Online checkout is off for now. The old Stripe links are in commit affe4cf. Chan
 import json,re,html,os,sys
 from datetime import date
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); B=os.path.join(ROOT,'_build')
-VER='20270101d'; SITE='https://nextdaydigital.org'; MAIL='lalfanodesign@gmail.com'; TODAY='2026-12-31'
+VER='20270101e'; SITE='https://nextdaydigital.org'; MAIL='lalfanodesign@gmail.com'; TODAY='2027-01-01'
 OG=SITE+'/img/og/website-maker.jpg'
 MARK='<svg viewBox="52 154 408 204" aria-hidden="true" focusable="false"><g transform="translate(-6 0)" fill="none" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M80 176l80 80-80 80"/><path class="c2" d="M180 176l80 80-80 80"/><path stroke="#a3b840" d="M280 176l80 80-80 80"/><circle class="c4" cx="438" cy="324" r="28" stroke="none"/></g></svg>'
 strip=lambda s:html.unescape(re.sub(r'<[^>]+>','',s)).strip()
@@ -27,7 +27,7 @@ TITLES={'web-design-conway-sc':('Web Design in Conway, SC | Luciano Alfano, Next
 'web-design-myrtle-beach-sc':('Web Design in Myrtle Beach, SC | Next Day Digital','Web design for Myrtle Beach small businesses by Luciano Alfano, based in Conway. One payment, hosting included, live within 24 hours of your details.'),
 'website-redesign':('Website Redesign in Myrtle Beach & Conway, SC | Next Day Digital','Is your website old, slow or hard to use on a phone? I’ll take an honest look first, then build a new one for one payment. Based in Conway, SC.')}
 
-RAIL=[('restaurant','Harbor &amp; Vine','A restaurant with its menu, wine list and hours up front.','Restaurant','food'),('landscape','Field &amp; Form','A landscaper with big photos and a clear way to start.','Landscaping','home'),('auto','Gloss Garage','A detailer with packages anyone can understand.','Auto detailing','auto'),('bakery','Sunday Crumb','A bakery with a board of what’s fresh today.','Bakery and cafe','food'),('fitness','Northpoint Strength','A gym with a class schedule you can read at a glance.','Gym','health'),('salon','Linden &amp; Co','A salon with times and prices on every line.','Salon and spa','health'),('contractor','Granite Ridge','A contractor with the license, the work and an estimate form.','Contractor','home'),('professional','Calloway &amp; Reed','An accounting firm that explains itself in plain words.','Professional services','pro')]
+RAIL=[('restaurant','Harbor &amp; Vine','<a href="/restaurant-websites/">A restaurant</a> with its menu, wine list and hours up front.','Restaurant','food'),('landscape','Field &amp; Form','<a href="/landscaping-websites/">A landscaper</a> with big photos and a clear way to start.','Landscaping','home'),('auto','Gloss Garage','<a href="/auto-detailing-websites/">A detailer</a> with packages anyone can understand.','Auto detailing','auto'),('bakery','Sunday Crumb','A bakery with a board of what’s fresh today.','Bakery and cafe','food'),('fitness','Northpoint Strength','A gym with a class schedule you can read at a glance.','Gym','health'),('salon','Linden &amp; Co','<a href="/salon-websites/">A salon</a> with times and prices on every line.','Salon and spa','health'),('contractor','Granite Ridge','<a href="/contractor-websites/">A contractor</a> with the license, the work and an estimate form.','Contractor','home'),('professional','Calloway &amp; Reed','An accounting firm that explains itself in plain words.','Professional services','pro')]
 def demo(k,n,t,kind,cat,grid=False):
     pic='<img src="/img/site-{0}-640.webp" srcset="/img/site-{0}-640.webp 640w, /img/site-{0}-1200.webp 1200w" sizes="(max-width:760px) 82vw, 620px" width="1280" height="800" loading="lazy" decoding="async" alt="{1} website design, home page">'.format(k,strip(n))
     return f'<li data-cat="{cat}"><a class="demo" href="/{k}.html">{pic}<h3>{n}</h3></a><p class="small" style="margin-top:4px;color:var(--soft)">{t}</p>'+(f'<p class="modes"><a href="/{k}.html?mode=light">Open in light</a><a href="/{k}.html?mode=dark">Open in dark</a></p>' if grid else '')+'</li>'
@@ -63,7 +63,7 @@ NAV=[('/#services','Services'),('/themes.html','Designs'),('/#pricing','Plans'),
 def header(path):
     a=''.join(f'<a href="{u}"{" aria-current=%spage%s"%(chr(34),chr(34)) if u==path else ""}>{t}</a>' for u,t in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><nav aria-label="Main"><a class="brand" href="/" aria-label="Next Day Digital, home">{MARK}<span>Next Day Digital</span></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button><div class="links" id="links">{a}<a class="btn" href="{"#ask" if path=="/" else "/contact/?ask=sample"}"{" data-sample" if path=="/" else ""}>Get a free sample</a></div></nav></div><div class="track" aria-hidden="true"><i></i></div></header>'''
+<header class="top"><div class="wrap"><nav aria-label="Main"><a class="brand" href="/" aria-label="Next Day Digital, home">{MARK}<span>Next Day Digital</span></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button><div class="links" id="links">{a}<a class="btn" href="{"#ask" if path=="/" else "/contact/#sample"}"{" data-sample" if path=="/" else ""}>Get a free sample</a></div></nav></div><div class="track" aria-hidden="true"><i></i></div></header>'''
 lis=lambda L:'<ul>'+''.join(f'<li><a href="{u}">{t}</a></li>' for u,t in L)+'</ul>'
 FOOT=f'''<footer class="foot"><div class="wrap"><div><a class="brand" href="/">{MARK}<span>Next Day Digital</span></a><p>Websites for small businesses in Conway, Myrtle Beach and the rest of Horry County, SC, by Luciano Alfano.</p><p>&copy; <span data-year>2026</span> Next Day Digital LLC</p></div>
 <nav aria-label="Services"><h2>Services</h2>{lis([("/small-business-website-design/","Small business websites"),("/website-in-24-hours/","Website in 24 hours"),("/website-redesign/","Website redesign"),("/website-maintenance/","Website maintenance"),("/portfolio-websites/","Professional portfolios"),("/local-seo/","Local SEO"),("/google-business-profile-help/","Google profile help"),("/business-automation/","Automation"),("/pricing/","What you get")])}</nav>
@@ -106,7 +106,7 @@ def page(path,title,desc,main,graph,index=True,out=None):
     if path=='/' and not out: f='index.html'
     f=os.path.join(ROOT,f); os.makedirs(os.path.dirname(f),exist_ok=True); open(f,'w',encoding='utf8').write(t)
 def closer(h,p,acts): return f'<section class="close"><div class="wrap"><h2>{h}</h2><p class="lede">{p}</p><div class="acts">{acts}</div></div></section>'
-ACT='<a class="btn" href="/contact/?ask=sample">Get a free sample</a><a class="btn line" href="sms:+17328561662">Text (732) 856-1662</a>'
+ACT='<a class="btn" href="/contact/#sample">Get a free sample</a><a class="btn line" href="sms:+17328561662">Text (732) 856-1662</a>'
 
 SITEMAP=['/']
 # ---- home
@@ -122,7 +122,7 @@ def load(n):
 def fix(s): return s.replace('"/#start"','"/contact/"')
 for n in ORDER:
     m,b=load(n); path=f'/{n}/'; b=fix(b); SITEMAP.append(path); t,dsc=TITLES.get(n,(m['title'],m['desc'])); lay=m.get('layer',LAYER.get(n,2))
-    acts=''.join(f'<a class="btn{"" if i==0 else " line"}" href="{"/contact/?ask=sample" if "free sample" in x and u=="/#start" else "/contact/" if u=="/#start" else u}"{" data-sample" if u=="#ask" else ""}>{x}</a>' for i,(u,x) in enumerate(m['ctas']))
+    acts=''.join(f'<a class="btn{"" if i==0 else " line"}" href="{"/contact/#sample" if "free sample" in x and u=="/#start" else "/contact/" if u=="/#start" else u}"{" data-sample" if u=="#ask" else ""}>{x}</a>' for i,(u,x) in enumerate(m['ctas']))
     note=f'<p class="small">{fix(m["note"])}</p>' if m.get('note') else ''
     main=f'<section class="lead"><div class="wrap"><div class="say"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">{m["crumb"]}</span></nav><h1>{m["h1"]}</h1><p class="lede">{m["lede"]}</p><div class="acts">{acts}</div>{note}</div><div class="stage" data-layer="{lay}" data-trade="{TRADE.get(n,"landscaping")}"{" data-only" if n.endswith("-websites") else ""}></div></div></section>\n'
     body=b
